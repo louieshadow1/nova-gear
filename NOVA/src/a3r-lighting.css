@@ -1,0 +1,165 @@
+.keyTop .slotSet{gap:3px}
+.slotSet [data-channel]{gap:6px;min-width:67px;padding-inline:12px;font-variant-numeric:tabular-nums}
+.slotSet [data-detected=online]:before,.slotSet [data-detected=receiver]:before{content:"";width:6px;height:6px;border-radius:50%;background:#89e3b4;box-shadow:0 0 8px #86e9b443}
+.slotSet [data-detected=receiver]:before{background:#f2c184;box-shadow:0 0 7px #ffc56644}
+.returnLink{font-size:12px;color:var(--brand);margin-left:4px;white-space:nowrap}
+.lightType,.paintTools,.hexColor,.copyLamp,.copyLamp>div{display:flex;align-items:center}
+.lightType{margin-top:12px;background:#27292e;border:1px solid #45484f;border-radius:9px;padding:3px;gap:4px}
+.lightType button{flex:1;color:#b9bec7;gap:5px;border-radius:6px;font-size:12.5px;min-height:30px;white-space:nowrap}
+.lightType .ico{width:15px;height:15px}
+.lightType button[aria-pressed=true]{font-weight:600;background:#473337;color:var(--brand);box-shadow:0 0 0 1px #9d5e62 inset}
+.driverPanel .hexColor{color:#f0f1f4;font:12px Consolas,monospace;border:1px solid #4b4f58;gap:7px;padding:4px 7px;border-radius:6px;background:#2d3036}
+.driverPanel .hexColor i,.paintTools i{border-radius:50%;display:block;width:12px;height:12px;border:1px solid #ffffff44}
+.driverPanel .hexColor:focus-within{border-color:var(--brand)}
+.driverPanel .hexColor input{width:59px;padding:0;text-transform:uppercase;letter-spacing:.35px;background:none;color:inherit;font:inherit;outline:none;border:none}
+.driverPanel .zones button{font-variant-numeric:tabular-nums;min-height:33px}
+.driverPanel .zones button:hover,.copyLamp button:hover{border-color:#9d5e62;background:var(--glow)}
+.copyLamp{margin:11px 0 5px;border-top:1px solid var(--line);padding:10px 0 0;justify-content:space-between;color:#b5bac3;font-size:12px;gap:3px}
+.copyLamp div{gap:6px}
+.copyLamp button{padding:5px 12px;min-width:54px;border:1px solid #444851;border-radius:7px;color:#d7dbe1;font-size:12px;font-weight:500}
+.paintTools{gap:6px}
+.paintTools button{background:#292c30;color:#d8dbe2;border:1px solid #44474e;border-radius:8px;height:34px;min-width:34px;gap:6px;padding:0 10px;white-space:nowrap;font-size:12px}
+.paintTools .ico{width:15px;height:15px}
+.paintTools button[aria-pressed=true]{background:var(--glow);color:var(--brand);border-color:#af666c}
+.paintTools button:not(:disabled):hover{color:var(--brand);border-color:#ad696a}
+.paintTools button:disabled{opacity:.36}
+.paintTools button[data-paint=undo]{margin-left:5px}
+.a3board[data-fx=custom] .cap:before{box-shadow:none}
+.a3board[data-fx=custom] .cap.tinted:before{box-shadow:0 0 .58cqw .19cqw var(--pixel),inset 0 0 .45cqw .29cqw var(--pixel);opacity:var(--power)}
+.a3board[data-fx=custom] .tinted span:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(158deg,transparent,color-mix(in srgb,var(--pixel),transparent 52%));opacity:var(--power);pointer-events:none}
+.a3board[data-fx=custom] .tinted span:after{content:"";position:absolute;left:25%;width:50%;border-radius:5px;bottom:-13%;height:7%;min-height:1px;background:var(--pixel);box-shadow:0 0 .22cqw var(--pixel);opacity:var(--power)}
+.a3board.paintMode{user-select:none;touch-action:none}
+.a3board.paintMode .cap{cursor:crosshair;touch-action:none;transition:none}
+.a3board.paintMode .cap:hover{transform:none;outline-color:#fff9}
+.a3board.paintMode.eraseMode .cap{cursor:cell}
+.a3board.paintMode .dial{cursor:not-allowed}
+.a3board.paintMode .cap span{pointer-events:none}
+.driverPanel .driverFoot .confirmReset{z-index:1}
+@media(min-width:901px) and (max-height:890px){
+ .lightType{margin-top:7px;padding:2px}
+ .lightType button{min-height:26px}
+ .copyLamp{margin:6px 0 1px;padding-top:6px}
+ .copyLamp button{padding-block:3px}
+ .driverPanel .zones button{min-height:28px}
+ .driverPanel .pixelGroups .dLabel{margin-top:8px}
+}
+@media(max-width:1120px){
+ .paintTools{gap:4px}
+ .paintTools button{padding-inline:7px}
+ .keyStage:has(.paintTools:not([hidden])) .kdFeedback span{font-size:11px}
+}
+@media(max-width:650px){
+ .slotSet [data-channel]{min-width:49px;padding-inline:8px;gap:4px}
+ .returnLink{font-size:11px;margin:0}
+ .keyStatus:has(.paintTools:not([hidden])){flex-wrap:wrap;gap:8px}
+ .keyStatus:has(.paintTools:not([hidden])) .kdFeedback{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;width:100%;gap:3px}
+ .paintTools{width:100%;gap:6px}
+ .paintTools button{height:32px}
+ .paintTools button:nth-child(-n+2){flex:1}
+ .keyTop .slotSet{flex-shrink:0}
+ .keyTop:has(.returnLink:not([hidden])) strong{display:none}
+ .lightType button{min-height:34px}
+ .copyLamp button{min-height:30px}
+}
+@media(max-width:370px){
+ .keyTop .slotSet button{min-width:40px;padding-inline:6px}
+ .keyTop>div>.ico{display:none}
+ .paintTools button{padding-inline:5px}
+}
+/* Keep the primary action in view in the existing NOVA inspector. */
+@media(min-width:901px) and (max-height:955px){
+ #keyboard-driver .sliderBlock:not([hidden]){display:grid;align-items:center;grid-template-columns:auto 1fr 44px;gap:12px;margin-top:9px}
+ #keyboard-driver .sliderBlock .dLabel{display:contents}
+ #keyboard-driver .sliderBlock input{grid-area:1/2;min-width:0}
+ #keyboard-driver .sliderBlock output{grid-area:1/3;text-align:right}
+ #keyboard-driver .ledControls .copyLamp{margin:8px 0 0;padding-top:7px}
+ #keyboard-driver .ledControls:not([hidden])+.driverFoot{padding-top:9px;padding-bottom:9px}
+ #keyboard-driver .ledControls:not([hidden])+.driverFoot .a3Actions{gap:6px;margin-top:3px}
+}
+@media(min-width:901px) and (max-height:860px){
+ #keyboard-driver .ledControls .copyLamp{margin-top:5px;padding-top:5px}
+ #keyboard-driver .ledControls .lightType{margin-top:5px}
+ #keyboard-driver .ledControls .sliderBlock{margin-top:6px}
+ #keyboard-driver .ledControls .zones{gap:4px 6px}
+ #keyboard-driver .ledControls .zones button{min-height:27px}
+ #keyboard-driver .ledControls:not([hidden])+.driverFoot{padding-block:6px}
+ #keyboard-driver .ledControls:not([hidden])+.driverFoot .a3Actions{gap:4px;margin-top:2px}
+ #keyboard-driver .ledControls:not([hidden])+.driverFoot .a3Tools button{padding-block:6px}
+ #keyboard-driver .ledControls .dLabel{margin:5px 0 3px}
+}
+@media(min-width:901px) and (max-height:795px){
+ #keyboard-driver .ledControls .hexColor{padding-block:2px}
+ #keyboard-driver .ledControls .swatches{padding-block:1px}
+ #keyboard-driver .ledControls .copyLamp button{padding-block:2px}
+ #keyboard-driver .ledControls .lightType button{min-height:24px}
+ #keyboard-driver .ledControls .dLabel{min-height:18px}
+}
+/* Reading colors stays inside the active device's workbench. */
+dialog.a3Sample{--brand:#ffaaa5;width:min(590px,94vw);max-height:90dvh;overflow:auto;border:1px solid #4d5158;border-radius:18px;padding:24px;color:#f5f6f7;background:#24262a;box-shadow:0 22px 100px #0008;text-align:left}
+.a3Sample::backdrop{background:#08090baf;backdrop-filter:blur(4px)}
+.a3Sample .snapTop,.snapButtons,.snapSwitch{display:flex;align-items:center;gap:9px}
+.a3Sample .snapTop{justify-content:space-between}
+.snapTop small{color:var(--brand);font-size:11px;letter-spacing:.1em;font-weight:700}
+.snapTop h2{font-size:21px;line-height:1.45;margin:3px 0 0}
+.snapTop .snapCancel{background:#31343a;color:#d4d6d8;font-size:22px;width:34px;height:34px;border-radius:10px}
+.snapSwitch{background:#1a1b1e;padding:4px;border-radius:10px;margin:18px 0 12px}
+.snapSwitch button,.snapButtons button{min-height:35px;font-size:13px;font-weight:550;white-space:nowrap;color:#c6c9d0;border-radius:7px;padding:4px 12px}
+.snapSwitch button{flex:1}
+.snapSwitch button[aria-pressed=true]{background:#393c43;color:white}
+.snapDesk{border-radius:12px;border:1px solid #37393f;background:#17181b;padding:18px}
+.snapBoard{position:relative;aspect-ratio:16.31/6.43}
+.snapBoard b{position:absolute;border:1.5px solid #15171a;border-radius:5px;background:var(--tone)}
+.snapBoard .lit{box-shadow:inset 0 -3px 0 #0002,inset 0 1px 0 #ffffff4a,0 0 9px color-mix(in srgb,var(--tone),transparent 66%)}
+.snapStatus{font-size:13px;margin:13px 0 6px;color:#f3f3f4;font-variant-numeric:tabular-nums}
+.snapInfo{color:#b4bac3;font-size:12px;line-height:1.65}
+.snapButtons{margin-top:20px;justify-content:flex-end}
+.snapButtons .snapAgain{margin-right:auto}
+.snapButtons button{border:1px solid #494d56}
+.snapButtons .snapImport{background:var(--brand);color:#281c20}
+.a3Sample button:disabled{opacity:.55;cursor:default}
+.a3Sample button:not(:disabled):hover{filter:brightness(1.12);color:white;background:#41454d}
+.a3Sample .snapImport:hover:not(:disabled){background:#ffb8b2;color:#251618}
+.a3History{border-radius:6px;font-variant-numeric:tabular-nums;color:#a6cffe}
+.a3History:not([hidden]){border-bottom:1px solid #33373e;margin:0 0 6px;padding:0 0 6px}
+#keyboard-driver .copyMap{margin-block:9px 0;padding-top:7px}
+#keyboard-driver .a3SampleOpen{white-space:nowrap}
+@media(min-width:901px) and (max-height:880px){
+ #keyboard-driver .copyMap{padding-top:4px;margin-top:5px}
+ #keyboard-driver .mapping .dLabel{margin-block:5px 3px}
+}
+@media(max-width:600px){
+ dialog.a3Sample{padding:16px}
+ .snapDesk{padding:11px}
+ .snapBoard b{border-width:1px;border-radius:3px}
+ .snapSwitch button,.snapButtons button{font-size:12px;padding-inline:8px}
+ .snapButtons{gap:5px}
+}
+@media(min-width:901px) and (max-height:985px){
+ #keyboard-driver:has(#a3Meta:not([hidden])) .mapping .dLabel{margin:6px 0 4px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) .mapping .quickGrid button{min-height:30px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) .mapping .keyRoute{padding-block:7px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) #kdAction{padding-block:7px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) .copyMap{margin-top:6px;padding-top:5px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) .driverFoot{padding-block:6px}
+ #keyboard-driver:has(#a3Meta:not([hidden])) .a3Actions{margin-top:2px}
+}
+@media(min-width:901px) and (max-height:876px){
+ #keyboard-driver:has(#a3Meta:not([hidden])) .a3Editor{padding-bottom:12px}
+ #keyboard-driver .mapping .keyRoute{padding-block:6px}
+ #keyboard-driver .mapping .quickGrid button{min-height:28px}
+ #keyboard-driver .mapping .quickGrid{row-gap:4px}
+ #keyboard-driver .copyMap button{padding-block:3px}
+}
+/* USB palette editor, keeping the three actions on one line. */
+#keyboard-driver .a3Tools.hasStore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#keyboard-driver .a3Tools.hasStore button{min-width:0;padding-inline:2px;font-size:clamp(12px,1vw,14px);white-space:nowrap}
+#keyboard-driver .a3Tools.hasStore .a3Use{background:#303338;color:#e9eaec;border-color:#464a53;font-weight:500}
+#keyboard-driver .a3Tools.hasStore .a3StoreOpen{background:#ffb0ab;color:#361f25;border-color:transparent;font-weight:650}
+.a3Store .lampPick{width:100%;margin-bottom:12px;border:1px solid #50535c;color:#f3f4f6;background:#303338;padding:9px 12px;border-radius:9px;font-size:13px}
+.a3Store .snapStatus.bad{color:#ffaaa5}
+.a3Store .snapInfo,.a3Store .snapStatus{overflow-wrap:anywhere}
+.a3Store .snapSwitch[hidden],.a3Store .lampPick[hidden]{display:none}
+.a3Store .snapTop+.snapSwitch[hidden]+.lampPick+.snapDesk{margin-top:14px}
+#keyboard-driver .pixelGroups .a3Preset{display:inline-flex;align-items:center;gap:6px;color:#e2e5ea;font-weight:500}
+#keyboard-driver .pixelGroups .a3Preset i{height:7px;width:7px;margin-inline:9px;border-radius:50%;background:#ff9438;box-shadow:-8px 0 #579aff,8px 0 #b87dff}
+#keyboard-driver .pixelGroups .a3Preset:hover{color:#fff}

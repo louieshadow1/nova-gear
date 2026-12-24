@@ -1,0 +1,18 @@
+{
+  "name": "迈从 A7 V2 Pro 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "mouse",
+  "capabilities": [
+    "setDpi"
+  ],
+  "controls": {
+    "setDpi": {
+      "label": "目标 DPI（仅本地）",
+      "min": 100,
+      "max": 26000,
+      "step": 100,
+      "value": 1600
+    }
+  }
+}

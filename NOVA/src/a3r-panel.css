@@ -1,0 +1,98 @@
+.driverPanel .a3Monitor{--accent:#93d9b8;--tint:#223632;--level:#91e4b6;position:sticky;top:0;z-index:3;background:#232529;margin-bottom:12px;box-shadow:0 -16px #232529,0 6px #232529}
+.a3Monitor[data-via=bluetooth]{--accent:#95c6ff;--tint:#25364b}
+.a3Monitor[data-via=radio]{--accent:#f8ca8b;--tint:#403228}
+.a3Monitor:is([data-via=offline],[data-via=ambiguous],[data-via=lost],[data-via=preview],[data-via=waiting]){--accent:#b6bac4;--tint:#393c43}
+.a3Monitor[data-low=true]{--level:#ffaaa5}
+.a3Line,.a3Toggle,.a3Value{display:flex;align-items:center}
+.a3Line{background:linear-gradient(100deg,#2b2e33,#272a2e);border:1px solid #41454c;border-radius:11px;padding:9px 6px 9px 10px;gap:8px}
+.a3Line .a3Toggle{gap:10px;flex:1;min-width:0;text-align:left;justify-content:flex-start;padding:0}
+.a3Link{background:var(--tint);border-radius:9px;height:35px;width:35px;display:grid;place-items:center;flex:none;color:var(--accent)}
+.a3Link .ico{width:21px;height:21px;stroke-width:1.85}
+.a3Heading{display:grid;gap:3px;line-height:1.2;white-space:nowrap}
+.a3Heading strong{font-size:14px;font-weight:650;letter-spacing:.2px;color:#f7f7f8}
+.a3Heading small{font:11px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;color:#adb5c1;font-variant-numeric:tabular-nums}
+.a3Value{margin-left:auto;gap:9px;font-size:19px;font-weight:650;color:var(--level);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.a3Value.unknown{color:#c7cbd1;font-size:12px;font-weight:500;white-space:nowrap;letter-spacing:0}
+.a3Cell{display:flex;width:24px;height:13px;padding:2px;border:1.4px solid currentColor;position:relative;border-radius:3px}
+.a3Cell:after{content:'';position:absolute;top:25%;left:calc(100% + 2.5px);height:50%;width:2px;background:currentColor;border-radius:0 2px 2px 0}
+.a3Cell i{border-radius:1px;background:currentColor}
+.a3Line .a3Refresh{color:#b0b6bf;width:28px;height:30px;border-left:1px solid #474a50;padding-left:6px}
+.a3Refresh .ico{height:16px;width:16px}
+.a3Refresh:disabled{opacity:.6}
+.a3Toggle:focus-visible,.a3Refresh:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+#a3Meta{background:#1b1d21;padding:10px 12px;border-radius:9px;margin-top:6px}
+.driverPanel #a3Meta p{color:#c5c9d2;font-size:12px;line-height:1.65;margin:0}
+.a3Bands{display:flex;justify-content:space-between;gap:4px;color:#93d9b8;font-size:11px;margin-top:6px}
+.a3Bands button:nth-child(2){color:#95c6ff}.a3Bands button:nth-child(3){color:#ffaaa5}
+.driverPanel .driverFoot .a3Actions{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin-top:5px;line-height:1.52;font-size:11.5px;color:#b4bac3}
+.a3Hint{overflow-wrap:anywhere}
+.a3Tools{display:flex;gap:7px}
+.driverFoot .a3Tools button,.driverFoot .a3Report button{padding:8px 11px;background:#303338;border:1px solid #464a53;border-radius:7px;color:#e9eaec}
+.driverFoot .a3Tools .a3Use,.driverFoot .a3Report .highlight{background:#ffb0ab;color:#361f25;flex:1;border:1px solid transparent;font-weight:650}
+.driverFoot .a3Tools .a3Use:disabled{background:#3b3d43;color:#a2a6ad}
+.driverPanel .driverFoot :is(.highlight,.a3Use):not(:disabled):hover{background:#ffccc7;color:#2c1d23}
+.driverFoot .a3Report{padding:10px 12px;overflow-wrap:anywhere;border:1px solid #41454c;background:#1d1f22;border-radius:8px;color:#c7e8d7;font-size:12px;white-space:pre-line}
+.driverFoot .a3Report.bad{color:#ffb0ab}
+.a3Report pre{font-family:inherit;font-size:12px;line-height:1.6;max-height:95px;overflow:auto;margin:7px 0}
+.a3History{color:#e8d8c2;font-size:12px;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.driverPanel .a3Monitor{position:relative;box-shadow:none}
+.a3Editor{display:flex;flex-direction:column}
+@media(min-width:901px){
+ #keyboard-driver{overflow:hidden}
+ #keyboard-driver .a3Editor{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#555a61 transparent;margin-right:-10px;padding-right:10px}
+ .a3Editor>*{flex:none}
+ .a3Editor .driverFoot{margin-top:auto}
+}
+.a3Bands button{border-radius:6px;font-size:11px;color:#93d9b8;font-weight:550;padding:4px 6px;background:#20332e}
+.a3Bands button:is([aria-pressed=true],:hover:not(:disabled)){outline:1px solid currentColor;outline-offset:1px}
+.a3Bands button:disabled{opacity:1}
+.a3Value[data-estimate="0"] b{font-size:15px;color:#93d9b8}
+.a3Value[data-estimate="1"] b{font-size:15px;color:#95c6ff}
+.a3Value[data-estimate="2"] b{font-size:15px;color:#ffaaa5}
+.a3Bands button:nth-child(2){background:#233143}
+.a3Bands button:nth-child(3){background:#3b272b}
+.a3Monitor[data-via=usb] .a3Value b{color:#9aded0}
+.a3Monitor[data-via=usb] .a3Value b:before{content:"";display:inline-block;border-radius:50%;background:currentColor;height:6px;width:6px;margin:0 6px 2px 0}
+@media(max-height:810px) and (min-width:901px){
+ #keyboard-driver .a3Line{padding-block:5px}
+ #keyboard-driver .a3Monitor{margin-bottom:6px}
+ #keyboard-driver .driverFoot{padding-block:6px}
+ #keyboard-driver .a3Bands button{padding-block:1px}
+ #keyboard-driver .dLabel{margin:5px 0 3px}
+ #keyboard-driver .a3Tools button{padding-block:6px}
+ #keyboard-driver .a3Actions{margin-top:3px;gap:4px}
+}
+.driverFoot .a3Report button{margin:7px 7px 0 0;padding:6px 10px}
+.driverFoot .a3Report select{width:100%;padding:7px;background:#303338;border:1px solid #464a53;border-radius:7px;margin-top:8px;color:white}
+.driverPanel .driverFoot .confirmReset{z-index:4;bottom:auto;min-height:58px}
+@media(min-width:901px){
+ .driving .info{height:clamp(522px,calc(93dvh - 207px),845px)}
+ .driving .driverPanel .dLabel{margin:11px 0 6px}
+ .driving .driverFoot{padding:12px 0 11px}
+ .driving .more{padding-block:10px}
+}
+@media(min-width:901px) and (max-height:880px){
+ .driving .driverPanel .dLabel{margin:7px 0 4px}
+ .driving .driverPanel .a3Monitor{margin-bottom:8px}
+ .driving .driverFoot{padding:9px 0}.a3Line{padding-block:7px}
+ .driving .driverPanel .quickGrid button,.driving .driverPanel .effectGrid button{min-height:30px}
+ .driving .driverPanel .keyRoute{padding:7px 3px}
+ .driving .driverPanel #kdAction{padding-block:7px}
+}
+@media(max-width:900px){
+ .driverPanel .a3Monitor{position:relative;box-shadow:none;margin-bottom:10px;z-index:1}
+}
+@media(max-width:365px){
+ .a3Line{gap:5px}.a3Line .a3Toggle{gap:6px}.a3Link{width:29px;height:31px}.a3Value{font-size:16px}.a3Heading strong{font-size:12.5px}
+}
+.a3Cable{border-top:1px solid #34383e;padding-top:8px;margin-top:9px;font-size:12px}
+.a3Cable[hidden],.a3Cable .cableGuide[hidden]{display:none}
+.a3Cable .cableRow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.a3Cable .cableRow strong{color:#d9dde1;font-size:12px;font-weight:600}
+.a3Cable .cableRow button{padding:4px 9px;border:1px solid #4b5058;color:#dce0e7;border-radius:6px;font-size:11.5px;white-space:nowrap}
+.a3Cable .cableRow button:disabled{opacity:.55}
+.a3Cable .cableRow button:not(:disabled):hover{color:#fff;background:#393d42}
+.a3Cable .cableGuide{display:grid;grid-template-columns:repeat(3,1fr);margin:7px 0 6px;border:1px solid #35383d;background:#141619;border-radius:6px;padding:3px;font-size:11px;text-align:center;color:#abb0b8;line-height:20px}
+.a3Cable .cableGuide span:nth-child(2){background:#35312d;border-radius:4px;color:#ffd09c;font-weight:600}
+.a3Cable .cableResult{margin:5px 0 0;color:#b2b9c4;line-height:1.55}
+.a3Monitor[data-via=usb] .cableResult{color:#aae1cd}

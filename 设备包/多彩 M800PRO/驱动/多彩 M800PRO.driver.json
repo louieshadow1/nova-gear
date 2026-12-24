@@ -1,0 +1,40 @@
+{
+  "name": "多彩 M800PRO 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "mouse",
+  "capabilities": [
+    "setDpi",
+    "setPollingRate",
+    "setProfile"
+  ],
+  "controls": {
+    "setDpi": {
+      "min": 50,
+      "max": 26000,
+      "step": 50,
+      "value": 1600
+    },
+    "setPollingRate": {
+      "label": "回报率",
+      "options": [
+        "125 Hz",
+        "250 Hz",
+        "500 Hz",
+        "1000 Hz"
+      ],
+      "value": "1000 Hz"
+    },
+    "setProfile": {
+      "label": "工作模式",
+      "options": [
+        "省电",
+        "办公",
+        "游戏",
+        "电竞"
+      ],
+      "value": "办公"
+    }
+  },
+  "adapter": "m800-pro"
+}

@@ -1,0 +1,96 @@
+<div class="shell">
+    
+    <main>
+      <div class="titlebar">
+        <div>
+          
+          <p>老薛 980<span></span>双模无背光<span></span>高特水蜜桃轴 V1</p>
+        </div>
+        <button id="refresh" class="button minor" type="button"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15.9-4.9L21 8m0-5v5h-5M21 14A9 9 0 0 1 5.1 19L3 16m0 5v-5h5"/></svg>刷新状态</button>
+      </div>
+      <section class="device-strip" aria-label="键盘连接与电量">
+        <div class="connection">
+          <div class="connection-head"><h2>连接方式</h2><span id="connection-detail" aria-live="polite">自动检测中</span></div>
+          <div class="modes" role="group" aria-label="连接档位">
+            <button type="button" data-mode="usb" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21V3m0 0-3 3m3-3 3 3M12 14l-5-4V7m5 10 5-4v-2"/><circle cx="7" cy="6" r="1.1"/><rect x="16" y="8" width="2" height="2"/></svg>
+              <strong>有线</strong><span id="usb-status">检测中</span>
+            </button>
+            <button type="button" data-mode="bluetooth" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 3v18l5-5L7 7m4-4 5 5-9 9"/></svg>
+              <strong>蓝牙</strong><span id="bluetooth-status">检测中</span>
+            </button>
+          </div>
+        </div>
+        <article class="metric battery-card" data-battery="unknown">
+          <div class="battery-top"><p>蓝牙电量</p><span id="battery-source"></span></div>
+          <div class="battery-readout">
+            <strong id="battery-value">—</strong>
+            <div class="battery-meter" aria-hidden="true"><div><i></i></div></div>
+          </div>
+          <span id="battery-detail" aria-live="polite">等待连接状态</span>
+        </article>
+      </section>
+      <div class="workspace">
+        <section class="panel stage" aria-labelledby="preview-title">
+          <div class="panel-head">
+            <h2 id="preview-title"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2m2 4h.2m3.7 0h.2m3.7 0h.2m3.7 0h.2M6 12h.2m3.7 0h.2m3.7 0h.2m3.7 0h.2M8 15h8"/></svg>键位预览</h2>
+            <button type="button" id="zoom-keys" aria-pressed="false" aria-controls="board"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg><span>放大键盘</span></button>
+            <span class="board-label"><i></i><i></i><i></i>98 键</span>
+          </div>
+          <div class="board-area">
+            <div id="board" class="keyboard" role="group" aria-label="98 键键位图"></div>
+          </div>
+          <div class="stage-foot">
+            <div>
+              <strong id="preview-state" aria-live="polite">选择一个键帽</strong>
+              <p id="preview-hint">点击键帽编辑此方案。</p>
+            </div>
+            <button id="simulate" class="button minor" type="button" aria-pressed="false">模拟按键</button>
+          </div>
+        </section>
+        <section class="panel editor" aria-labelledby="editor-title">
+          <div class="panel-head">
+            <h2 id="editor-title"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>按键映射</h2>
+            <span id="editing-mode"></span>
+          </div>
+          <div class="edit-body">
+            <div class="field-heading">
+              <span>当前按键</span>
+              <button id="restore" class="text-button" type="button">恢复本键</button>
+            </div>
+            <div class="route"><strong id="from-label">Esc</strong><span aria-hidden="true">→</span><strong id="to-label">Esc</strong></div>
+            <div class="field-heading target-heading">
+              <label for="target">映射到</label>
+              <button id="pick" class="text-button" type="button" aria-pressed="false">在键盘上选</button>
+            </div>
+            <select id="target"></select>
+            <h3>快捷分配</h3>
+            <div class="quick">
+              <button type="button" data-assign="copy"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M9 9h11v12H9zM5 16H3V3h11v2"/></svg>复制</button>
+              <button type="button" data-assign="paste"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M9 12h6M9 16h4"/></svg>粘贴</button>
+              <button type="button" data-assign="undo"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12"/></svg>撤销</button>
+              <button type="button" data-assign="mute"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></svg>静音</button>
+              <button type="button" data-assign="play"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M4 5v14l10-7ZM17 5v14M21 5v14"/></svg>播放 / 暂停</button>
+              <button type="button" data-assign="disabled"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 6l12 12"/></svg>禁用</button>
+            </div>
+          </div>
+          <div class="editor-foot">
+            <div class="editor-status"><strong id="saved" aria-live="polite">本机方案</strong><span id="map-count">0 个已改</span></div>
+            <p>映射和快捷操作仅在控制台预览。</p>
+            <div class="editor-actions">
+              <button id="export" class="button accent" type="button"><svg viewBox="0 0 24 24" class="ui-icon" focusable="false" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出方案</button>
+              <button id="reset" class="text-button" type="button">重置方案</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="reset-dialog">
+      <form method="dialog">
+        <h2>重置当前方案？</h2>
+        <p>将清除当前方案的全部本地映射。</p>
+        <div><button class="button minor" value="cancel">取消</button><button class="button accent" value="reset">重置</button></div>
+      </form>
+    </dialog>
+  </div>

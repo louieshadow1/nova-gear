@@ -1,0 +1,34 @@
+/* Black shell, silver logo and restrained red rim light for the A7 only. */
+#exhibit[data-device="show:mchose-a7-v2-pro"]{
+  --brand:#ff8178;--glow:#46272b;--primary:#ba2929;--hover:#d92e2e
+}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .assets{margin-left:auto}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .stage.mchose{
+  background:radial-gradient(ellipse at 10% 89%,#9520193d,transparent 40%),radial-gradient(ellipse at 79% 13%,#ad16131f,transparent 42%),radial-gradient(ellipse at center,#3b393f,#151416 70%,#100e10)
+}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .stage.alt{background:radial-gradient(ellipse at 50% 40%,#5a616b,#212328 77%,#191a1d)}
+.mchose .floor{position:absolute;left:24%;width:52%;top:72%;height:14%;background:#0008;filter:blur(28px);z-index:-1;border-radius:50%}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .bigpic{position:relative}
+#exhibit [data-do=mchose-photo]{position:absolute;right:12px;bottom:12px;padding:8px;border-radius:9px;background:#15151a99;color:#fff;border:1px solid #fff4;backdrop-filter:blur(9px)}
+#exhibit [data-do=mchose-photo]:hover{background:#3c393c}
+#modal.a7-photo{width:max-content;max-width:96vw;max-height:96dvh;border:1px solid #ffffff25;border-radius:16px;padding:0;overflow:hidden;background:#141315}
+#modal.a7-photo img{display:block;max-height:92dvh;max-width:94vw;object-fit:contain;cursor:zoom-out}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .partsTab{display:block;overflow-y:auto;scrollbar-width:thin;padding:14px;scrollbar-color:#565b65 transparent}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .partlist{padding:0;gap:7px;max-height:none;overflow:visible}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .overviewBody .speeds [aria-pressed=true]{background:var(--glow);color:var(--brand);border-color:var(--brand)}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .reel button{white-space:nowrap;gap:8px;min-width:0}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .reel button img{width:min(3.8vw,54px);object-fit:cover}
+#exhibit[data-device="show:mchose-a7-v2-pro"] .catalog-specs p{margin:12px 0;line-height:1.8}
+@media(max-width:640px){
+ #exhibit[data-device="show:mchose-a7-v2-pro"] .reel{gap:6px}
+ #exhibit[data-device="show:mchose-a7-v2-pro"] .reel button{flex-direction:column;padding:5px;gap:4px}
+ #exhibit[data-device="show:mchose-a7-v2-pro"] .reel button img{width:100%;height:34px}
+}
+@media(min-width:901px) and (max-width:1310px){
+ #exhibit .labTitle:has([data-id="show:mchose-a7-v2-pro"]) .device{padding:6px 8px;gap:5px;font-size:12px}
+ #exhibit .labTitle:has([data-id="show:mchose-a7-v2-pro"]) .device img{width:33px;height:27px}
+}
+@media(min-width:901px) and (max-width:1070px){
+ #exhibit .labTitle:has([data-id="show:mchose-a7-v2-pro"]) .device img{display:none}
+}
+

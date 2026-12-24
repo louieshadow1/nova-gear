@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "nimbus-headset",
+  "name": "Nimbus 耳机",
+  "category": "headset",
+  "driver": true
+}

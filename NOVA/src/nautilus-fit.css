@@ -1,0 +1,54 @@
+:host{line-height:1.4;font-size:14px;background:#191d24;text-align:left}
+.shell{padding:0 16px 16px}
+.titlebar{margin:10px 0;min-height:29px;align-items:center}
+.titlebar p{margin:0;font-size:13px}
+#refresh{font-size:12px;padding:6px 10px}
+.device-strip{margin-bottom:14px}
+.panel-head{min-height:45px;padding:10px 16px}
+.edit-body,.editor-foot{padding:11px 16px}
+.editor-actions,.target-heading,h3{margin-top:10px}
+.board-area{min-height:0;padding-block:28px 42px}
+.stage-foot{min-height:64px;padding-block:10px}
+@media(min-width:901px){
+ .workspace{grid-template-columns:minmax(0,1fr) clamp(288px,24vw,340px);gap:14px}
+ .device-strip{grid-template-columns:minmax(0,1fr) clamp(288px,24vw,340px)}
+ .connection,.battery-card{padding:10px 16px}
+ .connection{gap:8px}
+ .modes button{padding-inline:10px}
+ .quick button{min-height:34px}
+}
+@media(min-width:901px) and (max-width:1120px){
+ .modes button{font-size:12px;gap:3px;padding-inline:7px}
+ .modes button svg{width:15px}
+ .connection{padding-inline:11px}
+ .connection-head{min-width:92px}
+}
+@media(max-width:700px){
+ .shell{padding:0 8px 10px}
+ .titlebar p{font-size:11px}
+ .titlebar{margin:8px 0}
+ #refresh{white-space:nowrap;padding:6px}
+ .connection-head{flex-wrap:wrap;gap:4px}
+ .board-area{padding-block:26px 40px}
+ .device-strip{margin-bottom:10px}
+}
+@media(max-width:530px){.titlebar p{font-size:0;gap:0}.titlebar p span{display:none}.titlebar p::before{content:'双模无背光 · 98 键';font-size:12px}}
+#zoom-keys{display:none}
+@media(max-width:650px){
+ #zoom-keys{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;color:var(--gold);background:#333137;border:1px solid #625338;border-radius:7px;padding:6px 10px}
+ #zoom-keys .ui-icon{width:15px;height:15px}
+ .board-label{display:none}
+ .board-area:not(.magnified){min-height:0;grid-template-columns:minmax(0,1fr);padding:24px 9px 34px;overflow:hidden}
+ .board-area:not(.magnified) .keyboard{min-width:0;margin-right:0}
+ .stage-foot{padding:10px;flex-wrap:wrap}
+ .connection-head{gap:8px}
+ .connection-head h2{font-size:13px}
+ .modes button{padding:6px 5px}
+}
+@media(min-width:651px) and (max-width:900px){
+ .device-strip{grid-template-columns:minmax(0,1fr) minmax(210px,.68fr)}
+ .connection-head{flex-direction:row;gap:6px}
+ .modes{width:100%}
+ .modes button{font-size:12px;gap:4px;padding:7px 6px}
+}
+@media(max-width:350px){ .connection,.battery-card{padding-inline:8px}.panel-head{padding-inline:10px} }

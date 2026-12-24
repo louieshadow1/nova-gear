@@ -1,0 +1,23 @@
+{
+  "name": "Orbit Audio",
+  "version": "1.0",
+  "category": "other",
+  "type": "profile",
+  "capabilities": [
+    "volume",
+    "mute",
+    "setEq",
+    "setRgb"
+  ],
+  "controls": {
+    "volume": {
+      "label": "主音量",
+      "step": 2,
+      "value": 40
+    },
+    "setRgb": {
+      "label": "环形灯",
+      "value": "#41efcf"
+    }
+  }
+}

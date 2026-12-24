@@ -1,0 +1,5 @@
+{
+  "schemaVersion":1,"deviceId":"studio-monitor","category":"speaker","name":"Studio 监听音箱",
+  "description":"文件接口示例。适配器只接收并保存模拟参数，不改变系统音量。",
+  "driver":{"type":"profile","name":"Studio Link","version":"1.0","bridge":"folder-v1","capabilities":["volume","mute"]}
+}

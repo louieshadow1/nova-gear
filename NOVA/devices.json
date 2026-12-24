@@ -1,0 +1,961 @@
+[
+  {
+    "id": "basilisk-x",
+    "transports": [
+      "radio",
+      "bluetooth"
+    ],
+    "defaultMode": "radio",
+    "template": "mouse",
+    "brand": "RAZER",
+    "name": "雷蛇 巴塞利斯蛇 X 极速版",
+    "short": "巴蛇 X 极速版",
+    "model": "Basilisk X HyperSpeed",
+    "subtitle": "右手型无线鼠标",
+    "tagline": "拇指托与双侧键，沿掌心展开。",
+    "desc": "从磁吸后盖开始，逐步移开电池、接收器、按键与侧裙，观察主板和底座。蓝绿反光来自展示灯光。",
+    "features": [
+      "右手握持",
+      "双侧键",
+      "磁吸后盖"
+    ],
+    "specs": [
+      [
+        "参考型号",
+        "RZ01-03150"
+      ],
+      [
+        "连接方式",
+        "2.4 GHz / 蓝牙"
+      ],
+      [
+        "供电",
+        "1 节 AA 电池"
+      ],
+      [
+        "接收器",
+        "USB，仓内收纳"
+      ],
+      [
+        "结构展示",
+        "16 组 · 四段拆解"
+      ],
+      [
+        "配色",
+        "石墨黑"
+      ]
+    ],
+    "color": "#197466",
+    "views": [
+      "整机",
+      "分解",
+      "俯视"
+    ],
+    "stages": [
+      "整机",
+      "后盖",
+      "电池与接收器",
+      "按键与侧裙",
+      "主板与底座"
+    ],
+    "parts": [
+      {
+        "id": "left",
+        "name": "左主键",
+        "desc": "左侧独立按键壳，展开后可观察下方的微动位置。",
+        "modelNode": "part_left",
+        "color": "#197466"
+      },
+      {
+        "id": "right",
+        "name": "右主键",
+        "desc": "右侧按键壳沿机身曲面延伸，与左主键分别安装。",
+        "modelNode": "part_right",
+        "color": "#197466"
+      },
+      {
+        "id": "cover",
+        "name": "磁吸后盖",
+        "desc": "覆盖掌托区域，下方是电池与 USB 接收器的收纳空间。",
+        "modelNode": "part_cover",
+        "color": "#197466"
+      },
+      {
+        "id": "dpi",
+        "name": "DPI 键",
+        "desc": "位于滚轮后方，用于切换灵敏度挡位。",
+        "modelNode": "part_dpi",
+        "color": "#197466"
+      },
+      {
+        "id": "wheel",
+        "name": "滚轮与轮轴",
+        "desc": "中央滚轮、转轴和外圈纹理组成一组，可旋转观察两端。",
+        "modelNode": "part_wheel",
+        "color": "#197466"
+      },
+      {
+        "id": "cell",
+        "name": "AA 电池",
+        "desc": "单节电池位于掌托下方，取出后可看到电池仓。",
+        "modelNode": "part_cell",
+        "color": "#197466"
+      },
+      {
+        "id": "receiver",
+        "name": "USB 接收器",
+        "desc": "小型无线接收器收在后盖下的独立槽位。",
+        "modelNode": "part_receiver",
+        "color": "#197466"
+      },
+      {
+        "id": "frame",
+        "name": "中框与电池仓",
+        "desc": "承托上盖和按键，在中部留出供电及收纳位置。",
+        "modelNode": "part_frame",
+        "color": "#197466"
+      },
+      {
+        "id": "thumb",
+        "name": "左侧胶与拇指托",
+        "desc": "从左侧向下延伸的弧面，支撑拇指并包住机身边缘。",
+        "modelNode": "part_thumb",
+        "color": "#197466"
+      },
+      {
+        "id": "grip",
+        "name": "右侧胶",
+        "desc": "右侧握持面带有细密的防滑纹理。",
+        "modelNode": "part_grip",
+        "color": "#197466"
+      },
+      {
+        "id": "side",
+        "name": "双侧键",
+        "desc": "排列在拇指托上方的两枚侧键。",
+        "modelNode": "part_side",
+        "color": "#197466"
+      },
+      {
+        "id": "pcb",
+        "name": "主板与微动",
+        "desc": "主板承载按键微动、滚轮与传感器所在区域。内部布局为示意。",
+        "modelNode": "part_pcb",
+        "color": "#197466"
+      },
+      {
+        "id": "lens",
+        "name": "光学透镜",
+        "desc": "位于主板下方，对准底壳开孔。",
+        "modelNode": "part_lens",
+        "color": "#197466"
+      },
+      {
+        "id": "base",
+        "name": "底壳与模式开关",
+        "desc": "翻到底部可查看模式开关与光学窗口。",
+        "modelNode": "part_base",
+        "color": "#197466"
+      },
+      {
+        "id": "screws",
+        "name": "固定螺丝",
+        "desc": "分组展示连接机壳的紧固件，位置和数量仅作示意。",
+        "modelNode": "part_screws",
+        "color": "#197466"
+      },
+      {
+        "id": "feet",
+        "name": "底部脚贴",
+        "desc": "底面与桌垫接触的滑动区域，沿机身边缘分布。",
+        "modelNode": "part_feet",
+        "color": "#197466"
+      }
+    ],
+    "assets": {
+      "model": "assets/basilisk-x/model.glb",
+      "hero": "assets/basilisk-x/hero.webp",
+      "card": "assets/basilisk-x/card.webp",
+      "thumb": "assets/basilisk-x/thumb.webp",
+      "exploded": "assets/basilisk-x/exploded.webp",
+      "detail": "assets/basilisk-x/detail.webp",
+      "room": "assets/basilisk-x/room.webp",
+      "front": "assets/basilisk-x/front.webp",
+      "atlas": "assets/basilisk-x/atlas.webp",
+      "desk": "assets/basilisk-x/desk.webp",
+      "portraitAtlas": "assets/basilisk-x/portrait.webp"
+    },
+    "drivers": [],
+    "transition": {
+      "width": 426,
+      "height": 564,
+      "columns": 6,
+      "count": 30,
+      "startWidth": 294.339776203113,
+      "endWidth": 346.62262473874284,
+      "deskRatio": 0.8646550377247119,
+      "portrait": {
+        "width": 426,
+        "height": 564,
+        "columns": 6,
+        "count": 30,
+        "startWidth": 294.33981810980845,
+        "endWidth": 332.8189185793403,
+        "deskRatio": 1.0401856332497903
+      }
+    }
+  },
+  {
+    "id": "a3-rosy",
+    "template": "keyboard",
+    "brand": "JAMESDONKEY",
+    "name": "贱驴 A3 瑰奇",
+    "short": "A3 瑰奇",
+    "model": "A3 Rosy",
+    "subtitle": "三模机械键盘",
+    "tagline": "奶白键面，配一颗瑰红旋钮。",
+    "desc": "红色 Esc、回车和长空格与底壳呼应。沿八层结构展开，可以从键帽一路看到轴体、定位板、消音材料和电路板。",
+    "features": [
+      "81 键布局",
+      "金属旋钮",
+      "红白原色"
+    ],
+    "specs": [
+      [
+        "参考型号",
+        "JamesDonkey A3"
+      ],
+      [
+        "连接方式",
+        "2.4 GHz / 蓝牙 / USB"
+      ],
+      [
+        "按键布局",
+        "81 键 + 旋钮"
+      ],
+      [
+        "结构",
+        "Gasket Pro"
+      ],
+      [
+        "轴体",
+        "月影白轴"
+      ],
+      [
+        "配色",
+        "瑰奇红白"
+      ]
+    ],
+    "color": "#ae3745",
+    "views": [
+      "整机",
+      "分解",
+      "旋钮"
+    ],
+    "stages": [
+      "整机",
+      "微展",
+      "半展",
+      "展开",
+      "全展"
+    ],
+    "parts": [
+      {
+        "id": "keycaps",
+        "name": "键帽与旋钮",
+        "desc": "81 枚键帽与右上角金属旋钮。红色 Esc、回车和长空格点缀奶白色键面。",
+        "modelNode": "part_keycaps",
+        "color": "#ae3745"
+      },
+      {
+        "id": "case",
+        "name": "上盖",
+        "desc": "沿键区开孔的奶白色外框，包围主键区、方向键与旋钮。",
+        "modelNode": "part_case",
+        "color": "#ae3745"
+      },
+      {
+        "id": "switches",
+        "name": "轴体与卫星轴",
+        "desc": "月影白轴位于键帽下方，卫星轴为回车、空格等大键提供平衡支撑。",
+        "modelNode": "part_switches",
+        "color": "#ae3745"
+      },
+      {
+        "id": "plate",
+        "name": "PC 定位板",
+        "desc": "半透明定位板为轴体提供定位孔，边缘与壳体相接。",
+        "modelNode": "part_plate",
+        "color": "#ae3745"
+      },
+      {
+        "id": "foam",
+        "name": "EVA 消音棉",
+        "desc": "贴合定位板下方的开孔夹层，填充板间空间。",
+        "modelNode": "part_foam",
+        "color": "#ae3745"
+      },
+      {
+        "id": "pcb",
+        "name": "PCB 与电池",
+        "desc": "电路板正面展示开关位置，转到底面可观察电池与插座。",
+        "modelNode": "part_pcb",
+        "color": "#ae3745"
+      },
+      {
+        "id": "pad",
+        "name": "硅胶底垫",
+        "desc": "位于电路板和底壳之间，为电池留出空间。",
+        "modelNode": "part_pad",
+        "color": "#ae3745"
+      },
+      {
+        "id": "base",
+        "name": "底壳",
+        "desc": "瑰红色下壳包含脚撑、接口与模式开关。单独查看时可观察底部。",
+        "modelNode": "part_base",
+        "color": "#ae3745"
+      }
+    ],
+    "assets": {
+      "model": "assets/a3-rosy/model.glb",
+      "hero": "assets/a3-rosy/hero.webp",
+      "card": "assets/a3-rosy/card.webp",
+      "thumb": "assets/a3-rosy/thumb.webp",
+      "exploded": "assets/a3-rosy/exploded.webp",
+      "detail": "assets/a3-rosy/detail.webp",
+      "room": "assets/a3-rosy/room.webp",
+      "front": "assets/a3-rosy/front.webp",
+      "atlas": "assets/a3-rosy/atlas.webp",
+      "desk": "assets/a3-rosy/desk.webp",
+      "portraitAtlas": "assets/a3-rosy/portrait.webp"
+    },
+    "drivers": [],
+    "transition": {
+      "width": 900,
+      "height": 460,
+      "columns": 6,
+      "count": 30,
+      "startWidth": 798.7074047165296,
+      "endWidth": 850.6891621695651,
+      "deskRatio": 0.39915926599016305,
+      "portrait": {
+        "width": 900,
+        "height": 460,
+        "columns": 6,
+        "count": 30,
+        "startWidth": 798.7075723305978,
+        "endWidth": 849.0339493545641,
+        "deskRatio": 0.4266392473638304
+      }
+    }
+  },
+  {
+    "id": "nautilus-980",
+    "template": "keyboard",
+    "brand": "CUSTOM",
+    "name": "客制化鹦鹉螺 980",
+    "short": "鹦鹉螺 980",
+    "model": "Nautilus 980",
+    "subtitle": "双模机械键盘",
+    "tagline": "深蓝、靛紫与一枚明黄色空格。",
+    "desc": "明黄色外壳包围蓝紫色键帽，右侧保留独立数字区。沿七层结构展开，选中轴体可单独查看高特水蜜桃轴一代。",
+    "features": [
+      "98 键布局",
+      "高特水蜜桃轴 V1",
+      "蓝牙与有线"
+    ],
+    "specs": [
+      [
+        "配列",
+        "980 · 98 键"
+      ],
+      [
+        "连接方式",
+        "蓝牙 / USB 有线"
+      ],
+      [
+        "轴体",
+        "高特水蜜桃轴 V1"
+      ],
+      [
+        "背光",
+        "无背光"
+      ],
+      [
+        "外壳",
+        "明黄色"
+      ],
+      [
+        "键帽",
+        "蓝紫配色 · 黄空格"
+      ]
+    ],
+    "color": "#ffcc65",
+    "views": [
+      "整机",
+      "分解",
+      "俯视"
+    ],
+    "stages": [
+      "整机",
+      "微展",
+      "半展",
+      "展开",
+      "全展"
+    ],
+    "studio": "nautilus",
+    "angles": [
+      [
+        -19,
+        49
+      ],
+      [
+        -14.25,
+        43.75
+      ],
+      [
+        -4,
+        32
+      ],
+      [
+        6.25,
+        20.25
+      ],
+      [
+        11,
+        15
+      ]
+    ],
+    "single": [
+      -22,
+      32
+    ],
+    "lights": [
+      "黄白棚拍",
+      "自然光"
+    ],
+    "transports": [
+      "bluetooth",
+      "usb"
+    ],
+    "defaultMode": "bluetooth",
+    "frontRatio": 0.3780487804878049,
+    "wallWidth": 18.52,
+    "parts": [
+      {
+        "id": "caps",
+        "name": "键帽",
+        "modelNode": "part_caps",
+        "desc": "深蓝字母区配靛紫修饰键，黄色长空格呼应外壳。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "case",
+        "name": "上盖",
+        "modelNode": "part_case",
+        "desc": "数字区上方有三个内嵌指示灯孔，居中排列在两排按键之间。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "switches",
+        "name": "高特水蜜桃轴 V1",
+        "modelNode": "part_switches",
+        "desc": "单轴特写取自 Esc 键位。旋转可看粉色分壳、黄色十字轴心和底部三脚。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "plate",
+        "name": "定位板",
+        "modelNode": "part_plate",
+        "desc": "固定各轴体，保持每一排键位对齐。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "pcb",
+        "name": "PCB 电路板",
+        "modelNode": "part_pcb",
+        "desc": "电路板位于定位板下方，安装位与按键一一对应。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "foam",
+        "name": "消音垫",
+        "modelNode": "part_foam",
+        "desc": "位于电路板和底壳之间的缓冲层。",
+        "color": "#ffcc65"
+      },
+      {
+        "id": "tray",
+        "name": "底壳",
+        "modelNode": "part_tray",
+        "desc": "底部托住内部组件，可转动查看脚垫和接口。",
+        "color": "#ffcc65"
+      }
+    ],
+    "assets": {
+      "model": "assets/nautilus-980/model.glb",
+      "hero": "assets/nautilus-980/hero.webp",
+      "card": "assets/nautilus-980/card.webp",
+      "thumb": "assets/nautilus-980/thumb.webp",
+      "exploded": "assets/nautilus-980/exploded.webp",
+      "detail": "assets/nautilus-980/detail.webp",
+      "room": "assets/nautilus-980/room.webp",
+      "front": "assets/nautilus-980/front.webp",
+      "atlas": "assets/nautilus-980/atlas.webp",
+      "desk": "assets/nautilus-980/desk.webp",
+      "portraitAtlas": "assets/nautilus-980/portrait.webp"
+    },
+    "drivers": [],
+    "transition": {
+      "width": 960,
+      "height": 466,
+      "columns": 6,
+      "count": 30,
+      "startWidth": 889.2138677022838,
+      "endWidth": 941.3121336172663,
+      "deskRatio": 0.37965387353860464,
+      "portrait": {
+        "width": 960,
+        "height": 466,
+        "columns": 6,
+        "count": 30,
+        "startWidth": 889.2124629977102,
+        "endWidth": 943.2356470180544,
+        "deskRatio": 0.3960247662971343
+      }
+    }
+  },
+  {
+    "id": "aj159-apex",
+    "template": "mouse",
+    "brand": "AJAZZ",
+    "name": "黑爵 AJ159 APEX",
+    "short": "AJ159 APEX",
+    "model": "AJ159 APEX",
+    "subtitle": "青空蓝无线鼠标",
+    "tagline": "青空蓝磨砂机身与独立磁吸座。",
+    "desc": "弧形掌托与独立主键采用青空蓝配色。上桌时鼠标落在蓝纹垫上，磁吸底座摆在鼠标垫前方。",
+    "features": [
+      "青空蓝",
+      "双侧键",
+      "独立磁吸座"
+    ],
+    "specs": [
+      [
+        "产品型号",
+        "AJ159 APEX"
+      ],
+      [
+        "配色",
+        "青空蓝"
+      ],
+      [
+        "连接方式",
+        "蓝牙 / 2.4G / 有线"
+      ],
+      [
+        "机身灯光",
+        "无灯光"
+      ],
+      [
+        "充电底座",
+        "磁吸式"
+      ],
+      [
+        "底座接口",
+        "USB-C"
+      ]
+    ],
+    "color": "#86e4fa",
+    "views": [
+      "整机",
+      "套装",
+      "底座"
+    ],
+    "stages": [
+      "整机",
+      "微展",
+      "半展",
+      "展开",
+      "全展"
+    ],
+    "studio": "sky",
+    "angles": [
+      [
+        -137,
+        27
+      ],
+      [
+        -109,
+        35
+      ],
+      [
+        -73,
+        30
+      ],
+      [
+        -56,
+        25
+      ],
+      [
+        -42,
+        23
+      ]
+    ],
+    "single": [
+      -34,
+      36
+    ],
+    "lights": [
+      "冷白棚拍",
+      "自然光"
+    ],
+    "transports": [
+      "radio",
+      "bluetooth",
+      "usb"
+    ],
+    "defaultMode": "radio",
+    "frontRatio": 1.8634146341463416,
+    "wallWidth": 3.87,
+    "parts": [
+      {
+        "id": "buttons",
+        "name": "左右主键",
+        "modelNode": "part_buttons",
+        "desc": "独立左右按键，内侧留有滚轮开口。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "wheel",
+        "name": "滚轮",
+        "modelNode": "part_wheel",
+        "desc": "带细密防滑槽的滚轮与两侧轮圈。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "palm",
+        "name": "掌托上壳",
+        "modelNode": "part_palm",
+        "desc": "青空蓝哑光后壳，掌托向两侧自然收拢。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "side",
+        "name": "侧键",
+        "modelNode": "part_side",
+        "desc": "左侧的两枚拇指键及深色边框。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "frame",
+        "name": "机身与接口",
+        "modelNode": "part_frame",
+        "desc": "侧裙连接前后壳体，前端为 USB-C 接口。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "base",
+        "name": "底板与脚贴",
+        "modelNode": "part_base",
+        "desc": "底部可见脚贴、传感器开孔、模式拨杆和磁吸充电触点。",
+        "color": "#86e4fa"
+      },
+      {
+        "id": "dock",
+        "name": "磁吸底座",
+        "modelNode": "part_dock",
+        "desc": "独立的青空蓝磁吸座，顶部有定位导轨及触点。上桌后位于鼠标垫靠显示器的一侧。",
+        "color": "#86e4fa"
+      }
+    ],
+    "assets": {
+      "model": "assets/aj159-apex/model.glb",
+      "hero": "assets/aj159-apex/hero.webp",
+      "card": "assets/aj159-apex/card.webp",
+      "thumb": "assets/aj159-apex/thumb.webp",
+      "exploded": "assets/aj159-apex/exploded.webp",
+      "detail": "assets/aj159-apex/detail.webp",
+      "room": "assets/aj159-apex/room.webp",
+      "front": "assets/aj159-apex/front.webp",
+      "atlas": "assets/aj159-apex/atlas.webp",
+      "desk": "assets/aj159-apex/desk.webp",
+      "portraitAtlas": "assets/aj159-apex/portrait.webp"
+    },
+    "drivers": [],
+    "transition": {
+      "width": 426,
+      "height": 564,
+      "columns": 6,
+      "count": 30,
+      "startWidth": 239.79324438408705,
+      "endWidth": 337.9951778550388,
+      "deskRatio": 0.7981475000695185,
+      "portrait": {
+        "width": 426,
+        "height": 564,
+        "columns": 6,
+        "count": 30,
+        "startWidth": 239.79380839271607,
+        "endWidth": 314.66607295054786,
+        "deskRatio": 1.0114792660758816
+      }
+    }
+  },
+  {
+    "id": "m800-pro",
+    "brand": "DELUX",
+    "template": "mouse",
+    "model": "M800PRO 3395",
+    "name": "多彩 M800PRO",
+    "short": "M800PRO",
+    "studio": "frost",
+    "desc": "对称轮廓，六键三模。",
+    "subtitle": "PAW3395",
+    "features": [
+      "霜白",
+      "石墨黑",
+      "三模"
+    ],
+    "specs": [
+      [
+        "传感器",
+        "PAW3395"
+      ],
+      [
+        "灵敏度",
+        "50 – 26,000 DPI"
+      ],
+      [
+        "尺寸",
+        "124 × 64 × 38 mm"
+      ],
+      [
+        "净重",
+        "68 ± 3 g"
+      ],
+      [
+        "电池",
+        "500 mAh"
+      ],
+      [
+        "连接",
+        "USB-C / 2.4G / 蓝牙"
+      ]
+    ],
+    "stages": [
+      "整机",
+      "开盖",
+      "按键",
+      "主板",
+      "全拆"
+    ],
+    "views": [
+      "整机",
+      "前斜视",
+      "拆解"
+    ],
+    "lights": [
+      "柔光",
+      "冰川蓝",
+      "琥珀金",
+      "柔雾紫"
+    ],
+    "angles": [
+      [
+        -38,
+        56
+      ],
+      [
+        -58,
+        36
+      ],
+      [
+        -67,
+        27
+      ],
+      [
+        -55,
+        20
+      ],
+      [
+        -43,
+        18
+      ]
+    ],
+    "single": [
+      -36,
+      40
+    ],
+    "transports": [
+      "radio",
+      "usb",
+      "bluetooth"
+    ],
+    "defaultMode": "radio",
+    "duration": 2600,
+    "frontRatio": 1.925,
+    "wallWidth": 3.92,
+    "assets": {
+      "model": "assets/m800-pro/model.glb",
+      "front": "assets/m800-pro/front.webp",
+      "hero": "assets/m800-pro/hero.webp",
+      "exploded": "assets/m800-pro/exploded.webp",
+      "detail": "assets/m800-pro/detail.webp",
+      "thumb": "assets/m800-pro/thumb.webp",
+      "card": "assets/m800-pro/card.webp",
+      "desk": "assets/m800-pro/desk.webp",
+      "atlas": "assets/m800-pro/atlas.webp",
+      "portraitAtlas": "assets/m800-pro/portrait.webp",
+      "room": "assets/m800-pro/room.webp"
+    },
+    "parts": [
+      {
+        "id": "left",
+        "name": "左键盖",
+        "desc": "左键按片，内侧为滚轮留出开口。",
+        "modelNode": "part_left",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "right",
+        "name": "右键盖",
+        "desc": "右键按片，和左键可以分别查看。",
+        "modelNode": "part_right",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "palm",
+        "name": "掌托上盖",
+        "desc": "带多彩标记的弧面后盖。",
+        "modelNode": "part_palm",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "dpi",
+        "name": "DPI 键",
+        "desc": "滚轮后方的灵敏度切换键，原厂编号 6。",
+        "modelNode": "part_dpi",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "bridge",
+        "name": "滚轮支架",
+        "desc": "定位滚轮与上盖之间的中梁。",
+        "modelNode": "part_bridge",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "side",
+        "name": "侧键",
+        "desc": "前进与后退两枚拇指键，原厂编号 4、5。",
+        "modelNode": "part_side",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "frame",
+        "name": "侧框",
+        "desc": "托住主键和后盖的两侧外壳。",
+        "modelNode": "part_frame",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "wheel",
+        "name": "滚轮",
+        "desc": "防滑轮面，向下按压触发中键。",
+        "modelNode": "part_wheel",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "switch-left",
+        "name": "左微动",
+        "desc": "左键下方的触点，微动外观为示意。",
+        "modelNode": "part_switch-left",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "switch-right",
+        "name": "右微动",
+        "desc": "右键下方的触点，微动外观为示意。",
+        "modelNode": "part_switch-right",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "battery",
+        "name": "电池",
+        "desc": "3395 版标称容量 500 mAh，模型不代表电量。",
+        "modelNode": "part_battery",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "tray",
+        "name": "电池托架",
+        "desc": "用于承托电芯，固定方式为示意。",
+        "modelNode": "part_tray",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "board",
+        "name": "主板",
+        "desc": "主板布局为示意，含按键与传感器所在区域。",
+        "modelNode": "part_board",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "optics",
+        "name": "光学组件",
+        "desc": "从下方观察光学窗口，传感器型号为 PAW3395。",
+        "modelNode": "part_optics",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "trim",
+        "name": "装饰条",
+        "desc": "前后盖之间的分界线。",
+        "modelNode": "part_trim",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "base",
+        "name": "底壳",
+        "desc": "观察底部开孔和支撑结构。",
+        "modelNode": "part_base",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "feet",
+        "name": "脚贴",
+        "desc": "位于底面，减小与桌垫之间的摩擦。",
+        "modelNode": "part_feet",
+        "color": "#a1cbff"
+      },
+      {
+        "id": "controls",
+        "name": "底部按键",
+        "desc": "查看电源与模式切换位置。",
+        "modelNode": "part_controls",
+        "color": "#a1cbff"
+      }
+    ],
+    "transition": {
+      "width": 336,
+      "height": 432,
+      "columns": 6,
+      "count": 24,
+      "startWidth": 194,
+      "endWidth": 279,
+      "deskRatio": 0.8315412186379928,
+      "portrait": {
+        "width": 336,
+        "height": 432,
+        "columns": 6,
+        "count": 24,
+        "startWidth": 194,
+        "endWidth": 279,
+        "deskRatio": 0.910394265232975
+      }
+    },
+    "drivers": []
+  }
+]

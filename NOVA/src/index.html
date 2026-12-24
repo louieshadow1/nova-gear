@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOVA GEAR · 装备墙</title>
+<meta name="theme-color" content="#25272a">
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="board" aria-label="NOVA 装备墙，选择墙上或桌面的设备查看产品">
+  <div class="peg">
+    <canvas class="room-wall" aria-hidden="true"></canvas>
+    <canvas class="retainers" aria-hidden="true"></canvas>
+  </div>
+  <div class="camera-stage">
+    <div class="workstation" aria-hidden="true"><div class="interior"></div></div>
+  </div>
+  <div class="desk-actions">
+    <button id="closer" aria-label="桌面特写" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>桌面特写</span></button>
+    <button id="arrange" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>布置桌面</button>
+  </div>
+  <div class="scene-controls">
+    <button id="goDesk" type="button">
+      <svg class="ico to-desk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      <svg class="ico to-wall" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <span>鹦鹉螺与黑爵上桌</span>
+      <svg class="ico to-desk caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button id="openLinks" type="button" aria-haspopup="dialog" aria-label="设备连接"><i></i><span>设备连接</span><b>0</b></button>
+    <button id="addGear" type="button" hidden></button>
+  </div>
+  <aside id="returnNote" hidden aria-label="设备归位">
+    <div class="return-stage"><img alt=""></div>
+    <div class="return-info" role="status" aria-live="polite" aria-atomic="true">
+      <strong></strong><small></small>
+    </div>
+    <div class="return-controls">
+      <button type="button" id="locateReturn">看装备墙</button>
+      <button type="button" id="undoReturn">撤销</button>
+      <button type="button" id="closeReturn" aria-label="关闭归位提示">×</button>
+    </div>
+  </aside>
+  <div id="narration" role="status" aria-live="polite"></div>
+  <section id="myWall" aria-label="我的外设墙" hidden></section>
+  <div id="wallBar" hidden>
+    <div role="group" aria-label="切换外设墙">
+      <button id="showOriginal" type="button" aria-pressed="true">联动墙</button>
+      <button id="showMine" type="button" aria-pressed="false">我的墙 <span>0</span></button>
+    </div>
+    <button id="webDrivers" type="button" aria-haspopup="dialog" aria-controls="driverHub">网页驱动</button>
+    <button id="newDevice" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>添加设备</button>
+  </div>
+</main>
+<dialog id="driverHub" aria-labelledby="driverTitle"></dialog>
+<dialog id="packDialog" aria-labelledby="packTitle"></dialog>
+<dialog id="connections" aria-labelledby="connectionTitle">
+  <div class="links-head"><div><div id="linkSource"></div><h2 id="connectionTitle">设备连接</h2></div>
+    <button id="closeLinks" type="button" aria-label="关闭连接面板"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+  </div>
+  <p id="linkHint"></p>
+  <div id="detected"></div>
+  <div id="linkList"></div>
+  <div class="links-foot"><span id="linkState"></span><button type="button" id="clearLinks">全部断开</button></div>
+</dialog>
+<dialog id="dresser" aria-label="布置桌面">
+  <div class="categories" role="group" aria-label="选择要更换的模块"></div>
+  <div class="finish-row">
+    <div class="variants" role="group" aria-label="可用样式"></div>
+    <div class="finish-actions"><button id="restoreSet">恢复默认</button><button id="applySet">完成</button></div>
+  </div>
+</dialog>
+<dialog id="exhibit" aria-label="产品展示">
+<header class="top"><div class="bar">
+  <button class="brand" data-do="wall" aria-label="NOVA 首页"><span class="mark"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M5 25V7h5l12 12V7h5v18h-5L10 13v12z"/></svg></span><b>NOVA</b><span>GEAR</span></button>
+  <nav><button data-do="detail" id="front">可视化前台</button><button data-do="lab" id="lab">配置实验室</button></nav>
+  <a id="deviceWeb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden></a>
+  <button class="simulate" data-do="simulate" id="simulate"></button>
+  <button class="assets" data-do="assets" aria-label="查看资产端" id="assetsButton"></button>
+  <button class="dismiss square" data-do="wall" title="关闭展示页" aria-label="关闭展示页"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+</div></header>
+<div id="app"></div>
+</dialog>
+<dialog id="modal"></dialog>
+<script>/*THREE*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

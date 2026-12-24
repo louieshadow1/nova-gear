@@ -1,0 +1,28 @@
+{
+  "name": "雷蛇 巴塞利斯蛇 X 极速版 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "mouse",
+  "capabilities": [
+    "setDpi",
+    "setPollingRate"
+  ],
+  "controls": {
+    "setDpi": {
+      "min": 100,
+      "max": 16000,
+      "step": 50,
+      "value": 1600
+    },
+    "setPollingRate": {
+      "label": "回报率",
+      "options": [
+        "125 Hz",
+        "500 Hz",
+        "1000 Hz"
+      ],
+      "value": "1000 Hz"
+    }
+  },
+  "adapter": "basilisk-x"
+}

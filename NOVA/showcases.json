@@ -1,0 +1,183 @@
+[
+  {
+    "id": "show:mchose-a7-v2-pro",
+    "name": "迈从 A7 V2 Pro",
+    "model": "A7 V2 Pro",
+    "brand": "MCHOSE",
+    "template": "mouse",
+    "parts": [
+      {
+        "id": "left",
+        "name": "左主键",
+        "modelNode": "part_左主键",
+        "desc": "左侧独立键盖与触点压柱。",
+        "color": "#c4c5c9"
+      },
+      {
+        "id": "right",
+        "name": "右主键",
+        "modelNode": "part_右主键",
+        "desc": "右侧独立键盖与触点压柱。",
+        "color": "#8f919b"
+      },
+      {
+        "id": "wheel",
+        "name": "滚轮组件",
+        "modelNode": "part_滚轮组件",
+        "desc": "滚花胶圈、浅色轮缘与转轴。",
+        "color": "#efeeeb"
+      },
+      {
+        "id": "side",
+        "name": "双侧键",
+        "modelNode": "part_双侧键",
+        "desc": "两枚弧形拇指键及固定座。",
+        "color": "#8c8c96"
+      },
+      {
+        "id": "shell",
+        "name": "上壳",
+        "modelNode": "part_上壳",
+        "desc": "一体式掌托、银色标志与侧面指示灯。",
+        "color": "#797a80"
+      },
+      {
+        "id": "battery",
+        "name": "锂电池",
+        "modelNode": "part_锂电池",
+        "desc": "500 mAh，电芯与排线位置为示意。",
+        "color": "#d29b43"
+      },
+      {
+        "id": "switch",
+        "name": "微动与编码器",
+        "modelNode": "part_微动与编码器",
+        "desc": "主键微动、滚轮编码器与中键开关。",
+        "color": "#d9b364"
+      },
+      {
+        "id": "board",
+        "name": "电路板",
+        "modelNode": "part_电路板",
+        "desc": "USB-C、主控与板上元件为示意。",
+        "color": "#45867e"
+      },
+      {
+        "id": "sensor",
+        "name": "光学组件",
+        "modelNode": "part_光学组件",
+        "desc": "PAW3395 传感器和透镜，封装为示意。",
+        "color": "#8499bd"
+      },
+      {
+        "id": "base",
+        "name": "底壳",
+        "modelNode": "part_底壳",
+        "desc": "底盘、接收器仓、模式拨杆和 DPI 键。",
+        "color": "#9c9fa6"
+      },
+      {
+        "id": "feet",
+        "name": "PTFE 脚贴",
+        "modelNode": "part_PTFE 脚贴",
+        "desc": "前掌大脚贴、光学环与 U 形尾贴。",
+        "color": "#e9ecf2"
+      }
+    ],
+    "stages": [
+      "整机",
+      "初展",
+      "半展",
+      "展开",
+      "全展"
+    ],
+    "views": [
+      "主图",
+      "整机",
+      "拆解",
+      "海报"
+    ],
+    "assets": {
+      "detail": "assets/mchose-a7-v2-pro/detail.webp",
+      "exploded": "assets/mchose-a7-v2-pro/exploded.webp",
+      "front": "assets/mchose-a7-v2-pro/front.webp",
+      "hero": "assets/mchose-a7-v2-pro/hero.webp",
+      "model": "assets/mchose-a7-v2-pro/model.glb",
+      "poster": "assets/mchose-a7-v2-pro/poster.webp",
+      "thumb": "assets/mchose-a7-v2-pro/thumb.webp"
+    },
+    "short": "A7 V2 Pro",
+    "studio": "mchose",
+    "lights": [
+      "赤影棚拍",
+      "中性柔光"
+    ],
+    "single": [
+      48,
+      36
+    ],
+    "duration": 1580,
+    "frontRatio": 1.9458762886597938,
+    "wallWidth": 3.91,
+    "angles": [
+      [
+        127.48,
+        46.98
+      ],
+      [
+        116,
+        43.1
+      ],
+      [
+        90.94,
+        34.35
+      ],
+      [
+        65.83,
+        25.7
+      ],
+      [
+        54.37,
+        21.72
+      ]
+    ],
+    "gallery": [
+      "hero",
+      "detail",
+      "exploded",
+      "poster"
+    ],
+    "desc": "哑黑弧面托住掌心，银色尾标与滚轮两侧的亮边彼此呼应。独立主键沿中线分开，左侧两枚侧键贴合拇指。",
+    "features": [
+      "哑光黑",
+      "双侧键",
+      "轻量对称设计"
+    ],
+    "specs": [
+      [
+        "产品型号",
+        "A7 V2 Pro"
+      ],
+      [
+        "光学传感器",
+        "PAW3395"
+      ],
+      [
+        "机身重量",
+        "约 59 g"
+      ],
+      [
+        "最高灵敏度",
+        "26,000 DPI"
+      ],
+      [
+        "连接方式",
+        "有线 / 2.4G / 蓝牙"
+      ],
+      [
+        "充电接口",
+        "USB-C"
+      ]
+    ]
+  }
+]

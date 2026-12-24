@@ -1,0 +1,195 @@
+/* A3 parts and presentation controls */
+#exhibit[data-device=a3-rosy] .partsTab{display:block;overflow-y:auto;scrollbar-width:thin;padding:14px;scrollbar-color:#565b65 transparent}
+#exhibit[data-device=a3-rosy] .partlist{padding:0;gap:7px;max-height:none;overflow:visible}
+.overview{background:#2c2f34;border-radius:10px;margin:0 0 12px}
+.overview summary{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:46px;font-size:14px;font-weight:600;list-style:none;padding:0 13px;color:var(--brand)}
+.overview summary::-webkit-details-marker{display:none}
+.overview summary span{margin-left:auto;color:var(--sub);font-size:11px;font-weight:400}
+.overview summary i{width:7px;height:7px;border-bottom:1.6px solid var(--sub);border-right:1.6px solid var(--sub);transform:rotate(45deg);margin:-4px 3px 0}
+.overview[open] summary i{transform:rotate(225deg);margin-top:3px}
+.overviewBody{padding:0 13px 15px}
+.overviewBody h3{font-size:12px;color:#e0e2e6;margin:12px 0 6px}
+.overviewBody h3:first-child{margin-top:1px}
+.overviewBody .speeds{gap:6px}
+.overviewBody .speeds button{padding:7px 0;font-size:12px;background:#25272b;border-color:#43474e}
+.overviewBody .speeds [aria-pressed=true]{background:#4b3035;border-color:#965b5e}
+.overviewBody .fine{margin:0}
+.overview+.readout{margin:0 0 12px;padding:12px}
+.overview+.readout button{float:right;font-size:11px;color:var(--brand);padding:3px;gap:4px}
+.overview+.readout button svg{width:14px;height:14px}
+#exhibit[data-device=a3-rosy] .workbench{scroll-margin-top:70px}
+.driving>.model{display:none}
+.driving .more{padding-block:13px}
+.keyStage,.driverPanel{--soft:#2d3035;--dim:#b4bac3;--edge:#40434a;--muted:#989ea9}
+.keyStage{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#24262a;border:1px solid var(--line);border-radius:var(--radius);min-width:0;isolation:isolate}
+.keyTop,.keyTop>div,.keyStatus,.driverModes,.dLabel,.driverFoot>div,.slotSet,.keyRoute,.swatches{display:flex;align-items:center}
+.keyTop,.keyStatus{justify-content:space-between;gap:9px;padding:16px 20px;font-size:14px}
+.keyTop{border-bottom:1px solid var(--line)}
+.keyTop>div{gap:8px}
+.keyTop .ico{width:21px;height:21px;color:var(--brand)}
+.keyTop .slotSet,.driverModes{border-radius:9px;padding:4px;background:#191b1e;gap:4px}
+.slotSet button,.driverModes button{border-radius:6px;color:var(--dim);font-size:13px;min-height:30px;padding:4px 17px;white-space:nowrap}
+.slotSet button[aria-pressed=true],.driverModes button[aria-pressed=true]{background:#373a40;font-weight:600;color:#fff;box-shadow:0 1px 4px #0004}
+.slotSet button:hover,.driverModes button:hover,.driverPanel button:not(:disabled):hover{color:var(--brand)}
+.keyStatus{background:#222429;border-top:1px solid var(--line);min-height:86px}
+.kdFeedback{display:grid;gap:3px;min-width:0}
+.kdFeedback b{font-size:14px;color:var(--ink)}
+.kdFeedback span{color:var(--dim);font-size:12px}
+.testKey{border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;flex:none;padding:10px 14px;border:1px solid #4b4e56}
+.testKey[aria-pressed=true]{color:var(--brand);border-color:var(--brand);background:var(--glow)}
+.keyDesk{position:relative;display:flex;flex:auto;align-items:center;justify-content:center;padding:28px 5%;min-width:0;isolation:isolate;
+ background:radial-gradient(ellipse at 38% 24%,#51403b55,transparent 74%),linear-gradient(150deg,#29282b,#1e1e21 59%,#19191b)}
+.keyDesk:before{position:absolute;inset:0;content:"";background:radial-gradient(#ffffff13 .76px,transparent .85px) center center / 15px 15px;mask-image:radial-gradient(ellipse,#0008 20%,black 100%);z-index:-1}
+.a3board{position:relative;container-type:inline-size;width:100%;aspect-ratio:17.33/7.76;isolation:isolate;border-radius:1.2%/2.8%;
+ background:linear-gradient(133deg,#f2eadc,#e9dfcd 56%,#d1c3ad);
+ box-shadow:inset 0 .15cqw .2cqw #fff9,0 .36cqw #9a8a77,0 .53cqw #891927,0 1.15cqw .9cqw #07040479,0 2.2cqw 3cqw #0603036b}
+.a3board:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 .6cqw 2.5cqw var(--light);opacity:calc(var(--power)*.38);pointer-events:none;z-index:-1}
+.a3board .cap{position:absolute;border-radius:.42cqw;display:block;line-height:1.12;padding:0;transition:transform .09s,filter .16s;isolation:isolate;overflow:visible;
+ color:#7e2330;background:linear-gradient(160deg,#e6dcca,#c3b5a0 77%,#b0a38e);box-shadow:0 .19cqw .15cqw #281b17bb,0 0 0 .13cqw #4836298c;font-size:1.47cqw;font-weight:650;letter-spacing:-.035em}
+.a3board .cap.small{font-size:1.09cqw}
+.a3board .cap:before{content:"";position:absolute;inset:-.13cqw;box-shadow:0 0 .6cqw .15cqw var(--light),inset 0 0 .24cqw .12cqw var(--light);opacity:var(--power);border-radius:inherit;pointer-events:none;z-index:-1}
+.a3board .cap span{position:absolute;display:grid;place-items:center;inset:3% 7.5% 15%;background:linear-gradient(158deg,#fffcf2,#f8f3e8 70%,#ece4d5);border-radius:.42cqw;
+ box-shadow:inset 0 .13cqw .12cqw #fff9,0 .2cqw .35cqw #63553d22;white-space:pre}
+.a3board .cap.red{background:linear-gradient(160deg,#da3c50,#880b22);color:#ffece5}
+.a3board .cap.red span{background:linear-gradient(145deg,#db3047,#be0d2c 76%,#a60d25);box-shadow:inset 0 .13cqw .16cqw #ff909677,0 .2cqw .35cqw #46111333}
+.a3board .cap.dial{border-radius:50%;background:repeating-conic-gradient(#8d081c 0 3deg,#c52240 3deg 6deg);box-shadow:0 .22cqw .22cqw #27060eaa,0 0 0 .18cqw #35211a}
+.a3board .dial span{inset:-2% 3% 9%;border-radius:50%;background:conic-gradient(from -38deg,#a70424,#f33d57,#a60424 41%,#c30e2d 58%,#f04159,#9d0221 84%,#a70424);box-shadow:inset 0 .15cqw .15cqw #ffa2b277}
+.a3board .cap.mapped:after{content:"";position:absolute;right:8%;bottom:14%;border-radius:50%;width:.94cqw;height:.94cqw;background:#d01834;box-shadow:0 0 0 .13cqw white}
+.a3board .cap:is([aria-pressed=true],:focus-visible){z-index:2;outline:.34cqw solid #f54358;outline-offset:.13cqw;box-shadow:0 0 0 .66cqw #fff4ee,0 .45cqw 1.4cqw #800e1a96;transform:translateY(-.37cqw)}
+.a3board .cap[aria-pressed=true]:not(.red,.dial) span{background:#ffd3cd;color:#a0162d}
+.a3board .cap:hover{z-index:3;filter:brightness(1.08);outline:.25cqw solid #e43145;outline-offset:.06cqw;transform:translateY(-.25cqw)}
+.a3board.pickMode .cap{cursor:crosshair}
+.a3board .cap:active{transform:translateY(.17cqw)}
+
+/* The key light is independent of the 3D scene lighting. */
+@keyframes kdWave{0%,100%{opacity:calc(.05*var(--power))}50%{opacity:var(--power)}}
+@keyframes kdColor{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
+@keyframes kdReact{0%,8%{opacity:var(--power)}to{opacity:0}}
+@keyframes kdPress{0%,20%{filter:brightness(.77);transform:translateY(.28cqw)}100%{filter:none}}
+.a3board[data-fx=breath] :is(.cap):before,.a3board[data-fx=breath]:after{animation:kdWave var(--period) ease-in-out infinite}
+.a3board[data-fx=wave] .cap:before{animation:kdWave var(--period) ease-in-out calc(-1 * var(--phase) * var(--period)) infinite}
+.a3board[data-fx=rainbow] .cap:before{--light:#ff244a;animation:kdColor var(--period) linear calc(-1 * var(--phase) * var(--period)) infinite}
+.a3board[data-fx=rainbow]:after{--light:#ff244a;animation:kdColor var(--period) linear infinite}
+.a3board[data-fx=react]:after,.a3board[data-fx=react] .cap:before{opacity:0}
+.a3board[data-fx=react] .cap.fired:before{box-shadow:0 0 1.8cqw 1.15cqw var(--light),inset 0 0 1cqw var(--light);animation:kdReact calc(var(--period)*.45) ease-out}
+.a3board .cap.fired{animation:kdPress .28s ease-out}
+@media(prefers-reduced-motion:reduce){
+ .a3board:is([data-fx=wave],[data-fx=rainbow],[data-fx=breath]) .cap:before,.a3board:after{animation-play-state:paused!important}
+ .a3board[data-fx=breath] .cap:before{animation-delay:calc(var(--period)*-.5)}
+ .a3board .cap.fired{animation:none}
+}
+/* Local driver inspector */
+.driverPanel{padding:14px 17px 0;scrollbar-color:#555a61 transparent;scrollbar-width:thin;color:var(--ink)}
+.driverPanel>*{flex:none}
+.driverModes{margin-bottom:2px}
+.driverModes button{flex:1;gap:7px;padding:5px 0;min-height:32px}
+.driverModes .ico{height:16px;width:16px}
+.driverModes [aria-pressed=true] .ico{color:var(--brand)}
+.driverPanel .dLabel{justify-content:space-between;font-weight:600;font-size:12.5px;min-height:20px;margin:16px 0 8px;gap:5px}
+.dLabel button,.driverFoot button{color:var(--brand);font-size:12px;font-weight:500;gap:4px}
+.dLabel button:disabled{color:var(--dim)}
+.dLabel .ico{width:14px;height:14px}
+.keyRoute{border:1px solid var(--edge);background:#1e2024;border-radius:9px;padding:12px 4px;gap:5px;color:var(--muted)}
+.keyRoute b,.keyRoute strong{flex:1;text-align:center;font-size:14px;font-weight:600;color:#f7f7f7}
+.keyRoute b{color:var(--brand)}
+.keyRoute.edited{background:linear-gradient(95deg,#1c1e22,#432b31);border-color:#705155}
+#kdAction{display:block;width:100%;border-radius:8px;font:inherit;font-size:13px;padding:10px 8px;background:var(--soft);border:1px solid #4a4f57;cursor:pointer;color:#fff}
+#kdAction:focus-visible,.driverPanel button:focus-visible,.keyStage .testKey:focus-visible,.overview summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.quickGrid,.effectGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.quickGrid button,.effectGrid button{border:1px solid var(--edge);border-radius:8px;font-size:12px;min-height:37px;gap:5px;white-space:nowrap;color:#e3e6ea}
+.quickGrid .ico{width:15px;height:15px}
+.quickGrid button[aria-pressed=true],.effectGrid button[aria-pressed=true]{background:var(--glow);border-color:#ab646a;color:var(--brand)}
+.driverPanel output{color:var(--sub);font:600 12px Consolas,monospace}
+.swatches{gap:4px;justify-content:space-between;padding:3px}
+.swatches button,.mix{width:23px;height:23px;border-radius:50%;background:var(--swatch);border:1px solid #fff3}
+.swatches button[aria-pressed=true],.swatches .mix:focus-within{outline:2px solid #fff;outline-offset:2px}
+.swatches.inactive{opacity:.45;pointer-events:none}
+.mix{position:relative;background:#35383d;display:grid;place-items:center;cursor:pointer;line-height:1;font-size:16px}
+.mix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.dRange{cursor:pointer;appearance:none;accent-color:var(--brand);display:block;height:15px;width:100%;margin:0;background:linear-gradient(to right,var(--brand) var(--amount),#4a4e56 var(--amount)) center / 100% 4px no-repeat}
+.dRange::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:3px solid var(--brand);background:#fff;border-radius:50%}
+.dRange:disabled{opacity:.32;cursor:default}
+.driverFoot{margin-top:auto;padding:18px 0 14px;position:relative}
+.driverFoot>div{justify-content:space-between;gap:8px;font-size:12px;color:var(--dim)}
+.saveNote{display:flex;align-items:center;gap:6px}
+.saveNote:before{content:"";height:6px;width:6px;border-radius:50%;background:var(--brand)}
+.driverFoot p{font-size:11.5px;color:var(--dim);margin-top:4px}
+.driverFoot .confirmReset{position:absolute;inset:7px 0;background:#2e2f34;border:1px solid var(--edge);border-radius:8px;padding:7px 10px;color:white}
+.confirmReset span{margin-right:auto}.confirmReset button{padding:6px 0}
+@media(min-width:901px){
+ .keyDesk{padding-block:0}
+ .a3board{max-width:max(475px,calc((93dvh - 410px)*2.23))}
+}
+@media(min-width:901px) and (max-height:835px){
+ .driverPanel{padding-top:10px}
+ .driverPanel .dLabel{margin:9px 0 5px}
+ .keyRoute{padding:8px 4px}.quickGrid button,.effectGrid button{min-height:32px}
+ .driverFoot{padding:12px 0 9px}.driving .more{padding-block:10px}
+ .driverModes button{min-height:27px}
+}
+@media(max-width:1100px){
+ .driverPanel{padding-inline:13px}.quickGrid button{font-size:11px;gap:4px}
+ .quickGrid button[data-assign=play] .ico{display:none}
+ .keyTop,.keyStatus{padding:13px 15px}
+ .keyStatus{min-height:76px}
+}
+@media(max-width:900px){
+ .driving .info{display:contents}
+ .driving .tabs,.driving .driverPanel,.driving .more{background:#232529}
+ .driving .tabs{grid-area:1/1;border-radius:12px 12px 0 0}
+ .driving .keyStage{grid-area:2/1;border-radius:0;border-block:0}
+ .driving .driverPanel{grid-area:3/1;overflow:visible;padding:14px}
+ .driving .more{grid-area:4/1;border-radius:0 0 12px 12px}
+ .workbench.driving{gap:0}
+ .keyDesk{padding:26px 4% 30px}
+ .keyTop,.keyStatus{padding:10px 13px}
+ .keyStatus{min-height:64px}
+ .testKey{font-size:12px;padding:8px;gap:5px}
+ .slotSet button{padding:4px 11px;min-height:26px;font-size:12px}
+ .driverPanel .dLabel{margin:11px 0 6px}
+ .driverFoot{padding-bottom:0}
+ .quickGrid button{font-size:12px}
+ .quickGrid button[data-assign=play] .ico{display:block}
+ .swatches{justify-content:start;gap:clamp(6px,2.9vw,18px)}
+}
+@media(max-width:520px){
+ .keyDesk{padding:22px 2.5% 26px}
+ .keyTop,.kdFeedback b{font-size:12px}
+ .keyTop,.keyStatus{padding-inline:10px}
+ .keyTop>div{gap:5px}.keyTop .slotSet{gap:1px;padding:3px}
+ .kdFeedback span{font-size:11px}
+ .driverModes button{font-size:12px}
+ .a3board .cap{font-size:1.88cqw}.a3board .cap.small{font-size:1.33cqw}
+ .a3board .cap[data-keycode=Home]{font-size:1.2cqw}
+ .swatches{justify-content:space-between;gap:6px}
+ .swatches button,.mix{width:22px;height:22px}
+ .keyRoute{padding:9px 5px}
+}
+@media(max-width:365px){
+ .quickGrid .ico,.quickGrid button[data-assign=play] .ico,.testKey .ico{display:none}
+ .slotSet button{padding-inline:8px}
+}
+
+/* Keep the whole inspector within the available height at laptop scale. */
+.workbench.driving{padding-bottom:18px}
+@media(min-width:901px) and (max-height:748px){
+ .driving .tabs button{height:43px}
+ .driving .more{padding-block:9px}
+ .driverPanel .dLabel{margin:7px 0 4px;min-height:18px}
+ .driverPanel .driverFoot{padding:9px 0 7px}
+ .driverPanel .driverFoot p{margin-top:2px}
+ .driverModes button{min-height:25px}
+ .effectGrid button{min-height:29px}.dRange{height:13px}
+ .driverPanel .swatches{padding-block:1px}
+ #kdAction{padding-block:7px}
+}
+@media(max-width:520px){
+ .driving .tabs button{height:42px}
+ .keyDesk{padding-block:17px 20px}
+ .keyStatus{min-height:55px}
+ .driving .driverPanel{padding-top:9px}
+ .driverPanel .dLabel{margin-top:8px}
+ .driverFoot{padding-top:12px}
+ .quickGrid button{min-height:33px}
+}
+.a3board .cap[aria-pressed=true]{outline-color:#9b142b}

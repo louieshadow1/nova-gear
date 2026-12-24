@@ -1,0 +1,20 @@
+{
+  "name": "客制化鹦鹉螺 980 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "keyboard",
+  "capabilities": [
+    "setProfile"
+  ],
+  "controls": {
+    "setProfile": {
+      "label": "连接方案",
+      "options": [
+        "有线",
+        "蓝牙"
+      ],
+      "value": "有线"
+    }
+  },
+  "adapter": "nautilus-980"
+}

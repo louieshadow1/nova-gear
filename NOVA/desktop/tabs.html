@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="tabs.css">
+<title>NOVA GEAR · 外设墙</title>
+<header>
+  <strong aria-label="NOVA GEAR"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V7h5l12 12V7h5v18h-5L10 13v12z"/></svg>NOVA <span>GEAR</span></strong>
+  <nav aria-label="工作区">
+    <button data-key="wall" aria-pressed="true" aria-keyshortcuts="Control+1" title="外设墙 · Ctrl+1">外设墙</button>
+    <button data-key="a7" aria-pressed="false" aria-keyshortcuts="Control+2" title="OpenMouse · Ctrl+2">A7 V2 Pro</button>
+    <button data-key="k99" aria-pressed="false" aria-keyshortcuts="Control+3" title="Let Me Drive · Ctrl+3">K99 V2</button>
+  </nav>
+  <span id="domain">本地</span>
+  <span id="shortcut" title="F6 在标签栏和页面间移动焦点">F6 标签栏</span>
+  <button id="reload" title="重新载入网页" aria-label="重新载入网页" hidden>↻</button>
+  <button id="release" aria-keyshortcuts="Control+W" title="关闭当前驱动，释放设备授权 · Ctrl+W" hidden>关闭驱动</button>
+</header>
+<section role="status">
+  <div id="badge">N</div>
+  <h1>正在启动外设墙</h1>
+  <p></p>
+  <div id="ops" hidden><button id="retry">重试</button><button id="back">返回外设墙</button></div>
+</section>
+<script src="tabs.js"></script>
+</html>

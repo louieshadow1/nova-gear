@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{color-scheme:dark;background:#15191c;color:#f3f5f7;font:14px 'Segoe UI','Microsoft YaHei UI',sans-serif;margin:0}
+header{height:54px;display:flex;align-items:center;padding:0 17px;gap:10px;background:#16191b;border-bottom:1px solid #ffffff19;white-space:nowrap}
+strong,nav{display:flex;align-items:center;gap:4px}strong{font-size:15px;letter-spacing:1px;margin-right:12px}strong span{font-size:10px;color:#b0b7bb;margin-top:3px}
+svg{width:26px;height:26px;fill:#142721;padding:2px;border-radius:7px;margin-right:5px;background:#a4f1d7}
+button{cursor:pointer;position:relative;font:600 13px 'Segoe UI','Microsoft YaHei UI',sans-serif;color:#bfc7ce;background:none;border:0;border-radius:9px;padding:8px 15px;height:35px}
+button:focus-visible{outline:2px solid #8ff3d1;outline-offset:2px}
+button:hover{background:#252b30;color:white}button[aria-pressed=true],#retry{background:#a4f1d7;color:#142821}
+button.loaded[aria-pressed=false]:after{content:'';width:5px;height:5px;background:#a4f1d7;position:absolute;right:5px;top:8px;border-radius:100%}
+#domain{margin-left:auto;font:12px Consolas,monospace;color:#abb6bc}
+#shortcut{font-size:11px;padding:3px 6px;color:#afbbb9;border:1px solid #ffffff21;border-radius:6px}
+#release{border:1px solid #ffffff28;font-size:12px;padding-inline:12px}#reload{font-size:22px;line-height:1;padding:5px;width:35px}
+section{height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#badge{background:#243c35;color:#a4f1d7;border-radius:14px;width:54px;text-align:center;font:800 30px/54px 'Segoe UI',sans-serif}
+h1{font-size:22px;margin:20px 0 0}p{color:#b9c3c9;margin:12px 0 24px;line-height:1.6}#ops button{margin:0 5px}
+@media(max-width:950px){header{gap:5px;padding:0 10px}strong{font-size:0;gap:0;margin:0}strong span{display:none}nav button{padding-inline:12px}}

@@ -1,0 +1,75 @@
+# Only source, published examples and documentation belong at the root.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/NOVA/
+!/examples/
+!/tools/
+!/连接与席位/
+!/黑爵板载/
+!/设备包/
+
+# Build outputs, offline distributions and dependencies
+/NOVA/index.html
+/黑爵板载/AJ159-运行版本.sha256
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.asar
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+out/
+
+# Device settings, browser storage and adapter exchange files
+本机数据/
+User Data/
+Local Storage/
+IndexedDB/
+Session Storage/
+Cache/
+Cookies*
+*.sqlite*
+*.db
+*.log
+*.tmp
+*.bak
+*.a3l
+*.a3k
+*.har
+*.pcap*
+NOVA-wall-*.json
+*整墙*.json
+*备份*.json
+*原始方案*.json
+nova-request-*.json
+nova-reply-*.json
+simulated-profile.json
+*.nova.json
+!/examples/Orbit.nova.json
+!/examples/仅驱动.nova.json
+!/examples/适配器示例/Studio.nova.json
+
+# Local configuration and credentials
+.env*
+*.pem
+*.pfx
+*.p12
+*.key
+*.crt
+*.kdbx
+*.token
+credentials*.json
+secrets*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,4 @@
+{
+  "schemaVersion":1,"deviceId":"studio-monitor","driver":"Studio Link","version":"1.0",
+  "capabilities":["volume","mute"]
+}

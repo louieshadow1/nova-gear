@@ -1,0 +1,32 @@
+{
+  "name": "黑爵 AJ159 APEX 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "mouse",
+  "capabilities": [
+    "setDpi",
+    "setPollingRate"
+  ],
+  "controls": {
+    "setDpi": {
+      "min": 50,
+      "max": 42000,
+      "step": 50,
+      "value": 1600
+    },
+    "setPollingRate": {
+      "label": "回报率",
+      "options": [
+        "125 Hz",
+        "250 Hz",
+        "500 Hz",
+        "1000 Hz",
+        "2000 Hz",
+        "4000 Hz",
+        "8000 Hz"
+      ],
+      "value": "1000 Hz"
+    }
+  },
+  "adapter": "aj159-apex"
+}

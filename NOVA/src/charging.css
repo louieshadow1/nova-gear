@@ -1,0 +1,17 @@
+/* Transparent hit areas share the same camera transform as the rendered desk. */
+#board:not([data-scene=desk]) #chargingDock,#chargingDock[hidden]{display:none}
+#chargingDock{position:absolute;z-index:6;pointer-events:auto;cursor:pointer;border-radius:22%;background:transparent;-webkit-touch-callout:none;user-select:none}
+#chargingDock:focus-visible{outline:2px solid #8affea;outline-offset:3px}
+#chargingDock span{display:none;position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);font-size:12px;line-height:1.5;font-weight:500;white-space:nowrap;padding:7px 11px;border-radius:8px;color:#effbff;background:#0b1018e8;border:1px solid #ffffff27;box-shadow:0 4px 16px #050b1577}
+#chargingDock[data-state=charging] span{color:#98ffe2}
+#chargingDock[data-seat=right] span{left:auto;right:0;transform:none}
+#chargingDock:focus-visible span{display:block}
+@media(hover:hover){#chargingDock:is([data-state=idle],[data-state=charging]):hover span{display:block;animation:dock-note 2.2s .42s both}}
+@keyframes dock-note{0%,100%{opacity:0}9%,82%{opacity:1}}
+.interior .dock-rest,.interior .dock-path,.interior .dock-lcd{position:absolute;pointer-events:none;max-width:none;display:block}
+.interior :is(.dock-rest,.dock-path,.dock-lcd)[hidden]{display:none}
+#board .mounted.docking{pointer-events:none}
+.dock-lcd{filter:drop-shadow(0 0 3px #2df4d2ba);animation:dock-wake .17s ease-out both,dock-pulse 2.6s .18s ease-in-out infinite}
+@keyframes dock-wake{from{opacity:.12}to{opacity:1}}
+@keyframes dock-pulse{0%,100%{filter:drop-shadow(0 0 2px #2df4d299) brightness(1)}50%{filter:drop-shadow(0 0 4px #29ffd9da) brightness(1.33)}}
+@media(prefers-reduced-motion:reduce){.dock-lcd,#chargingDock span{animation:none!important}}

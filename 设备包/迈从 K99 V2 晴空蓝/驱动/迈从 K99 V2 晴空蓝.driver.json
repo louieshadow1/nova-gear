@@ -1,0 +1,30 @@
+{
+  "name": "迈从 K99 V2 晴空蓝 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "keyboard",
+  "capabilities": [
+    "setProfile",
+    "setRgb",
+    "brightness"
+  ],
+  "controls": {
+    "setProfile": {
+      "label": "连接方案",
+      "options": [
+        "USB 有线",
+        "2.4 GHz",
+        "蓝牙"
+      ],
+      "value": "USB 有线"
+    },
+    "setRgb": {
+      "label": "背光配色（仅本地）",
+      "value": "#81c6ff"
+    },
+    "brightness": {
+      "label": "背光亮度（仅本地）",
+      "value": 75
+    }
+  }
+}

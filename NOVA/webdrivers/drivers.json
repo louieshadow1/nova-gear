@@ -1,0 +1,22 @@
+{
+  "a7": {
+    "name": "A7 V2 Pro",
+    "type": "mouse",
+    "label": "鼠标",
+    "app": "OpenMouse",
+    "url": "https://control.openmouse.app/",
+    "features": "DPI 档位、回报率、抬升高度",
+    "ids": ["mchose-a7-v2-pro", "a7-v2-pro"],
+    "usb": ["3837:4018", "3837:100a", "3837:100b", "3837:1020", "5253:100a", "5253:100b", "5253:1020"]
+  },
+  "k99": {
+    "name": "K99 V2",
+    "type": "keyboard",
+    "label": "键盘",
+    "app": "Let Me Drive",
+    "url": "https://letmedrive.cn/",
+    "features": "按键映射、背光、休眠时间",
+    "ids": ["mchose-k99-v2-sky", "mchose-k99-v2", "k99-v2"],
+    "usb": ["258a:010c", "3554:fa09"]
+  }
+}

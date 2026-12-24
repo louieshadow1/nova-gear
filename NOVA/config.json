@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "basilisk-x": {
+      "light": 0,
+      "speed": 1
+    },
+    "a3-rosy": {
+      "light": 0,
+      "speed": 1
+    },
+    "nautilus-980": {
+      "light": 0,
+      "speed": 1
+    },
+    "aj159-apex": {
+      "light": 0,
+      "speed": 1
+    },
+    "m800-pro": {
+      "light": 0,
+      "speed": 1
+    }
+  }
+}

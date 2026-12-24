@@ -1,0 +1,13 @@
+:is(#exhibit[data-device=nautilus-980]) .info .tabs{gap:clamp(9px,1.25vw,18px);padding-inline:15px}
+#exhibit[data-device=nautilus-980] .tabs button{white-space:nowrap}
+#exhibit .nk-active{grid-template-columns:minmax(0,1fr);position:relative}
+#exhibit .nk-active .model{position:absolute;visibility:hidden;pointer-events:none;width:60%;left:0;top:0;max-height:100%}
+#exhibit .nk-active .info{position:relative;height:auto;width:100%;overflow:visible;background:none;border:none;box-shadow:none}
+#exhibit .nk-active .info .tabs{gap:23px;background:#22262c;border:1px solid #363c46;border-radius:14px 14px 0 0;padding-inline:20px}
+#exhibit .nk-active .tabs button{height:43px}
+#exhibit .nk-active .more{display:none}
+#nk-console:not([hidden]){display:block;border:1px solid #363c46;border-top:none;border-radius:0 0 14px 14px;overflow:hidden}
+@media(max-width:500px){
+ #exhibit[data-device=nautilus-980] .info .tabs{justify-content:space-evenly;gap:6px;padding-inline:5px}
+ #exhibit[data-device=nautilus-980] .tabs button{font-size:12px}
+}

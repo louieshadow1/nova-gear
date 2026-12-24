@@ -1,0 +1,51 @@
+/* Intrinsic gallery ratio. Each layout scales from the local container, including exports. */
+.bx-art{position:relative;isolation:isolate;overflow:hidden;flex:none;container-type:inline-size;width:100%;aspect-ratio:8/5;background:#060d14;color:white;user-select:none;pointer-events:none;text-align:left;--acid:#66f146;--paper:#e6f1f6;line-height:1.3;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+.bx-art *{box-sizing:border-box}
+.bx-art img{display:block;object-fit:contain;max-width:none;height:auto}
+.bx-art img,.bx-art i,.bx-art .bx-pen,.bx-art>div{position:absolute}
+.bx-art p{margin:0}
+.bx-art em{font-style:normal}
+.bx-art .bx-pen{inset:0;width:100%;height:100%;fill:none;stroke:var(--acid);stroke-width:1.45}
+.bx-pen circle:nth-of-type(even){fill:var(--acid);stroke:none}
+.bx-pen circle:nth-of-type(odd){fill:rgba(21,51,26,.6);stroke-width:1;stroke-opacity:.9}
+.bx-grain{inset:0;background-image:var(--bx-noise);opacity:.115;mix-blend-mode:overlay;background-size:11cqw}
+.bx-art .bx-kv{width:100%;height:100%;inset:0;object-fit:cover}
+.bx-launch .bx-logo{width:55%;top:10.7%;left:22.5%;filter:drop-shadow(0 .15cqw .59cqw #00162f55)}
+.bx-back{background:radial-gradient(ellipse 79% 67% at 67% 83%,#055c8b 0,#00345c 31%,transparent 85%),radial-gradient(ellipse at 80% 23%,#00705c,#011922 53%,#010507 90%);isolation:isolate}
+.bx-mat{width:87%;height:106%;top:-5%;left:42%;transform:rotate(21deg) skew(-6deg);border-left:.26cqw solid #22ead8;border-bottom:.27cqw solid #15e3cc;border-radius:6cqw;background:radial-gradient(ellipse at 19% 76%,#05436599,transparent 56%),linear-gradient(135deg,#00172544,#0c7f7e55 30%,#0107126e 90%);box-shadow:0 0 .6cqw .14cqw #00ffff78,0 0 5.5cqw .2cqw #00d2cd66,inset 0 0 3.8cqw .1cqw #00c8ff40;mask-image:linear-gradient(115deg,#0004,#000 76%,#0002)}
+.bx-back .bx-obj{width:72%;left:34.8%;top:-10.8%;filter:drop-shadow(.64cqw 1.5cqw 1.35cqw #000b) drop-shadow(.24cqw .5cqw .45cqw #02132aaa)}
+.bx-macro{width:23.6%;aspect-ratio:1;border-radius:100%;border:.21cqw solid var(--acid);overflow:hidden;left:26.4%;top:4.9%;box-shadow:0 .5cqw 3cqw #0009;background:#071018}
+.bx-macro img{width:100%;height:100%;object-fit:cover}
+.bx-wirecopy{top:47%;left:7%;text-shadow:0 .13cqw .85cqw #000}
+.bx-wirecopy b{font-size:4.8cqw;letter-spacing:.04em;line-height:1.32;font-weight:650}
+.bx-wirecopy em{display:block;color:#dce6ea;font-size:2.25cqw;line-height:1.58;margin-top:1.2cqw;font-weight:400}
+.bx-wirelogos{display:flex;align-items:center;top:78%;left:7%;gap:2.3cqw}
+.bx-art .bx-wirelogos img,.bx-art .bx-wirelogos i{position:relative}
+.bx-wirelogos img:first-child{width:7.7cqw}.bx-wirelogos img:last-child{width:14.3cqw}
+.bx-wirelogos i{height:3.5cqw;width:1px;background:#c8defd69}
+.bx-optics{background:radial-gradient(ellipse at 64% 67%,#078b51,#04452f 28%,transparent 56%),radial-gradient(ellipse at 99% 67%,#003e66 0,#00233b 31%,transparent 63%),linear-gradient(110deg,#030608 18%,#011511 70%,#010409)}
+.bx-optics .bx-obj{width:79%;left:30.5%;top:-16.3%;filter:drop-shadow(1.5cqw 2.5cqw 2.4cqw #0007)}
+.bx-sens{top:16.1%;left:7.8%}
+.bx-sens span{display:block;color:var(--acid);font:600 2.1cqw/1.2 'Segoe UI',sans-serif;letter-spacing:.11em}
+.bx-sens b{display:block;font-size:3.85cqw;margin-top:.48cqw;font-weight:600}
+.bx-sens em{display:block;margin-top:2.9cqw;font:600 7.9cqw/1 'Bahnschrift','Segoe UI',sans-serif;letter-spacing:-.033em}
+.bx-sens small{font-size:3.3cqw;letter-spacing:.03em;font-weight:400}
+.bx-sens p,.bx-pair p{font-size:1.85cqw;color:#d2dfdf;letter-spacing:.05em;margin-top:.5cqw;font-family:"Microsoft YaHei UI",sans-serif}
+.bx-sens p{position:absolute;top:21.45cqw}
+.bx-pair{display:flex;gap:4.2cqw;top:70%;left:7.8%;font:500 4cqw/1.3 Bahnschrift,'Segoe UI',sans-serif}
+.bx-pair small{font-size:2.1cqw;font-weight:400}
+.bx-pair div+div{border-left:1px solid #fff5;padding-left:3.9cqw}
+.bx-grip{background:radial-gradient(ellipse 42% 98% at 49% 72%,#39393e,#1f2025 60%,transparent 95%),linear-gradient(178deg,#121217,#24242a)}
+.bx-grip .bx-obj{width:61.4%;left:19.3%;top:-9.75%;filter:drop-shadow(1.4cqw 2cqw 1.75cqw #000b) drop-shadow(.2cqw .5cqw .2cqw #0006)}
+.bx-cap b{display:block;font-weight:600;font-size:2.64cqw;color:#fff}
+.bx-cap span{display:block;font-size:1.77cqw;margin-top:.36cqw;color:#c6cad1}
+.bx-grip .bx-pen,.bx-parts .bx-pen{stroke-width:1.17;stroke:#94cba4}
+.bx-parts{background:radial-gradient(ellipse 56% 65% at 70% 50%,#024044 0%,#012334 45%,#03121e 67%,transparent 100%),linear-gradient(141deg,#071720,#02070e 71%)}
+.bx-parts .bx-obj{width:43.3%;left:45%;top:-.9%;filter:drop-shadow(0 .8cqw .83cqw #00101fbf)}
+.bx-break{left:7.4%;top:7.7%;display:flex;align-items:baseline;gap:2.1cqw}
+.bx-break b{font-size:4.43cqw;font-weight:650}.bx-break span{color:var(--acid);font-size:1.85cqw;letter-spacing:.065em}
+.bx-list{top:23.3%;left:7.5%;font-size:2.18cqw}
+.bx-list div{height:7.7cqw;line-height:3.9cqw}
+.bx-list span{font:500 1.98cqw 'Bahnschrift','Segoe UI',sans-serif;color:var(--acid);margin-right:1.54cqw;letter-spacing:.045em}
+.bx-disclaimer{bottom:8.4%;left:7.5%;font-size:1.6cqw;color:#96aab6}
+

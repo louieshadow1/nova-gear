@@ -1,0 +1,515 @@
+{
+  "views": {
+    "wide": {
+      "width": 3600,
+      "height": 1500,
+      "bounds": {
+        "a3-rosy": [
+          0.32917806974978014,
+          0.6657886686399329,
+          0.544426931128062,
+          0.8719932265323893
+        ],
+        "basilisk-x": [
+          0.6059508482379414,
+          0.6321011000897069,
+          0.6577701803329037,
+          0.7396338347639997
+        ],
+        "nautilus-980": [
+          0.3218521832582832,
+          0.6738600189782464,
+          0.5502031999322325,
+          0.8818746912903315
+        ],
+        "aj159-apex": [
+          0.5925224695095453,
+          0.6560596539959446,
+          0.6465618512674619,
+          0.7597539450572454
+        ],
+        "m800-pro": [
+          0.5911533700456819,
+          0.6503690274547688,
+          0.6480617767076327,
+          0.7641715026113907
+        ]
+      }
+    },
+    "portrait": {
+      "width": 1560,
+      "height": 2860,
+      "bounds": {
+        "a3-rosy": [
+          0.22650953096080761,
+          0.5448580218831456,
+          0.5459786290892541,
+          0.6192021638001692
+        ],
+        "basilisk-x": [
+          0.6529001745058817,
+          0.533937332521698,
+          0.7287843629285675,
+          0.5769915850200815
+        ],
+        "nautilus-980": [
+          0.21653511576898693,
+          0.5478315989059731,
+          0.5556270427685736,
+          0.6210702145918583
+        ],
+        "aj159-apex": [
+          0.6330341618653863,
+          0.5428848718474453,
+          0.7096369271404672,
+          0.5850451792762668
+        ],
+        "m800-pro": [
+          0.6309733983299483,
+          0.5412361659075317,
+          0.7110214852923484,
+          0.5868472583329178
+        ]
+      }
+    }
+  },
+  "slots": [
+    {
+      "id": "room",
+      "name": "场景",
+      "initial": "night",
+      "choices": [
+        {
+          "id": "night",
+          "label": "暮蓝格栅",
+          "color": "#4f639b",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/room-night.webp",
+              "box": [
+                0,
+                0,
+                3600,
+                1500
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/room-night.webp",
+              "box": [
+                0,
+                0,
+                1560,
+                2860
+              ]
+            }
+          }
+        },
+        {
+          "id": "amber",
+          "label": "暖木夕照",
+          "color": "#c78b62",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/room-amber.webp",
+              "box": [
+                0,
+                0,
+                3600,
+                1500
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/room-amber.webp",
+              "box": [
+                0,
+                0,
+                1560,
+                2860
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "主机",
+      "initial": "dark",
+      "choices": [
+        {
+          "id": "dark",
+          "label": "曜黑 · 蓝光",
+          "color": "#576df2",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/tower-dark.webp",
+              "box": [
+                2048,
+                69,
+                891,
+                1038
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/tower-dark.webp",
+              "box": [
+                987,
+                918,
+                573,
+                689
+              ]
+            }
+          }
+        },
+        {
+          "id": "ice",
+          "label": "冰白 · 青光",
+          "color": "#aff1da",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/tower-ice.webp",
+              "box": [
+                2048,
+                69,
+                891,
+                1038
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/tower-ice.webp",
+              "box": [
+                987,
+                918,
+                573,
+                689
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "name": "显示器",
+      "initial": "wide",
+      "choices": [
+        {
+          "id": "wide",
+          "label": "黑色宽屏",
+          "color": "#916da6",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/monitor-wide.webp",
+              "box": [
+                957,
+                73,
+                1247,
+                1034
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/monitor-wide.webp",
+              "box": [
+                229,
+                937,
+                819,
+                640
+              ]
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "label": "银色标准屏",
+          "color": "#38b4b8",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/monitor-silver.webp",
+              "box": [
+                1025,
+                81,
+                1121,
+                1023
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/monitor-silver.webp",
+              "box": [
+                276,
+                942,
+                731,
+                633
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "speakers",
+      "name": "音箱",
+      "initial": "studio",
+      "choices": [
+        {
+          "id": "studio",
+          "label": "黑色双音箱",
+          "color": "#323540",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/speakers-studio.webp",
+              "box": [
+                821,
+                458,
+                1543,
+                692
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/speakers-studio.webp",
+              "box": [
+                155,
+                1187,
+                993,
+                411
+              ]
+            }
+          }
+        },
+        {
+          "id": "mini",
+          "label": "白色小音箱",
+          "color": "#dbdfe8",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/speakers-mini.webp",
+              "box": [
+                836,
+                509,
+                1520,
+                641
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/speakers-mini.webp",
+              "box": [
+                167,
+                1220,
+                973,
+                379
+              ]
+            }
+          }
+        },
+        {
+          "id": "none",
+          "label": "不摆放",
+          "color": "#1e222d",
+          "layers": null
+        }
+      ]
+    },
+    {
+      "id": "pad",
+      "name": "鼠标垫",
+      "initial": "weave",
+      "choices": [
+        {
+          "id": "weave",
+          "label": "蓝纹布面",
+          "color": "#7196d5",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/pad-weave.webp",
+              "box": [
+                1773,
+                814,
+                946,
+                572
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/pad-weave.webp",
+              "box": [
+                772,
+                1450,
+                568,
+                372
+              ]
+            }
+          }
+        },
+        {
+          "id": "plain",
+          "label": "深灰素面",
+          "color": "#404047",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/pad-plain.webp",
+              "box": [
+                1773,
+                814,
+                946,
+                572
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/pad-plain.webp",
+              "box": [
+                772,
+                1450,
+                568,
+                372
+              ]
+            }
+          }
+        },
+        {
+          "id": "none",
+          "label": "不摆放",
+          "color": "#1e222d",
+          "layers": null
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "name": "键盘",
+      "initial": "day",
+      "choices": [
+        {
+          "id": "day",
+          "label": "瑰奇 · 柔白",
+          "color": "#ecdbc3",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/keyboard-day.webp",
+              "box": [
+                1084,
+                897,
+                977,
+                512
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/keyboard-day.webp",
+              "box": [
+                309,
+                1514,
+                587,
+                301
+              ]
+            }
+          }
+        },
+        {
+          "id": "warm",
+          "label": "瑰奇 · 暖光",
+          "color": "#e5b17f",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/keyboard-warm.webp",
+              "box": [
+                1084,
+                897,
+                977,
+                512
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/keyboard-warm.webp",
+              "box": [
+                309,
+                1514,
+                587,
+                301
+              ]
+            }
+          }
+        }
+      ],
+      "device": "a3-rosy"
+    },
+    {
+      "id": "mouse",
+      "name": "鼠标",
+      "initial": "chroma",
+      "choices": [
+        {
+          "id": "chroma",
+          "label": "巴蛇 X · 蓝绿",
+          "color": "#3bbaa9",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/mouse-chroma.webp",
+              "box": [
+                2116,
+                883,
+                317,
+                292
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/mouse-chroma.webp",
+              "box": [
+                990,
+                1498,
+                175,
+                181
+              ]
+            }
+          }
+        },
+        {
+          "id": "graphite",
+          "label": "巴蛇 X · 石墨",
+          "color": "#515869",
+          "layers": {
+            "wide": {
+              "uri": "sets/wide/mouse-graphite.webp",
+              "box": [
+                2116,
+                883,
+                317,
+                292
+              ]
+            },
+            "portrait": {
+              "uri": "sets/portrait/mouse-graphite.webp",
+              "box": [
+                990,
+                1498,
+                175,
+                181
+              ]
+            }
+          }
+        }
+      ],
+      "device": "basilisk-x"
+    }
+  ],
+  "backlight": {
+    "owner": "keyboard",
+    "layers": {
+      "wide": {
+        "uri": "sets/wide/keyboard-rgb.webp",
+        "box": [
+          1084,
+          897,
+          977,
+          512
+        ]
+      },
+      "portrait": {
+        "uri": "sets/portrait/keyboard-rgb.webp",
+        "box": [
+          309,
+          1514,
+          587,
+          301
+        ]
+      }
+    },
+    "intensity": 0.71
+  }
+}

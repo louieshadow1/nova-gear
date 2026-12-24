@@ -1,0 +1,30 @@
+{
+  "name": "贱驴 A3 瑰奇 本地方案",
+  "type": "profile",
+  "version": "1.0",
+  "category": "keyboard",
+  "capabilities": [
+    "setProfile",
+    "setRgb",
+    "brightness"
+  ],
+  "controls": {
+    "setProfile": {
+      "label": "连接方案",
+      "options": [
+        "USB 有线",
+        "2.4G",
+        "蓝牙"
+      ],
+      "value": "USB 有线"
+    },
+    "setRgb": {
+      "label": "灯光配色",
+      "value": "#fa8cb0"
+    },
+    "brightness": {
+      "value": 80
+    }
+  },
+  "adapter": "a3-rosy"
+}
