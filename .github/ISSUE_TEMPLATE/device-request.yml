@@ -1,0 +1,56 @@
+name: 申请支持新外设
+description: 推荐一款键盘、鼠标或其他外设，告诉我们你最希望支持什么。
+title: "[新增外设] "
+body:
+  - type: markdown
+    attributes:
+      value: 欢迎只提供型号和需求。可先搜索已有讨论，补充不同版本或配色的资料。
+  - type: input
+    id: model
+    attributes:
+      label: 品牌、完整型号和硬件版本
+      description: 请保留型号后缀，不要填写序列号。
+      placeholder: 例如 迈从 K99 V2 晴空蓝
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: 连接方式
+      multiple: true
+      options:
+        - USB 有线
+        - 2.4G 接收器
+        - 蓝牙
+        - 未连接实物或暂不清楚
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 期望支持的功能
+      multiple: true
+      options:
+        - 外观上墙和 3D 展示
+        - 部件拆解和复原
+        - 本地驱动调校
+        - 连接识别或状态读取
+        - 实物配置或网页驱动
+        - 其他功能
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 最希望实现的操作
+      description: 可以附公开规格链接、可调范围或设备特点。若你愿意协助建模、提供参数或测试，也请在这里说明。
+      placeholder: 希望在模型上查看灯光分区，保存两套亮度设置。我可以验证有线连接。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 已移除账号、序列号、设备地址、个人路径及密钥，未附个人备份或原始日志。
+          required: true

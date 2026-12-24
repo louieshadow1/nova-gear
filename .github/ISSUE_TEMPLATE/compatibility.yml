@@ -1,0 +1,57 @@
+name: 反馈兼容性
+description: 补充实测结果，或报告导入、显示、调校、硬件联动问题。
+title: "[兼容性] "
+body:
+  - type: markdown
+    attributes:
+      value: 欢迎分享通过和失败的实测结果。未操作的项目请填未测，无需为反馈写入硬件。
+  - type: input
+    id: model
+    attributes:
+      label: 品牌、完整型号和硬件版本
+      description: 请保留型号后缀，不要填写序列号。
+      placeholder: 例如 迈从 K99 V2 晴空蓝
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: 连接方式
+      multiple: true
+      options:
+        - USB 有线
+        - 2.4G 接收器
+        - 蓝牙
+        - 未连接实物或暂不清楚
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 测试环境
+      description: 系统、浏览器或桌面版、NOVA 版本或提交号、设备固件。未知项可留空。
+      placeholder: Windows 11，Edge 离线页，固件未知
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤和期望结果
+      description: 请说明从哪个入口进入，导入了什么或进行了哪些操作。
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 实际结果和复现次数
+      description: 分开说明本地保存、实机识别、读取、写入和读回，未测项无需补做。
+      placeholder: 三次均能保存本地方案，刷新后仍保留。没有连接实物，读写未测。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 已移除账号、序列号、设备地址、个人路径及密钥，未附个人备份或原始日志。
+          required: true

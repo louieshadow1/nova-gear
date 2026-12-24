@@ -1,0 +1,26 @@
+{
+  "type": "profile",
+  "category": "mouse",
+  "name": "旅行鼠标本地方案",
+  "version": "1.0",
+  "capabilities": [
+    "setDpi",
+    "setPollingRate"
+  ],
+  "controls": {
+    "setDpi": {
+      "min": 200,
+      "max": 6400,
+      "step": 100,
+      "value": 1600
+    },
+    "setPollingRate": {
+      "options": [
+        "125 Hz",
+        "500 Hz",
+        "1000 Hz"
+      ],
+      "value": "500 Hz"
+    }
+  }
+}

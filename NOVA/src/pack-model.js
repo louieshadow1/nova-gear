@@ -93,7 +93,7 @@ const PackModel=(()=>{
     for(const mat of materials){if(mat.map)textures.add(mat.map);mat.dispose()}
     for(const tex of textures)tex.dispose()
   }
-  async function load(row){
+  async function load(row,{structureOnly=false}={}){
     const T=THREE,scene=new T.Scene(),group=new T.Group(),parts=[],hits=[],images=[],textures=new Map()
     scene.add(group)
     try{
@@ -108,6 +108,8 @@ const PackModel=(()=>{
         const width=Math.max(1,Math.round(r.w*scale)),height=Math.max(1,Math.round(r.h*scale))
         pixels+=r.pixels;decoded+=width*height
         check(pixels<=67108864&&decoded<=33554432,'纹理总尺寸超过限制')
+        // The offline kit checker validates headers and geometry without a browser decoder.
+        if(structureOnly){images.push(r);continue}
         const source=await bitmap(r.blob)
         if(scale===1)images.push(source)
         else{
@@ -256,13 +258,16 @@ const PackModel=(()=>{
     renderer.render(model.scene,model.camera)
     return renderer.domElement
   }
-  async function inspect(row){
-    if(row.cover)row.cover.blob=await cover(row.cover.blob)
+  async function inspect(row,{structureOnly=false}={}){
+    if(row.cover){
+      if(structureOnly)await raster(row.cover.blob)
+      else row.cover.blob=await cover(row.cover.blob)
+    }
     if(!row.model)return {names:[],tris:0}
-    const model=await load(row)
+    const model=await load(row,{structureOnly})
     try{
       const result={names:model.parts.map(x=>x.name),tris:model.tris}
-      if(!row.cover){
+      if(!row.cover&&!structureOnly){
         try{
           const canvas=draw(model,800,580,...model.home)
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.94))
