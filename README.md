@@ -1,6 +1,16 @@
-# NOVA GEAR · 赛博外设墙
+<h1 align="center">赛博外设墙<br><sub>NOVA&nbsp;GEAR</sub></h1>
 
-**[立即试玩 3D 展厅 ↗](https://louieshadow1.github.io/nova-gear/?lang=zh)** · [一键换整墙配色](https://louieshadow1.github.io/nova-gear/?lang=zh&theme=dark#wall~nightfall) · [快速上手](#快速上手) · [English](README.en.md) · [七款设备](#七款设备) · [申请新型号](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request.yml) · [参与适配](CONTRIBUTING.md)
+<p align="center">
+  <strong>拆开键盘，给整面外设墙换个配色。</strong><br>
+  在浏览器里拆看 3 把键盘和 4 只鼠标的 80 组部件，把收藏做成海报。
+</p>
+
+<p align="center">
+  <strong><a href="https://louieshadow1.github.io/nova-gear/?lang=zh">进入 3D 展厅 ↗</a></strong> ·
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=zh&theme=dark#wall~nightfall">整墙换色</a> ·
+  <a href="#快速上手">快速上手</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
 <a href="https://louieshadow1.github.io/nova-gear/?lang=zh">
   <picture>
@@ -9,7 +19,13 @@
   </picture>
 </a>
 
-**把键鼠挂上墙，拆开看，换个配色再合影。** NOVA GEAR 是一个在浏览器里运行的 3D 外设收藏室。展厅里有 3 把键盘、4 只鼠标和 80 组部件。没有这些设备也能玩。
+<p align="center">
+  <a href="#七款设备">七款设备</a> ·
+  <a href="https://github.com/louieshadow1/nova-gear/issues/new?template=device-request.yml">申请新型号</a> ·
+  <a href="CONTRIBUTING.md">参与适配</a>
+</p>
+
+展厅里用的是虚拟样机，无需连接实物设备。
 
 ### 先试试这两件事
 

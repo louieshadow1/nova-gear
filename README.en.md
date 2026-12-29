@@ -1,6 +1,16 @@
-# NOVA GEAR · 3D Peripheral Wall
+<h1 align="center">NOVA&nbsp;GEAR<br><sub>赛博外设墙</sub></h1>
 
-**[Try the 3D showroom ↗](https://louieshadow1.github.io/nova-gear/?lang=en)** · [Style the wall](https://louieshadow1.github.io/nova-gear/?lang=en&theme=dark#wall~nightfall) · [Get started](#get-started) · [简体中文](README.md) · [Devices](#devices) · [Request a device](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request-en.yml) · [Contribute](#add-your-gear)
+<p align="center">
+  <strong>Take a keyboard apart and give your whole collection a new color scheme.</strong><br>
+  Explore 3 keyboards, 4 mice and 80 assemblies in your browser, then save your wall as a poster.
+</p>
+
+<p align="center">
+  <strong><a href="https://louieshadow1.github.io/nova-gear/?lang=en">Open showroom ↗</a></strong> ·
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=en&theme=dark#wall~nightfall">Style the wall</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="README.md">简体中文</a>
+</p>
 
 <a href="https://louieshadow1.github.io/nova-gear/?lang=en">
   <picture>
@@ -9,7 +19,13 @@
   </picture>
 </a>
 
-**Collect keyboards and mice on a virtual pegboard.** Pull apart a 3D keyboard, try a new color scheme and turn your collection into a poster. The showroom includes 3 keyboards, 4 mice and 80 assemblies. You can explore them without connecting any hardware.
+<p align="center">
+  <a href="#devices">Devices</a> ·
+  <a href="https://github.com/louieshadow1/nova-gear/issues/new?template=device-request-en.yml">Request a device</a> ·
+  <a href="#add-your-gear">Contribute</a>
+</p>
+
+You can try every device without connecting any hardware.
 
 ### Try it with two devices
 
