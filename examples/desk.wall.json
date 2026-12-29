@@ -1,0 +1,92 @@
+{
+  "format": "nova-wall",
+  "schemaVersion": 1,
+  "devices": [
+    {
+      "deviceId": "sample-keyboard",
+      "name": "Cloud 75",
+      "category": "keyboard",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-mouse",
+      "name": "Arc Mini",
+      "category": "mouse",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-headset",
+      "name": "Moon Studio",
+      "category": "headset",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-gamepad",
+      "name": "Pilot One",
+      "category": "gamepad",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-mic",
+      "name": "Cast 01",
+      "category": "mic",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-webcam",
+      "name": "Focus HD",
+      "category": "webcam",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-monitor",
+      "name": "Horizon 27",
+      "category": "monitor",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-speaker",
+      "name": "Stereo Duo",
+      "category": "speaker",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-tablet",
+      "name": "Sketch Air",
+      "category": "tablet",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-pad",
+      "name": "Grid XL",
+      "category": "pad",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-hub",
+      "name": "Port 8",
+      "category": "hub",
+      "driver": true
+    },
+    {
+      "deviceId": "sample-other",
+      "name": "Mix Dial",
+      "category": "other",
+      "driver": true
+    }
+  ],
+  "order": [
+    "sample-keyboard",
+    "sample-mouse",
+    "sample-headset",
+    "sample-gamepad",
+    "sample-mic",
+    "sample-webcam",
+    "sample-monitor",
+    "sample-speaker",
+    "sample-tablet",
+    "sample-pad",
+    "sample-hub",
+    "sample-other"
+  ]
+}

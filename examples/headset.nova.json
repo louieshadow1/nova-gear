@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "studio-headset",
+  "name": "Studio One",
+  "category": "headset",
+  "description": "耳机示例 · 在配置实验室调整本地音量和均衡器。",
+  "driver": true
+}

@@ -1,8 +1,9 @@
 // Personal wall and device editor. Built-in and local entries share the detail/lab router.
 const Atelier=(()=>{
   const P=DevicePacks
+  const {uid,checkedBytes,readFiles}=PackInput
   const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-  const state=p=>({both:'3D + 驱动',model:'仅 3D',driver:'仅驱动'})[p.state]
+  const state=p=>({both:'3D + 驱动',model:'仅 3D',driver:'仅驱动',photo:'照片',card:'设备卡'})[p.state]
   const el=s=>document.querySelector(s)
   const wall=el('#myWall'),box=el('#packDialog'),bar=el('#wallBar')
   let store,catalog,arrange=false,viewer=null,renderID=0,busy=false
@@ -13,30 +14,18 @@ const Atelier=(()=>{
   const badge=p=>`<span class="pk-state" data-kind="${p.state}">${state(p)}</span>`
   const image=p=>`<img alt="" draggable="false" src="${p.pack?p.preview:NOVA.files[p.assets.front]}">`
   const storage=()=>store.backend==='IndexedDB'?'已启用本地存储':
-    store.warning+(store.backend==='localStorage'?'仅纯驱动设备可持久保存。带模型或图片的设备只保留到本次关闭，请先备份。':'仅本次会话可用。请在关闭前导出备份。')
-  const generic=kind=>{
-    const shapes={
-      mouse:'M66 50a34 34 0 0 1 68 0v39a34 34 0 0 1-68 0Z M66 61h68 M100 16v45 M99 33h2v14h-2Z',
-      keyboard:'M18 40h164v67H18z M30 54h8m10 0h8m10 0h8m10 0h8m10 0h8m10 0h8m10 0h8m10 0h10M32 71h16m10 0h8m10 0h8m10 0h8m10 0h8m10 0h8m10 0h16M31 89h16m12 0h82m10 0h16',
-      headset:'M46 78V67a54 54 0 0 1 108 0v11M40 75q0-9 9-9h17v48H49q-9 0-9-9ZM160 75q0-9-9-9h-17v48h17q9 0 9-9Z',
-      monitor:'M22 22h156v78H22z M92 102l-2 16h20l-2-16M72 118h56',
-      mic:'M80 37a20 20 0 0 1 40 0v31a20 20 0 0 1-40 0ZM65 59v9a35 35 0 0 0 70 0v-9M100 103v16M81 119h38',
-      speaker:'M65 14h70v112H65ZM100 26a11 11 0 1 0 .1 0M100 62a25 25 0 1 0 .1 0',
-      pad:'M32 27h136q12 0 12 12v64q0 12-12 12H32q-12 0-12-12V39q0-12 12-12ZM30 37h140v68H30Z',
-      other:'M100 14 157 46v53l-57 29-57-29V46ZM43 46l57 31 57-31M100 77v51'
-    }
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><path d="${shapes[kind]}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" fill="#232b31" stroke="#a0c9c4"/></svg>`)
-  }
-  function refresh(){
+    store.warning+(store.backend==='localStorage'?'无图片和模型的设备卡可持久保存。带模型或图片的设备只保留到本次关闭，请先备份。':'仅本次会话可用。请在关闭前导出备份。')
+  function refresh(replace=[]){
     catalog.splice(0,catalog.length,...P.catalog(store.data.rows))
     const used=new Set()
     for(const p of catalog)if(p.pack){
       const b=p.pack.cover?.blob
       if(b&&!previews.has(b))previews.set(b,URL.createObjectURL(b))
       if(b)used.add(b)
-      p.preview=b?previews.get(b):generic(p.template)
+      p.preview=b?previews.get(b):cardArt(p.template)
     }
     for(const [b,url] of previews)if(!used.has(b)){URL.revokeObjectURL(url);previews.delete(b)}
+    syncCatalog(catalog,replace)
     el('#assetsButton b').textContent=String(catalog.length).padStart(2,'0')
     el('#showMine span').textContent=store.data.order.length
     drawWall()
@@ -48,21 +37,43 @@ const Atelier=(()=>{
       root.dataset.scene==='wall'?root.querySelector('.peg'):root
     if(parent&&bar.parentElement!==parent)parent.append(bar)
   }
+  function updateConnections(){
+    const desk=wall.querySelector('[data-pk=desk]')
+    if(!desk)return
+    const online=placement.snapshot().filter(s=>s.connected)
+    desk.hidden=!online.length
+    desk.textContent='电脑桌 '+online.length
+    desk.setAttribute('aria-label','查看电脑桌，已连接 '+online.length+' 件')
+    const ids=new Set(online.map(s=>s.id))
+    for(const tile of wall.querySelectorAll('.pk-tile')){
+      const small=tile.querySelector('.pk-plate small')
+      if(!small.dataset.original)small.dataset.original=small.textContent
+      const active=ids.has(tile.dataset.id)
+      tile.dataset.online=String(active)
+      small.textContent=active?'已在电脑桌 · 查看设备':small.dataset.original
+    }
+  }
   function show(mine){
+    mine=mine&&el('#board').dataset.scene==='wall'
     el('#board').classList.toggle('mine',mine)
     placeBar()
     el('#showOriginal').setAttribute('aria-pressed',!mine)
     el('#showMine').setAttribute('aria-pressed',mine)
     wall.hidden=!mine
-    for(const v of document.querySelectorAll('#board > :is(.peg,.camera-stage,.desk-actions,.scene-controls,#returnNote)'))v.inert=mine
+    for(const v of document.querySelectorAll('#board > :is(.peg,.camera-stage,.desk-actions,.scene-controls)'))v.inert=mine
     if(!el('#exhibit').open)document.title=(mine?'我的外设墙':el('#board').dataset.scene==='desk'?'电脑桌':'装备墙')+' · NOVA GEAR'
+  }
+  function scene(){
+    const wasHidden=wall.hidden
+    show(store.data.mine)
+    if(wasHidden&&!wall.hidden)wall.dispatchEvent(new Event('nova-hang'))
   }
   function drawWall(){
     const toast=el('#pkToast')
     if(toast){toast.hidden=true;toast.onclick=null}
     const {order,mine}=store.data
     const header=`<header class="pk-rail"><div class="pk-readout"><h1>我的外设墙</h1><small class="${store.backend!=='IndexedDB'?'pk-warn':''}">${order.length} 件设备　·　${storage()}</small></div>
-      <div class="pk-actions">${act('pin','内置设备')}${act('arrange',arrange?'完成布置':'布置',arrange?'pk-main':'')}${act('backup',icon('open')+'导出备份')}</div></header>`
+      <div class="pk-actions">${act('links','设备连接')}${act('desk','查看电脑桌')}${act('pin','内置设备')}${act('arrange',arrange?'完成布置':'布置',arrange?'pk-main':'')}${act('backup',icon('open')+'导出备份')}</div></header>`
     const tiles=order.map((id,i)=>{
       const p=get(id)
       return `<article class="pk-tile" data-id="${id}" data-kind="${p.template}">
@@ -81,12 +92,13 @@ const Atelier=(()=>{
       <div class="pk-wrap" role="region" aria-label="我的外设墙，可上下滚动" tabindex="0"><div class="pk-scene">
       <canvas class="pk-mark" aria-hidden="true"></canvas><canvas class="pk-desk" aria-hidden="true"></canvas>
       <section class="pk-grid">${tiles}
-      ${!order.length||arrange?`<button class="pk-add" data-pk="add">${icon('plus')}<b>${order.length?'添加设备':'挂上第一件设备'}</b><small>拖入「外观」和「驱动」文件夹</small></button>`:''}</section>
-      ${header}</div></div>
+      ${!order.length||arrange?`<button class="pk-add" data-pk="add">${icon('plus')}<b>${order.length?'添加设备':'挂上第一件设备'}</b><small>拖入照片、设备包或文件夹</small></button>`:''}</section>
+      </div></div>${header}
       <button type="button" class="pk-scroll" hidden aria-label="向下浏览外设"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`
     wall.prepend(skin)
     show(mine)
-    if(mine){
+    updateConnections()
+    if(!wall.hidden){
       wall.dispatchEvent(new Event('nova-hang'))
       wall.querySelector('.pk-wrap').scrollTop=scroll
     }
@@ -103,9 +115,9 @@ const Atelier=(()=>{
     const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob)
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   }
-  async function save(rows,order,mine=true){
+  async function save(rows,order,mine=true,replace=[]){
     await store.commit(rows,order,mine)
-    refresh()
+    refresh(replace)
   }
   function dialog(title,body,cls=''){
     box.className=cls
@@ -127,7 +139,7 @@ const Atelier=(()=>{
     box.setAttribute('aria-busy','true')
     try{await fn()}catch(e){
       const unreadable=el('#pkDrop')&&['EncodingError','NotAllowedError','NotReadableError','NotFoundError','SecurityError'].includes(e.name)
-      notice(unreadable?'无法读取目录。请先解压到本地，点击选择上级文件夹，或直接选择模型和驱动文件。':e.message,true)
+      notice(unreadable?'无法读取目录。请先解压到本地，点击选择上级文件夹，或直接选择照片、模型和驱动文件。':e.message,true)
     }
     finally{busy=false;if(field)field.disabled=false;box.removeAttribute('aria-busy')}
   }
@@ -142,6 +154,8 @@ const Atelier=(()=>{
     guard(async()=>{
       const {rows,order}=store.data
       switch(b.dataset.pk){
+        case 'links':return placement.manage()
+        case 'desk':return placement.showDesk()
         case 'pin':return pins()
         case 'add':return quick()
         case 'arrange':arrange=!arrange;drawWall();return
@@ -167,7 +181,6 @@ const Atelier=(()=>{
     if(editingURL)URL.revokeObjectURL(editingURL)
     editingURL=null;draft=null;original=null;pending=null;partial=null
   }
-  function uid(){return 'gear-'+crypto.randomUUID().slice(0,8)}
   // A file picker and drops on either wall share the same import transaction.
   function folderIcon(name,caption,received){
     return `<span class="pk-folder${received?' pk-received':''}">
@@ -180,15 +193,21 @@ const Atelier=(()=>{
     cleanup()
     partial=pair
     const next=pair?.skin?'驱动':'外观'
-    const alone=pair&&(pair.driver||pair.skin.hasModel)
     dialog('添加设备',`<fieldset>
       <button id="pkDrop" data-pk="folder" type="button">
-        <span class="pk-pair">${folderIcon('外观','GLB 模型',pair?.skin)}<i>+</i>${folderIcon('驱动','JSON 配置',pair?.driver)}</span>
-        <strong>${pair?'再拖入「'+next+'」文件夹':'把这两个文件夹一起拖进来'}</strong>
-        <small>${pair?'或点击选择「'+next+'」文件夹':'也可以点击选择它们的上级文件夹'}</small>
+        <span class="pk-pair">${folderIcon('外观','照片 / GLB',pair?.skin)}<i>+</i>${folderIcon('驱动','JSON 配置',pair?.driver)}</span>
+        <strong>${pair?'再拖入「'+next+'」文件夹':'拖入照片、GLB 模型或设备包'}</strong>
+        <small>${pair?'或点击选择「'+next+'」文件夹':'也可以点击这里，选择包含外观或驱动的设备文件夹'}</small>
       </button>
-      <div class="pk-quiet">${pair?act('again','重新选择'):'<label class="pk-pick-files">选择文件或设备包<input id="pkFiles" aria-label="选择设备文件" type="file" multiple accept=".glb,.json,.png,.jpg,.jpeg,.webp"></label>'}
-        ${pair?(alone?act('alone',pair.skin?'只用外观上墙':'只用驱动上墙'):'<span>封面需搭配驱动</span>'):act('manual','手动添加')}</div>
+      <div class="pk-quiet">${pair?act('again','重新选择'):'<label class="pk-pick-files">选择照片、模型或设备包<input id="pkFiles" aria-label="选择设备文件" type="file" multiple accept=".glb,.json,.png,.jpg,.jpeg,.webp"></label>'}
+        ${pair?act('alone',pair.skin?'只用外观上墙':'只用驱动上墙'):act('sample','试挂耳机')+act('manual','手动添加')}</div>
+      ${pair?'':`<details class="pk-spec"><summary>文件规范与模板 · .nova.json</summary>
+        <p>使用 UTF-8 和英文双引号。必填 deviceId、name、category。可以只写设备卡，之后再添加照片和模型。</p>
+        <pre>${escape(JSON.stringify(NOVA.cardExample,null,2))}</pre>
+        <p>ID 以小写字母开头，可用小写字母、数字、短横线和下划线，最多 48 位。名称最多 56 字。品类可选 ${Object.keys(P.templates).join('、')}。</p>
+        <p>图片支持 PNG、JPEG 和 WebP，最大 6 MiB。GLB 必须内嵌资源，最大 48 MiB。多张照片可批量添加。</p>
+        <p>填入 <code>"driver": true</code> 可试用品类调校，保存在本机。与硬件的绑定不写入文件。${placement.live?'导入后打开「设备连接」，为实物选择对应设备并保存，下次接入会自动上桌。':'点设备后选「模拟连接」预览上桌。实物自动识别需运行 Windows 联动版。'}</p>
+        <div class="pk-quiet">${act('example','设备卡模板')}${act('schema','设备卡 Schema')}${act('wall-example','12 件整墙示例')}${act('wall-schema','整墙 Schema')}</div></details>`}
       ${store.backend==='IndexedDB'?'':'<small class="pk-warn">'+storage()+'</small>'}
     </fieldset>`,'pk-quick')
   }
@@ -213,75 +232,6 @@ const Atelier=(()=>{
     if(pair.driver)files.push(pair.driver)
     await receive(files,null,pair.skin?.meta||{})
   }
-  function guess(name,d){
-    if(d?.category!==undefined)return d.category
-    if(d?.adapter)return P.builtins.find(x=>x.id===d.adapter)?.template||'other'
-    const patterns=[
-      ['pad',/鼠标垫|桌垫|mouse[ _-]?pad|deskmat/i],
-      ['keyboard',/键盘|键帽|keyboard|keychron|a3r|鹦鹉螺|nautilus/i],
-      ['mouse',/鼠标|mouse|basilisk|巴蛇|aj159|m800/i],
-      ['headset',/耳机|耳麦|headphone|headset|earbud/i],
-      ['monitor',/显示器|屏幕|display|monitor/i],
-      ['speaker',/音箱|音响|speaker/i],
-      ['mic',/麦克风|话筒|microphone|\bmic\b/i]
-    ]
-    const byName=patterns.find(([,pattern])=>pattern.test(name))
-    if(byName)return byName[0]
-    const caps=Array.isArray(d?.capabilities)?d.capabilities:[]
-    return caps.includes('setDpi')?'mouse':caps.includes('setActuation')?'keyboard':caps.includes('gain')?'mic':caps.includes('osd')?'monitor':'other'
-  }
-  const stem=f=>f?.name.replace(/(?:\.driver)?\.[^.]+$/i,'').replace(/[_-]+/g,' ').trim()
-  async function readFiles(files,existing,meta){
-    const models=[],images=[],json=[]
-    P.check(files.length&&files.length<=P.limits.count,'请选择文件，每次最多 80 份')
-    for(const f of files){
-      if(/\.glb$/i.test(f.name))models.push(f)
-      else if(/\.json$/i.test(f.name))json.push(f)
-      else if(/\.(?:png|jpe?g|webp)$/i.test(f.name))images.push(f)
-      else throw Error('暂不支持此文件。请选择 GLB 模型或 JSON 文件。')
-    }
-    P.check(files.reduce((n,f)=>n+f.size,0)<=P.limits.json,'文件合计过大，请分批添加')
-    const packages=[],drivers=[]
-    for(const f of json){
-      const raw=await P.parseFile(f)
-      P.check(raw&&typeof raw==='object'&&!Array.isArray(raw),'未识别此 JSON，请选 NOVA 设备包或驱动')
-      if(raw.format==='nova-wall'||Object.hasOwn(raw,'deviceId')){
-        P.check(!meta,'「驱动」里请使用独立驱动 JSON。完整设备包可单独拖入墙面')
-        if(Object.hasOwn(raw,'values'))throw Error('这是导出的调校值，请改选设备包或驱动文件。')
-        const pack=P.decode(raw)
-        if(pack.order){
-          P.check(files.length===1&&!existing,'请单独导入整墙备份')
-          return pack
-        }
-        packages.push(...pack.rows)
-      }else{
-        P.check(['capabilities','type','controls','adapter','bridge'].some(k=>Object.hasOwn(raw,k)),'未识别此 JSON，请选 NOVA 设备包或驱动')
-        P.check(f.size<=P.limits.driver,'驱动文件超过 128 KB')
-        drivers.push({file:f,raw})
-      }
-    }
-    if(packages.length){
-      P.check(packages.length===files.length&&!existing,'完整设备包已包含设备信息，请与散装文件分开添加')
-      return {rows:packages}
-    }
-    P.check(models.length<=1&&drivers.length<=1&&images.length<=1,'一次只选一套模型、驱动和封面，或多选完整设备包。')
-    const model=models[0],photo=images[0],driver=drivers[0]?.raw
-    P.check(model||driver,'图片只能做封面，请同时选择 GLB 模型或驱动 JSON')
-    const file=async(f,k)=>({name:f.name,blob:new Blob([await checkedBytes(f,k)])})
-    const title=stem(model)
-    const label=title&&!/^(model|scene|untitled)$/i.test(title)?title:
-      typeof driver?.name==='string'&&driver.name.trim()||stem(drivers[0]?.file)||title||'我的设备'
-    const category=guess([meta?.name,title,driver?.name,stem(drivers[0]?.file)].join(' '),driver)
-    const row=existing?{...existing}:{name:label.slice(0,56),category,deviceId:uid(),...meta}
-    if(existing){
-      P.check(files.length===1&&((model&&!row.model)||(driver&&!row.driver)),'请只选择要补充的文件')
-      if(row.category==='other')row.category=category
-    }
-    if(driver){row.driver=driver;row.profile=undefined}
-    if(model)row.model=await file(model,'model')
-    if(photo)row.cover=await file(photo,'cover')
-    return {rows:[P.validate(row)]}
-  }
   async function receive(files,existing,meta){
     if(!files.length)return
     if(!box.open||!el('#pkDrop')||(!meta&&partial))quick()
@@ -305,7 +255,7 @@ const Atelier=(()=>{
     const list=conflicts.map(r=>'<li>'+escape(find(r.deviceId).name)+' → '+escape(r.name)+'</li>').join('')
     dialog(parsed.order?'恢复我的墙':'设备已存在',`<fieldset id="pkReview">
       ${parsed.order?`<p class="pk-help">恢复 ${parsed.order.length} 个位置，其他本地设备排在末尾。</p>`:''}
-      ${list?`<p class="pk-help">以下设备的模型、封面和设置将被替换。</p><ul>${list}</ul>`:''}
+      ${list?`<p class="pk-help">以下设备的模型、封面和设置将被替换，原来的实物绑定也会解除。</p><ul>${list}</ul>`:''}
       <div class="pk-actions">${act('close','取消')}${act('import',list?'确认替换':'恢复备份',list?'pk-danger':'pk-main')}</div>
     </fieldset>`,'pk-confirm')
   }
@@ -315,13 +265,19 @@ const Atelier=(()=>{
     message(label)
     const toast=el('#pkToast')
     const extra=r&&!r.model?'补模型':r&&!r.driver?'补驱动':''
-    toast.innerHTML=`<span>${escape(label)}</span>${extra?act('attach',extra):''}${r?act('edit','编辑'):''}${act('undo','撤销')}`
+    toast.innerHTML=`<span>${escape(label)}</span>${r?act('match',placement.live?'绑定实物':'模拟上桌'):''}${extra?act('attach',extra):''}${r?act('edit','编辑'):''}${act('undo','撤销')}`
     const hide=()=>{toast.hidden=true;toast.onclick=null}
     clearTimeout(message.timer);message.timer=setTimeout(hide,8500)
     toast.onclick=e=>{
       const cmd=e.target.closest('button')?.dataset.pk
       if(!cmd||busy)return
       if(store.data.rev!==rev){hide();return}
+      if(cmd==='match'){
+        hide()
+        if(placement.live)placement.manage(r.deviceId)
+        else placement.setConnected(r.deviceId,true)
+        return
+      }
       if(cmd==='edit'){hide();editor(find(r.deviceId));return}
       if(cmd==='undo'){
         guard(async()=>{
@@ -369,7 +325,7 @@ const Atelier=(()=>{
         if(!box.open)quick()
         const {files,roots}=await captured
         if(roots)return acceptFolders(DeviceFolders.fromDrop(roots))
-        P.check(files.length&&files.every(f=>f.size||f.name.includes('.')),'请点击选择上级文件夹，或直接选择 GLB 和驱动 JSON')
+        P.check(files.length&&files.every(f=>f.size||f.name.includes('.')),'请点击选择上级文件夹，或直接选择照片、模型和设备包')
         P.check(!partial,'请拖入剩下的文件夹，或点「重新选择」后添加散装文件')
         await receive(files)
       })
@@ -387,7 +343,7 @@ const Atelier=(()=>{
           <label>品类<select id="pkKind">${Object.entries(P.templates).map(([k,t])=>`<option value="${k}" ${k===d.category?'selected':''}>${t[0]}</option>`).join('')}</select></label>
           <label>设备 ID<input id="pkId" maxlength="48" value="${d.deviceId}" ${row?'readonly':''}></label>
         </div>
-        <div class="pk-files">${fieldFile('pkGLB','3D 模型','.glb','单文件 GLB · ≤ 48 MB')}${fieldFile('pkCover','封面（可选）','.png,.jpg,.jpeg,.webp','留空自动从模型生成')}</div>
+        <div class="pk-files">${fieldFile('pkGLB','3D 模型','.glb','单文件 GLB · ≤ 48 MB')}${fieldFile('pkCover','照片或封面','.png,.jpg,.jpeg,.webp','支持单张照片上墙')}</div>
         <div id="pkSummary"></div>
         <div class="pk-line"><label>驱动来源<select id="pkDriver">
           <option value="off">暂不添加驱动</option><option value="default">使用品类模板</option>
@@ -395,7 +351,7 @@ const Atelier=(()=>{
         </select></label><div id="pkOptions"></div></div>
         <div id="pkCaps"></div>
         <details class="pk-desc" ${d.description?'open':''}><summary>设备简介（可选）</summary><textarea id="pkDesc" maxlength="360" rows="2">${escape(d.description||'')}</textarea></details>
-        <div class="pk-bottom"><small>至少添加模型或驱动一项</small>${act('submit',row?'保存更改':'挂到我的墙','pk-main')}</div>
+        <div class="pk-bottom"><small>可以先创建设备卡，稍后补充外观</small>${act('submit',row?'保存更改':'挂到我的墙','pk-main')}</div>
       </section>
     </fieldset><small class="pk-foot ${store.backend==='IndexedDB'?'':'pk-warn'}">${storage()} · 设备包不执行脚本或安装程序</small>`,'pk-editor')
     el('#pkDriver').value=d.driver?d.driver.adapter?'native':'json':'off'
@@ -404,7 +360,7 @@ const Atelier=(()=>{
   function summary(){
     if(editingURL)URL.revokeObjectURL(editingURL)
     const {model,cover}=draft
-    const thumb=cover?(editingURL=URL.createObjectURL(cover.blob)):generic(draft.category)
+    const thumb=cover?(editingURL=URL.createObjectURL(cover.blob)):cardArt(draft.category)
     const meta=details.get(model?.blob)
     el('#pkSummary').innerHTML=model||cover?`<img alt="" src="${thumb}"><div><b>${escape(model?.name||cover.name)}</b><small>${model?(meta?meta.names.length+' 个网格节点 · ':'')+(model.blob.size/1048576).toFixed(2)+' MB':'使用自选封面'}</small></div>${model?act('no-model','移除模型'):''}${cover?act('no-cover','移除封面'):''}`:''
   }
@@ -461,16 +417,13 @@ const Atelier=(()=>{
       notice(info.noPreview?'WebGL 不可用，可另选封面':model?info.names.length>1?'可按网格节点拆解':'单体模型，可旋转和缩放':'已读取封面')
     }
   }
-  function checkedBytes(file,type){
-    P.check(file.size<=P.limits[type],'文件超过 '+P.limits[type]/1048576+' MB')
-    return file.arrayBuffer()
-  }
-  async function applyRows(records,layout){
+  async function applyRows(records,layout,replacing=false){
     const ids=records.map(r=>r.deviceId)
     const rows=store.data.rows.filter(r=>!ids.includes(r.deviceId)).concat(records)
     const order=layout||[...store.data.order,...ids.filter(id=>!store.data.order.includes(id))]
     P.collection(rows)
-    await save(rows,order)
+    await save(rows,order,true,replacing?ids:[])
+    if(el('#board').dataset.scene==='desk')placement.showWall()
     box.close()
     if(el('#exhibit').open)entry('wall')
     arrange=false;drawWall();wall.querySelector('.pk-wrap').scrollTop=0
@@ -487,6 +440,11 @@ const Atelier=(()=>{
       case 'delete':
         await save(rows.filter(r=>r.deviceId!==id),order.filter(x=>x!==id))
         box.close();message('已移除本地设备');return
+      case 'example':return download('headset.nova.json',NOVA.cardExample)
+      case 'schema':return download('device.schema.json',NOVA.deviceSchema)
+      case 'wall-example':return download('desk.wall.json',NOVA.wallExample)
+      case 'wall-schema':return download('wall.schema.json',NOVA.wallSchema)
+      case 'sample':return receive([new File([JSON.stringify(NOVA.cardExample)],'headset.nova.json',{type:'application/json'})])
       case 'manual':return editor()
       case 'folder':return chooseFolder()
       case 'again':return quick()
@@ -495,10 +453,10 @@ const Atelier=(()=>{
       case 'no-model':
         draft.model=null;if(draft.cover?.name==='preview.webp')draft.cover=null
         summary();notice('');return
-      case 'no-cover':draft.cover=null;summary();notice('保存时会从模型生成封面');return
+      case 'no-cover':draft.cover=null;summary();notice(draft.model?'保存时会从模型生成封面':'已移除照片');return
       case 'import':
         P.check(pending,'请重新选择 JSON')
-        return applyRows(pending.rows,pending.order)
+        return applyRows(pending.rows,pending.order,true)
       case 'submit':{
         const deviceId=el('#pkId').value.trim()
         P.check(!find(deviceId)||original?.deviceId===deviceId,'设备 ID 已存在，请更换 ID 或编辑原设备')
@@ -515,12 +473,12 @@ const Atelier=(()=>{
     return `<section class="detailgrid pk-detail">
       <div class="pk-photo">${image(p)}${!r.model&&!r.cover?'<small>通用外形示意</small>':''}</div>
       <div class="brief"><div class="overline">我的外设墙　 /　${p.category}</div><h1>${escape(p.name)}</h1>
-      ${badge(p)}<p>${escape(r.description||(r.model?'进入实验室，拖动模型查看细节。':'可以先调校驱动，之后在编辑中补充模型。'))}</p>
+      ${badge(p)}<p>${escape(r.description||(r.model?'进入实验室，拖动模型查看细节。':r.driver?'可以先调校驱动，之后在编辑中补充模型。':'在编辑中可以补充照片、模型或调校配置。'))}</p>
       <dl><div><dt>设备 ID</dt><dd>${p.id}</dd></div><div><dt>模型</dt><dd>${escape(r.model?.name||'待补充')}</dd></div>
       <div><dt>驱动</dt><dd>${d?escape(d.name)+' · '+escape(d.version):'待补充'}</dd></div>
       <div><dt>调校</dt><dd>${d?d.capabilities.length+' 项本地设置':'未启用'}</dd></div></dl>
       <button class="btn primary wide" data-do="lab">${icon('box')}进入配置实验室${icon('arrow')}</button>
-      <div class="pk-actions">${act('edit','编辑设备')}${act('single','导出设备包')}</div>
+      <div class="pk-actions"><button class="pk-btn" data-do="manage">管理连接</button>${act('edit','编辑设备')}${act('single','导出设备包')}</div>
       </div></section>`
   }
   function inputFor(k,c,v){
@@ -537,7 +495,7 @@ const Atelier=(()=>{
   }))
   function controls(r,profile=r.profile){
     const d=r.driver
-    if(!d)return `<h3>驱动待补充</h3><p class="pk-help">已有模型。添加驱动后可以在这里调校参数。</p>${act('edit','添加驱动')}`
+    if(!d)return `<h3>驱动待补充</h3><p class="pk-help">添加驱动配置后可以在这里调校参数。</p>${act('edit','添加驱动')}`
     return `<div class="pk-driver-title"><strong>${escape(d.name)}</strong><small>v${escape(d.version)}</small></div>
       <p class="pk-help">此处保存本地方案，不写入硬件。</p>
       ${d.capabilities.map(k=>inputFor(k,d.controls[k],profile[k])).join('')}
@@ -624,7 +582,7 @@ const Atelier=(()=>{
             P.check(window.showDirectoryPicker,'当前环境不支持选择驱动目录，可导出配置')
             send=null
             const folder=await window.showDirectoryPicker({mode:'readwrite'})
-            send=await P.adapterLink(r,folder)
+            send=await adapterLink(r,folder)
             if(ticket===renderID)el('#pkSaved').textContent='目录已核对 · '+folder.name+'，尚未发送'
             break
           }
@@ -676,12 +634,21 @@ const Atelier=(()=>{
   async function start(products){
     catalog=products
     store=await P.DeviceStore()
-    new MutationObserver(placeBar).observe(el('#board'),{attributes:true,attributeFilter:['data-scene']})
+    el('#board').addEventListener('placementchange',updateConnections)
+    el('#board').addEventListener('devicearrival',()=>{
+      const toast=el('#pkToast')
+      if(toast)toast.hidden=true
+    })
+    new MutationObserver(scene).observe(el('#board'),{attributes:true,attributeFilter:['data-scene']})
     refresh()
     bar.hidden=false
     if(!wall.hidden)wall.dispatchEvent(new Event('nova-hang'))
-    el('#showOriginal').onclick=()=>guard(()=>save(store.data.rows,store.data.order,false))
-    el('#showMine').onclick=()=>guard(()=>save(store.data.rows,store.data.order,true))
+    const switchWall=mine=>guard(async()=>{
+      await save(store.data.rows,store.data.order,mine)
+      if(el('#board').dataset.scene==='desk')placement.showWall()
+    })
+    el('#showOriginal').onclick=()=>switchWall(false)
+    el('#showMine').onclick=()=>switchWall(true)
     el('#newDevice').onclick=()=>{if(!busy)quick()}
     installDrop()
     wall.onclick=wallAction

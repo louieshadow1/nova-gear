@@ -40,7 +40,7 @@ function installPersonalWall(wall,{board,perforate,plaque,desk,bracket,spare}){
   const bounds=new WeakMap()
   function silhouette(img,kind){
     if(!img.naturalWidth)return {x:0,y:0,w:1,h:1,aspect:kind==='keyboard'?2.4:kind==='mouse'?.54:1}
-    if(bounds.has(img))return bounds.get(img)
+    if(bounds.get(img)?.uri===img.src)return bounds.get(img)
     const W=img.naturalWidth,H=img.naturalHeight,scale=Math.min(1,512/Math.max(W,H))
     const canvas=document.createElement('canvas'),w=canvas.width=Math.max(1,Math.round(W*scale)),h=canvas.height=Math.max(1,Math.round(H*scale))
     let left=w,top=h,right=-1,bottom=-1
@@ -55,6 +55,7 @@ function installPersonalWall(wall,{board,perforate,plaque,desk,bracket,spare}){
     if(right<=left||bottom<=top){left=top=0;right=w-1;bottom=h-1}
     const box={x:left/w,y:top/h,w:(right-left+1)/w,h:(bottom-top+1)/h}
     box.aspect=box.w*W/(box.h*H)
+    box.uri=img.src
     bounds.set(img,box)
     return box
   }
@@ -165,7 +166,7 @@ function installPersonalWall(wall,{board,perforate,plaque,desk,bracket,spare}){
     }
     const scene=wall.querySelector('.pk-scene'),scroll=wall.querySelector('.pk-scroll')
     scene.style.padding=header+'px 0 '+bottom+'px'
-    wrap.style.scrollPadding=header+'px 0 40px'
+    wrap.style.scrollPadding=header+'px 0 86px'
     const sync=()=>{
       // Move the hole pattern by the same amount as the steelwork, without rasterizing the wall again.
       holes.style.transform='translate3d(0,'+(-wrap.scrollTop%u)+'px,0)'
@@ -198,4 +199,5 @@ function installPersonalWall(wall,{board,perforate,plaque,desk,bracket,spare}){
   const resize=new ResizeObserver(schedule)
   resize.observe(wall);resize.observe(bar)
   document.fonts.ready.then(schedule)
+  return silhouette
 }

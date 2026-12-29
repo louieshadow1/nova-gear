@@ -15,6 +15,9 @@
 !/docs/
 /docs/*
 !/docs/NOVA-外设上墙制作指南.md
+!/docs/import.md
+!/docs/device.schema.json
+!/docs/wall.schema.json
 !/media/
 /media/*
 !/media/nova-gear.mp4
@@ -22,6 +25,7 @@
 !/media/nova-gear.png
 !/media/nova-gear-dark.jpg
 !/media/gear-wall.jpg
+!/media/personal-wall.jpg
 !/media/wall-nightfall.jpg
 !/media/wall-bloom.jpg
 !/media/wall-lava.jpg
@@ -77,6 +81,7 @@ nova-reply-*.json
 simulated-profile.json
 *.nova.json
 !/examples/Orbit.nova.json
+!/examples/headset.nova.json
 !/examples/仅驱动.nova.json
 !/examples/适配器示例/Studio.nova.json
 

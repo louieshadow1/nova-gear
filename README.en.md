@@ -1,22 +1,21 @@
 <h1 align="center">NOVA&nbsp;GEAR<br><sub>赛博外设墙</sub></h1>
 
 <p align="center">
-  <strong>Take a keyboard apart and give your whole collection a new color scheme.</strong><br>
-  Explore 3 keyboards, 4 mice and 80 assemblies in your browser, then save your wall as a poster.
+  <strong>Hang your gear on the wall. Plug it in and watch it move to your desk.</strong><br>
+  Add photos or models, explore parts and tune local profiles. The Windows build follows device connections.
 </p>
 
 <p align="center">
-  <strong><a href="https://louieshadow1.github.io/nova-gear/?lang=en">Open showroom ↗</a></strong> ·
+  <strong><a href="#windows-and-personal-gear">Windows app</a></strong> ·
+  <a href="docs/import.md#english">Import your gear</a> ·
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=en">Open showroom ↗</a> ·
   <a href="https://louieshadow1.github.io/nova-gear/?lang=en&theme=dark#wall~nightfall">Style the wall</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
-<a href="https://louieshadow1.github.io/nova-gear/?lang=en">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/nova-gear-dark.jpg">
-    <img src="NOVA/showroom/preview.jpg" width="100%" alt="NOVA GEAR. A Nautilus 980 keyboard with blue keycaps floating above a yellow case, switches and circuit board.">
-  </picture>
+<a href="#windows-and-personal-gear">
+  <img src="media/personal-wall.jpg" width="100%" alt="NOVA GEAR desk with a keyboard, a mouse, an imported headset and a six-part dial">
 </a>
 
 <p align="center">
@@ -25,14 +24,39 @@
   <a href="#add-your-gear">Contribute</a>
 </p>
 
-You can try every device without connecting any hardware.
+## Windows and personal gear
 
-### Try it with two devices
+- **Add a device** · Drop photos, a [headset card](examples/headset.nova.json), a [six-part 3D dial](examples/Orbit.nova.json) or a [twelve-category example wall](examples/desk.wall.json). A card needs only `deviceId`, `name` and `category`. Set `driver` to `true` to enable local tuning. See the [import guide](docs/import.md#english), [device schema](docs/device.schema.json) and [wall schema](docs/wall.schema.json).
+- **Try it offline** · Click a device, then **模拟连接** to simulate a connection. Open **配置实验室** to inspect parts or adjust a local profile. Model features require an appropriate GLB.
+- **Connect a real device** · [Download the source ZIP](https://github.com/louieshadow1/nova-gear/archive/refs/heads/main.zip) and extract it. On Windows x64, run the commands below from the source root using PowerShell 7, Python 3.12, .NET Framework 4.x and Windows metadata. In **设备连接**, match a detected device to a card once and press **保存**. Reconnecting it brings it to the desk. Losing all channels returns it to the wall. The optional [desktop package](NOVA/desktop/README.md) adds a dedicated window.
+
+```powershell
+& './连接与席位/制作/build.ps1'
+& './NOVA-设备联动.exe'
+```
+
+Windows detection includes keyboards, mice and some audio devices, cameras, monitors, HID controllers and USB accessories. Support depends on the information Windows exposes. A receiver may remain present when the device is off. Matching is local and does not grant hardware control. Back up before replacing a device or changing apps.
+
+## Online showroom
+
+Try 3 keyboards, 4 mice and 80 assemblies without connecting any hardware.
 
 1. **Look inside.** Inspect the [A3 Rosy keycaps and dial](https://louieshadow1.github.io/nova-gear/?lang=en#a3-rosy~-27,39,3,100,0,100). Switch to the [M800 PRO](https://louieshadow1.github.io/nova-gear/?lang=en#m800-pro~-130,33,-3,100,-1,100), open **Parts** and inspect the left and right switches individually.
 2. **Style the whole collection.** Go to **Gear Wall** and choose **Nightfall**. Pick a keyboard, change its keycap colors in **3D Studio**, then return to the wall to save a portrait poster.
 
 ![An A3 Rosy mechanical keyboard and M800 PRO mouse open up layer by layer and come back together.](media/explode.webp)
+
+<details>
+<summary>See the layers of the Nautilus 980</summary>
+
+<a href="https://louieshadow1.github.io/nova-gear/?lang=en">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/nova-gear-dark.jpg">
+    <img src="NOVA/showroom/preview.jpg" width="100%" alt="NOVA GEAR. A Nautilus 980 keyboard with blue keycaps floating above a yellow case, switches and circuit board.">
+  </picture>
+</a>
+
+</details>
 
 [Watch the 30-second trailer](media/nova-gear.mp4?raw=true) · [Original collection photo](media/nova-gear.png) · [Custom color mix](media/gear-wall.jpg)
 

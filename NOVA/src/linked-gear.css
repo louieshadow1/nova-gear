@@ -1,0 +1,45 @@
+/* Imported devices sit on the same camera plane as the studio models. */
+.linked-gear{position:absolute;z-index:4;padding:0;display:flex;align-items:center;justify-content:center;isolation:isolate;pointer-events:auto;background:none;border-radius:10px}
+.linked-gear img{width:100%;height:100%;max-width:none;object-fit:contain;flex:none;border-radius:7%;user-select:none;filter:drop-shadow(0 4px 1px #030817dd) drop-shadow(4px 9px 5px #0609139e)}
+.linked-gear[data-seat=keyboard] img{transform:perspective(830px) rotateZ(-6deg) rotateX(32deg) scaleY(1.17);filter:drop-shadow(0 3px #3d414e) drop-shadow(0 5px #272934) drop-shadow(2px 9px 5px #000c)}
+.linked-gear[data-seat=left] img{transform:rotate(80deg) scaleY(.91)}
+.linked-gear:is([data-seat=mouse],[data-seat=right],[data-seat=middle]) img{transform:rotate(-15deg) scaleY(.93)}
+.linked-gear[data-seat^=stand-]::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;bottom:1%;height:23%;border-radius:50%;transform:rotate(-5deg);background:radial-gradient(ellipse,#38556b 2%,#121a29 64%,#557d9a 69%,#252833 70%);box-shadow:0 2px #0e1524,0 3px #82ebff,0 5px #151e2e,0 9px 13px #050a14dc,0 3px 15px #51dbfb8f}
+.linked-gear[data-seat^=stand-] img{width:94%;height:85%;transform:rotate(-3deg);pointer-events:none}
+.linked-gear>span{position:absolute;bottom:calc(100% + 6px);opacity:0;visibility:hidden;border:1px solid #ffffff24;border-radius:9px;background:#0a121ceb;color:#f0f7ff;max-width:min(200px,33vw);font-size:12px;line-height:1.5;padding:5px 10px;width:max-content;pointer-events:none;overflow-wrap:anywhere}
+.linked-gear[data-seat*=left]>span{left:0}
+.linked-gear[data-seat*=right]>span{right:0}
+.linked-gear:focus-visible{outline:2px solid #a4f1d7;outline-offset:3px}
+.linked-gear:is(:hover,:focus-visible){z-index:6}
+.linked-gear:is(:hover,:focus-visible)>span{visibility:visible;opacity:1}
+.gear-rail{position:absolute;z-index:5;pointer-events:auto;transform:translate(-50%,-50%);display:flex;gap:4px;width:max-content;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#7399ad transparent;overscroll-behavior:contain;padding:7px 9px;border:1px solid #d8edff3b;border-radius:16px;background:linear-gradient(135deg,#142f4dd9,#0a0d19e8);backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff15,0 8px 22px #0006}
+.gear-rail[hidden],#board:not([data-scene=desk]) :is(.linked-gear,.gear-rail){display:none}
+.gear-rail .linked-gear{position:relative;flex:none;flex-direction:column;width:clamp(62px,6vw,94px);height:clamp(57px,9.4vh,92px);gap:4px}
+.gear-rail .linked-gear img{height:64%;filter:drop-shadow(1px 4px 2px #040812ba)}
+.gear-rail .linked-gear span{display:block;position:static;opacity:1;visibility:visible;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;max-width:94%;padding:0;border:0;background:none}
+.gear-rail .linked-gear:hover{background:#ffffff16}
+#connections .link-view{color:#c3eee4;font-size:14px;padding:0;display:inline;min-height:0;text-align:left;overflow-wrap:anywhere;white-space:normal;border:0;background:none}
+#connections .link-view:hover{text-decoration:underline}
+#connections .link-actions select{max-width:200px}
+#connections .link-label strong{display:block;overflow-wrap:anywhere}
+#board.mine #returnNote{z-index:11}
+#myWall .pk-rail{z-index:5}
+#board.mine~#pkToast{bottom:max(86px,calc(4vh + 58px))}
+#packDialog .pk-spec .pk-quiet{flex-wrap:wrap;gap:2px 12px}
+#myWall .pk-wrap{scroll-padding-bottom:86px}
+@media(max-width:680px){#myWall .pk-scroll{bottom:64px}}
+.return-info strong,.return-info small{overflow-wrap:anywhere}
+.gear-rail{scroll-snap-type:x proximity}
+.gear-rail .linked-gear{scroll-snap-align:center}
+#board.mine .pk-rail [data-state=on],#board.mine .pk-rail [data-pk=desk]{color:#a4f1d7}
+#board.mine .pk-rail [data-state=attention]{color:#ffd5a0}
+.pk-tile[data-online=true] .pk-object{opacity:.36}
+.pk-tile[data-online=true] .pk-plate{opacity:1}
+.pk-tile[data-online=true] .pk-plate small{color:#91ebcf}
+#myWall .pk-rail .pk-actions .pk-btn[hidden]{display:none}
+@media(max-width:540px){
+ #myWall .pk-rail>.pk-actions{max-width:97vw}
+ #myWall .pk-rail .pk-actions .pk-btn{padding:0 clamp(5px,1.9vw,10px);font-size:clamp(10px,3vw,12px)}
+ #myWall .pk-rail [data-pk=backup] svg{display:none}
+ #connections .link-actions select{max-width:42vw}
+}

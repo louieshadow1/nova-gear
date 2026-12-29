@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/louieshadow1/nova-gear/main/docs/device.schema.json",
+  "title": "NOVA GEAR · Device card and portable package v1",
+  "description": "Structural checks for a single .nova.json. The importer also checks profile values, category compatibility, binary content and collection limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "deviceId": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 56,
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "category": {
+      "$ref": "#/$defs/category"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 360
+    },
+    "model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/model"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cover": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/cover"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "driver": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/driver"
+        },
+        {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      ]
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    }
+  },
+  "required": [
+    "deviceId",
+    "name",
+    "category"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "basilisk-x",
+          "a3-rosy",
+          "nautilus-980",
+          "aj159-apex",
+          "m800-pro"
+        ]
+      }
+    },
+    "category": {
+      "enum": [
+        "mouse",
+        "keyboard",
+        "headset",
+        "pad",
+        "monitor",
+        "speaker",
+        "mic",
+        "gamepad",
+        "webcam",
+        "tablet",
+        "hub",
+        "other"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[^/\\\\]*\\.[gG][lL][bB]$"
+        },
+        "base64": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 67108864,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "contentEncoding": "base64"
+        }
+      },
+      "required": [
+        "name",
+        "base64"
+      ]
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[^/\\\\]*\\.([pP][nN][gG]|[jJ][pP][eE]?[gG]|[wW][eE][bB][pP])$"
+        },
+        "base64": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8388608,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "contentEncoding": "base64"
+        }
+      },
+      "required": [
+        "name",
+        "base64"
+      ]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "range"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "min": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "max": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 12
+        }
+      }
+    },
+    "select": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "select"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "options": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "color"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "toggle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "toggle"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "boolean"
+        }
+      }
+    },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "profile"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 24,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "enum": [
+              "setDpi",
+              "setPollingRate",
+              "setRgb",
+              "setProfile",
+              "setActuation",
+              "rapidTrigger",
+              "setEq",
+              "volume",
+              "gain",
+              "mute",
+              "brightness",
+              "osd"
+            ]
+          }
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "setDpi": {
+              "$ref": "#/$defs/range"
+            },
+            "setPollingRate": {
+              "$ref": "#/$defs/select"
+            },
+            "setRgb": {
+              "$ref": "#/$defs/color"
+            },
+            "setProfile": {
+              "$ref": "#/$defs/select"
+            },
+            "setActuation": {
+              "$ref": "#/$defs/range"
+            },
+            "rapidTrigger": {
+              "$ref": "#/$defs/toggle"
+            },
+            "setEq": {
+              "$ref": "#/$defs/select"
+            },
+            "volume": {
+              "$ref": "#/$defs/range"
+            },
+            "gain": {
+              "$ref": "#/$defs/range"
+            },
+            "mute": {
+              "$ref": "#/$defs/toggle"
+            },
+            "brightness": {
+              "$ref": "#/$defs/range"
+            },
+            "osd": {
+              "$ref": "#/$defs/select"
+            }
+          }
+        },
+        "adapter": {
+          "enum": [
+            "basilisk-x",
+            "a3-rosy",
+            "nautilus-980",
+            "aj159-apex",
+            "m800-pro"
+          ]
+        },
+        "bridge": {
+          "const": "folder-v1"
+        }
+      },
+      "not": {
+        "required": [
+          "adapter",
+          "bridge"
+        ]
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "setDpi": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "setPollingRate": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "setRgb": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "setProfile": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "setActuation": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "rapidTrigger": {
+          "type": "boolean"
+        },
+        "setEq": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "gain": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "mute": {
+          "type": "boolean"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "osd": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}

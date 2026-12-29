@@ -2,7 +2,8 @@
 function createDeviceLinks(products){
   const live=location.hostname==='127.0.0.1'&&/^\/[a-f0-9]{32}\/$/.test(location.pathname)
   const key='nova.linked.v2.'+(live?'windows':'preview')
-  const modes={bluetooth:'蓝牙',radio:'2.4G',usb:'USB 有线',hid:'HID'}
+  const hidden=':ignore' // Outside the importable id namespace.
+  const modes={bluetooth:'蓝牙',radio:'2.4G',usb:'USB 有线',hid:'HID',system:'系统接口'}
   const aliases={'2.4g':'radio','2.4ghz':'radio',bt:'bluetooth','蓝牙':'bluetooth'}
   const transport=v=>Object.hasOwn(modes,v)?v:aliases[String(v).toLowerCase()]||String(v).toLowerCase()
   let saved={}
@@ -12,25 +13,82 @@ function createDeviceLinks(products){
   }))
   const byId=new Map(list.map(s=>[s.id,s]))
   let order=0,changed=()=>{},present=[],bindings=new Map(),service='waiting',seen=false
-  for(const s of list){
-    const a=saved.devices?.[s.id]
+  let loaded=false,begin,extrasReady=false,storageWarning=false
+  const peripherals=['usb','monitor','audio','camera','controller']
+  const extra=d=>peripherals.includes(d.type)
+  const accessory=s=>!!s.p.pack&&!['mouse','keyboard'].includes(s.p.template)
+  const wantsExtras=()=>list.some(accessory)
+  function accepts(s,d){
+    if(extra(d))return accessory(s)
+    if(d.type==='combo')return !!s.p.pack||['keyboard','mouse'].includes(s.p.template)
+    // Many drawing tablets and USB receivers also expose keyboard/mouse HID.
+    return s.p.template===d.type||accessory(s)
+  }
+  function restoreSlot(s,restore=true){
+    const a=restore?saved.devices?.[s.id]:null
     // A hold affects the scene only. Preserve physical transports and user bindings.
     s.paused=live&&a?.paused===true
     s.lost=false
     s.links=new Map()
-    if(!live&&Array.isArray(a?.links))for(const [k,v] of a.links)if(s.modes.includes(v))s.links.set(k,v)
-    s.mode=s.modes.includes(a?.mode)?a.mode:s.p.defaultMode||(s.p.template==='keyboard'?'usb':'radio')
+    if(!live&&Array.isArray(a?.links))for(const entry of a.links){
+      if(Array.isArray(entry)&&typeof entry[0]==='string'&&s.modes.includes(entry[1]))s.links.set(...entry.slice(0,2))
+    }
+    s.mode=s.modes.includes(a?.mode)?a.mode:s.p.defaultMode||(s.p.pack||s.p.template==='keyboard'?'usb':'radio')
     s.order=Number.isSafeInteger(a?.order)?a.order:0;order=Math.max(order,s.order)
     s.connected=s.links.size>0;s.known||=s.connected
     s.rememberOrder=live&&a?.active===true&&s.order>0
     s.seat=null
   }
-  for(const [key,b] of Object.entries(saved.bindings||{})){
-    if(/^[a-f0-9]{24}$/.test(key)&&(byId.get(b?.id)?.modes.includes(b.transport)||b?.id==='ignore'))bindings.set(key,b)
+  list.forEach(s=>restoreSlot(s))
+  function restoreBindings(){
+    for(const [k,b] of Object.entries(saved.bindings||{})){
+      if(!/^[a-f0-9]{24}$/.test(k)||!b||!Object.hasOwn(modes,b.transport))continue
+      const id=b.id==='ignore'&&!b.local?hidden:b.id
+      const s=byId.get(id)
+      if(id===hidden||s?.modes.includes(b.transport)&&(!s.p.pack||s.p.template===b.local))
+        bindings.set(k,{...b,id})
+    }
+  }
+  // Hydrate once after IndexedDB is ready. Imported data cannot claim any
+  // physical key. Matching lives in this browser profile, never in a pack.
+  function sync(catalog,replace=[]){
+    const local=new Map(catalog.filter(p=>p.pack).map(p=>[p.id,p]))
+    const retired=list.filter(s=>s.p.pack&&(local.get(s.id)?.template!==s.p.template||replace.includes(s.id)))
+    if(retired.length){
+      undo=[]
+      for(const s of retired){
+        for(const [k,b] of bindings)if(b.id===s.id)bindings.delete(k)
+        byId.delete(s.id)
+      }
+      apply(()=>{for(const s of retired){s.links.clear();s.paused=false}},'catalog')
+      for(const s of retired)list.splice(list.indexOf(s),1)
+    }
+    let stale=false
+    for(const p of local.values()){
+      const old=byId.get(p.id)
+      if(old){
+        if(old.p.pack){old.p=p;old.name=p.name}
+        continue
+      }
+      const s={id:p.id,name:p.name,p,known:true,modes:['usb','bluetooth','radio','hid','system']}
+      if(loaded&&saved.devices?.[p.id]?.local)stale=true
+      restoreSlot(s,!loaded&&saved.devices?.[p.id]?.local===p.template)
+      list.push(s);byId.set(p.id,s)
+    }
+    if(!loaded)restoreBindings()
+    loaded=true
+    if(!wantsExtras()){
+      present=present.filter(d=>!extra(d));extrasReady=false
+    }
+    assign()
+    // A profile may have lost its catalog but kept a stale local link.
+    // Never restore that link if an unrelated card later reuses the same ID.
+    if(retired.length||stale)storeState()
+    if(begin){begin();begin=null}
   }
   function assign(){
     for(const kind of ['keyboard','mouse']){
-      const group=list.filter(s=>s.p.template===kind&&s.connected).sort((a,b)=>a.order-b.order)
+      const group=list.filter(s=>!s.p.pack&&s.p.template===kind&&s.connected).sort((a,b)=>a.order-b.order)
       if(group[0])group[0].seat=kind
       if(group[1])group[1].seat=kind==='keyboard'?'left':'right'
       // The AJ159 and its dock must travel together on a pad.
@@ -39,12 +97,27 @@ function createDeviceLinks(products){
         for(const s of side)s.seat=s===right?'right':'middle'
       }
     }
+    // The five built-in atlases have fixed poses (including a charging dock).
+    // Fill each remaining pose once, then use the accessory rail.
+    const free={keyboard:['keyboard','left'],mouse:['mouse','right','middle']}
+    const used=new Set(list.filter(s=>!s.p.pack&&s.connected).map(s=>s.seat))
+    for(const s of list.filter(s=>s.p.pack&&s.connected).sort((a,b)=>a.order-b.order)){
+      s.seat=free[s.p.template]?.find(k=>!used.has(k))||'rail'
+      used.add(s.seat)
+    }
+    const stands=['left','right'].filter(id=>!used.has(id))
+    for(const s of list.filter(s=>s.p.pack&&s.connected&&s.seat==='rail').sort((a,b)=>a.order-b.order)){
+      if(stands.length)s.seat='stand-'+stands.shift()
+    }
     for(const s of list)if(!s.connected)s.seat=null
   }
   assign()
   function storeState(){
-    const devices=Object.fromEntries(list.map(s=>[s.id,{known:s.known,mode:s.mode,active:s.connected,paused:s.paused,links:live?[]:[...s.links],order:s.order}]))
-    try{localStorage.setItem(key,JSON.stringify({devices,bindings:Object.fromEntries(bindings)}))}catch{}
+    const devices=Object.fromEntries(list.map(s=>[s.id,{local:s.p.pack?s.p.template:undefined,known:s.known,mode:s.mode,active:s.connected,paused:s.paused,links:live?[]:[...s.links],order:s.order}]))
+    try{
+      localStorage.setItem(key,JSON.stringify({devices,bindings:Object.fromEntries(bindings)}))
+      storageWarning=false
+    }catch{storageWarning=true}
   }
   function snapshot(){
     return list.filter(s=>s.known).map(s=>({id:s.id,type:s.p.template,name:s.name,connected:s.connected,paused:s.paused,lost:s.lost,transport:[...new Set(s.links.values())],seat:s.seat,source:live?'windows':'simulation'}))
@@ -85,7 +158,8 @@ function createDeviceLinks(products){
     },'manual')
     return true
   }
-  const available=s=>live&&service==='active'&&s?.paused&&[...s.links.keys()].some(k=>!missing.has(k))
+  const pending=k=>missing.has(k)||!extrasReady&&present.some(d=>d.key===k&&extra(d))
+  const available=s=>live&&service==='active'&&s?.paused&&[...s.links.keys()].some(k=>!pending(k))
   function resume(id){
     const s=byId.get(id)
     if(!available(s))return false
@@ -126,7 +200,7 @@ function createDeviceLinks(products){
   }
   function primary(id){
     const s=byId.get(id)
-    if(!s?.connected)return false
+    if(!s?.connected||s.p.pack)return false
     apply(()=>{for(const t of list)if(t!==s&&t.connected&&s.p.template===t.p.template)t.order=++order})
     return true
   }
@@ -139,10 +213,10 @@ function createDeviceLinks(products){
       for(const s of list)s.links.clear()
       for(const d of present){
         const map=current(d),s=byId.get(map.id)
-        if(s?.modes.includes(map.transport))s.links.set(d.key,map.transport)
+        if(s?.modes.includes(map.transport)&&accepts(s,d))s.links.set(d.key,map.transport)
       }
       // A stored manual hold survives reload until absence is confirmed as well.
-      if(confirmEmpty)for(const s of list)if(!s.links.size)s.paused=false
+      if(confirmEmpty)for(const s of list)if(!s.links.size&&(!s.p.pack||!wantsExtras()||extrasReady))s.paused=false
     },reason)
   }
   let batteryLevel=-1
@@ -158,16 +232,16 @@ function createDeviceLinks(products){
   }
   function bind(key,id,via){
     const d=present.find(d=>d.key===key),s=byId.get(id)
-    if(!live||service!=='active'||missing.has(key)||!d||!Object.hasOwn(modes,via)||(!s&&id!=='ignore'))return false
-    if(s&&(!s.modes.includes(via)||(d.type!=='combo'&&s.p.template!==d.type)))return false
-    bindings.set(key,{id,transport:via})
+    if(!live||service!=='active'||pending(key)||!d||!Object.hasOwn(modes,via)||(!s&&id!==hidden))return false
+    if(s&&(!s.modes.includes(via)||!accepts(s,d)))return false
+    bindings.set(key,{id,transport:via,local:s?.p.pack?s.p.template:undefined})
     reportBasilisk();storeState();reconcile('mapping');return true
   }
   function updateWindows(rows,confirmEmpty){
     present=rows
     for(const d of rows){
       // M800PRO always requires an explicit manual assignment. A DELUX label is ambiguous.
-      if(bindings.has(d.key)||d.model==='m800-pro'||!byId.has(d.model))continue
+      if(bindings.has(d.key)||extra(d)||d.model==='m800-pro'||!byId.has(d.model)||byId.get(d.model).p.pack)continue
       const known=byId.get(d.model)
       // One physical product can have a separate Windows container for each connection mode.
       const distinct=d.model==='basilisk-x'||d.model==='aj159-apex'||(d.model==='a3-rosy'&&/^(?:jamesdonkey )?a3r(?:-u)?$/i.test(d.name))||
@@ -195,22 +269,27 @@ function createDeviceLinks(products){
     }
     async function read(){
       try{
-        const r=await fetch('./devices',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+        const headers=wantsExtras()?{'X-Nova-Accessories':'display-v1'}:{}
+        const r=await fetch('./devices',{headers,cache:'no-store',signal:AbortSignal.timeout(5000)})
         const data=await r.json(), rows=data.devices
         if(!r.ok||data.ok!==true||!Number.isSafeInteger(data.seq)||!Array.isArray(rows)||
           !rows.every(d=>d&&/^[a-f0-9]{24}$/.test(d.key)&&Object.hasOwn(modes,d.transport)&&
-            ['keyboard','mouse','combo'].includes(d.type)&&typeof d.name==='string'))throw Error(data.waiting?'waiting':'read')
+            (['keyboard','mouse','combo'].includes(d.type)||extra(d))&&typeof d.name==='string'))throw Error(data.waiting?'waiting':'read')
         if(data.seq>lastSeq){
-          rows.sort((a,b)=>a.key.localeCompare(b.key))
-          const keys=new Set(rows.map(d=>d.key))
-          if(keys.size!==rows.length)throw Error('duplicate')
+          const want=wantsExtras(),ready=want&&data.accessories===true
+          const observed=ready?rows:rows.filter(d=>!extra(d))
+          const keys=new Set(observed.map(d=>d.key))
+          if(keys.size!==observed.length)throw Error('duplicate')
+          // A failed optional scan must not simulate a disconnection. Keep
+          // the previous accessories until two successful absence samples.
           const absent=present.filter(d=>!keys.has(d.key))
-          const held=absent.filter(d=>!consecutive||!missing.has(d.key))
-          const stable=rows.concat(held).sort((a,b)=>a.key.localeCompare(b.key))
+          const frozen=absent.filter(d=>extra(d)&&want&&!ready)
+          const held=absent.filter(d=>(!extra(d)||ready)&&(!consecutive||!missing.has(d.key)))
+          const stable=observed.concat(held,frozen).sort((a,b)=>a.key.localeCompare(b.key))
           const missingNow=new Set(held.map(d=>d.key))
-          const refresh=service!=='active'||JSON.stringify(stable)!==JSON.stringify(present)||
+          const refresh=extrasReady!==ready||service!=='active'||JSON.stringify(stable)!==JSON.stringify(present)||
             missing.size!==missingNow.size||held.some(d=>!missing.has(d.key))
-          missing=missingNow;service='active';lastSeq=data.seq;lastFresh=Date.now();consecutive++
+          extrasReady=ready;missing=missingNow;service='active';lastSeq=data.seq;lastFresh=Date.now();consecutive++
           if(refresh||consecutive===2&&list.some(s=>s.paused&&!s.links.size))updateWindows(stable,consecutive>1)
           // Device panels consume observed lines independently of seat visibility.
           const next=JSON.stringify([rows,data.basiliskLevel])
@@ -229,10 +308,13 @@ function createDeviceLinks(products){
       }catch(e){suspend(e.message==='waiting'?'waiting':'offline')}
       setTimeout(read,950)
     }
-    read()
+    if(loaded)read()
+    else begin=read
   }
   return {
-    list,live,byId,modes,withdraw,resume,available,canUndo,undoReturn,isMissing:key=>missing.has(key),listen,primary,both,setConnected,snapshot,
+    list,live,byId,modes,hidden,sync,accepts,extra,withdraw,resume,available,canUndo,undoReturn,isMissing:pending,listen,primary,both,setConnected,snapshot,
+    get storageWarning(){return storageWarning},
+    get accessoriesPending(){return live&&wantsExtras()&&!extrasReady},
     get service(){return service},get present(){return present},current,bind,
     changeMode(s,mode){if(!s.connected&&s.modes.includes(mode)){s.mode=mode;storeState()}},
     clear(){if(!live)apply(()=>list.forEach(s=>s.links.clear()))},

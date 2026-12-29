@@ -97,7 +97,7 @@ const DeviceFolders=(()=>{
       const pics=matches(skin,/\.(?:png|webp|jpe?g)$/i)
       const cover=await fileOf(one(matches(pics,/^(?:封面|cover)\./i),'请只保留一张名为封面或 cover 的图片')||
         (pics.length===1&&!/(拆解|爆炸|exploded)/i.test(pics[0].name)?pics[0]:null))
-      check(glb||cover,'「外观」第一层需要一个 GLB 模型，或一张封面图搭配驱动')
+      check(glb||cover,'「外观」第一层需要一个 GLB 模型或一张照片')
       if(glb)check(glb.size&&glb.size<=P.limits.model,'模型为空或超过 48 MB')
       if(cover)check(cover.size&&cover.size<=P.limits.cover,'封面为空或超过 6 MB')
       const info=one(matches(skin,/^(设备|device)\.json$/i),'「外观」中只需一份设备信息')

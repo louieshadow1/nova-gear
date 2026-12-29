@@ -32,10 +32,9 @@ M800.init(products.find(p=>p.id==='m800-pro'))
 const placement=installWall($('#board'),DevicePacks.builtins)
 const simButton=$('#simulate')
 function displayConnection(){
- simButton.hidden=!!current.pack||!!current.showcase
+ simButton.hidden=!!current.showcase
  if(simButton.hidden)return
- novaLab.transport()
- M800.status()
+ if(!current.pack){novaLab.transport();M800.status()}
  const active=placement.isConnected(current.id)
  if(placement.live){
    const device=placement.snapshot().find(s=>s.id===current.id)
@@ -50,7 +49,8 @@ function displayConnection(){
 }
 $('#board').addEventListener('placementchange',displayConnection)
 $('#board').addEventListener('devicearrival',()=>{if(sheet.open&&!current.pack&&!current.showcase&&!$('#lab-driver,.driving,.nk-active'))entry('wall')})
-window.NOVAConnections=placement
+const {sync:syncCatalog,...publicPlacement}=placement
+window.NOVAConnections=Object.freeze(publicPlacement)
 function editDock(){entry('lab',products.find(p=>p.id==='aj159-apex'),true)}
 $('#board').addEventListener('nova-edit-dock',editDock)
 function entry(v,p,openDock=false){
@@ -385,7 +385,10 @@ document.addEventListener('keydown',e=>{
 })
 entry('wall')
 WebDrivers.start()
-Atelier.start(products)
+Atelier.start(products).catch(error=>{
+  syncCatalog([])
+  console.error('我的墙未能载入',error)
+})
 if(['#aj159-apex','#aj159-dock'].includes(location.hash)){
   entry('lab',products.find(p=>p.id==='aj159-apex'),location.hash==='#aj159-dock');sheet.tabIndex=-1;sheet.focus({preventScroll:true})
 }

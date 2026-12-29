@@ -144,13 +144,13 @@ for key in web_drivers:
     assert raw[8:12]==b'WEBP'
     files[path]='data:image/webp;base64,'+b64(raw)
 studio=render_showroom(files=files)
-data=json.dumps(dict(studio=studio,webDrivers=web_drivers,nautilus=nk,devices=devices,showcases=showcases,templates=templates,config=config,scenes=scenes,interior=interior,sides=sides,plates=plates,docking=docking,files=files),separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')
+data=json.dumps(dict(studio=studio,cardExample=load('../examples/headset.nova.json'),deviceSchema=load('../docs/device.schema.json'),wallExample=load('../examples/desk.wall.json'),wallSchema=load('../docs/wall.schema.json'),webDrivers=web_drivers,nautilus=nk,devices=devices,showcases=showcases,templates=templates,config=config,scenes=scenes,interior=interior,sides=sides,plates=plates,docking=docking,files=files),separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')
 lib=code('lib/three.min.js')
 if lib.startswith('console.warn('):lib='!'+lib.split('\n',1)[1]
 modules=['basilisk-art','basilisk-front','basilisk-lab','aj159-plus','aj159-lab','rosy-driver','nautilus','m800','mchose']
-css='\n'.join(code('src/'+name+'.css') for name in ['styles','charging']+modules+['a3r-panel','a3r-lighting','keyboards','atelier','webdrivers','showroom-link'])
+css='\n'.join(code('src/'+name+'.css') for name in ['styles','charging']+modules+['a3r-panel','a3r-lighting','keyboards','atelier','linked-gear','webdrivers','showroom-link'])
 html=code('src/index.html').replace('/*CSS*/',css).replace('/*DATA*/','window.NOVA='+data+';').replace('/*THREE*/','/*\n'+code('lib/three-LICENSE.txt')+'*/\n'+lib)
-html=html.replace('/*APP*/','/*\n'+code('lib/AJ159-NOTICE.txt')+'*/\n'+'\n'.join(code('src/'+name+'.js') for name in ['lights','viewer','charging','station','connections','manager','gallery','wall','basilisk-spec','basilisk-protocol','basilisk-link','aj159-protocol','aj159-link','aj159-tools','a3r-panel','nautilus-panel','keyboards',*modules,'packs','pack-model','folders','atelier','webdrivers','showroom-link','app']))
+html=html.replace('/*APP*/','/*\n'+code('lib/AJ159-NOTICE.txt')+'*/\n'+'\n'.join(code('src/'+name+'.js') for name in ['lights','viewer','charging','station','connections','manager','gallery','linked-gear','wall','basilisk-spec','basilisk-protocol','basilisk-link','aj159-protocol','aj159-link','aj159-tools','a3r-panel','nautilus-panel','keyboards',*modules,'packs','pack-model','folders','pack-input','card-art','adapter-link','atelier','webdrivers','showroom-link','app']))
 # Keep the project's notice in the standalone HTML and the Windows embedded page.
 notice=(D.parent/'LICENSE').read_text(encoding='utf8')
 if '*/' in notice or '</script' in notice.lower() or 'LicenseRef-MITNC-1.0' not in notice:

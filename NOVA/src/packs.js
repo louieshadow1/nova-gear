@@ -46,6 +46,10 @@ const DevicePacks=(()=>{
     monitor:['显示器','brightness osd setProfile','面板 背光 外壳 支架','z'],
     speaker:['音箱','volume setEq mute','箱体 高频单元 低频单元 功放','x'],
     mic:['麦克风','gain mute setProfile','拾音头 防震架 外壳 底座','y'],
+    gamepad:['游戏手柄','setProfile setRgb','前壳 摇杆 按键 电路板 后壳','z'],
+    webcam:['摄像头','brightness setProfile','镜头 传感器 外壳 支架','z'],
+    tablet:['数位板','setProfile','面板 感应层 底板 触控笔','y'],
+    hub:['扩展坞','setProfile','上盖 接口 电路板 底壳','y'],
     other:['其他外设','setProfile setRgb','外壳 模块 底座','y']
   }
   const category=k=>{check(typeof k==='string'&&own(CATEGORY_TEMPLATES,k),'未知品类，请选用支持的模板');return CATEGORY_TEMPLATES[k]}
@@ -108,18 +112,27 @@ const DevicePacks=(()=>{
   }
   async function parseFile(file,max=limits.json){
     check(file&&/\.json$/i.test(file.name)&&file.size>0&&file.size<=max,'请选择大小符合要求的 JSON 文件')
-    try{return JSON.parse(await file.text())}catch{throw Error('JSON 解析失败，请检查文件内容和编码')}
+    let text
+    try{text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
+    catch{throw Error('无法读取文件，请使用 UTF-8 编码')}
+    try{return JSON.parse(text)}
+    catch(error){
+      const pos=error.message.match(/position (\d+)/)?.[1]
+      const line=pos?'（第 '+text.slice(0,Number(pos)).split('\n').length+' 行附近）':''
+      throw Error('JSON 解析失败'+line+'，请检查双引号、逗号和括号')
+    }
   }
   function binary(v,type){
     if(v===undefined||v===null)return null
     const isModel=type==='model',label=isModel?'GLB 模型':'封面',max=limits[type]
+    check(obj(v),label+' 必须是包含 name 和 base64 的对象')
     const name=str(v.name,label+'文件名',200)
     check((isModel?/\.glb$/i:/\.(png|webp|jpe?g)$/i).test(name)&&!/[\\/]/.test(name),label+' 文件名或后缀无效')
     let b=v.blob
     if(!(b instanceof Blob)){
       fields(v,['name','base64'],label)
       const s=v.base64
-      check(typeof s==='string'&&s.length<=4*Math.ceil(max/3)&&s.length%4===0&&!/[^A-Za-z0-9+/=]/.test(s),label+' 的 Base64 格式错误或过大')
+      check(typeof s==='string'&&s.length<=4*Math.ceil(max/3)&&s.length%4===0&&!/[^A-Za-z0-9+/=]/.test(s)&&!/=[^=]|={3}/.test(s),label+' 的 Base64 格式错误或过大')
       try{
         const chunks=[]
         for(let i=0;i<s.length;i+=65536){
@@ -141,7 +154,7 @@ const DevicePacks=(()=>{
     category(raw.category)
     const model=binary(raw.model,'model'),cover=binary(raw.cover,'cover')
     const drv=raw.driver==null||raw.driver===false?null:driver(raw.driver,raw.category)
-    check(model||drv,'至少需要一份 GLB 模型或一个驱动')
+    // A name, stable id and category also describe a useful text-only card.
     return {schemaVersion:1,deviceId:id,name:str(raw.name,'设备名',56),category:raw.category,
       description:str(raw.description??'','简介',360,true),model,cover,driver:drv,profile:profile(drv,raw.profile)}
   }
@@ -167,7 +180,10 @@ const DevicePacks=(()=>{
       fields(json,['format','schemaVersion','devices','order'],'备份')
       check(json.schemaVersion===1&&Array.isArray(json.devices)&&json.devices.length<=limits.count,'不支持的备份版本或数量')
     }
-    const rows=(wall?json.devices:[json]).map(validate)
+    const rows=wall?json.devices.map((record,index)=>{
+      try{return validate(record)}
+      catch(e){throw Error('devices['+index+'] · '+e.message)}
+    }):[validate(json)]
     collection(rows)
     return {rows,order:wall?order(json.order,rows):null}
   }
@@ -190,7 +206,7 @@ const DevicePacks=(()=>{
     for(const r of rows)devices.push(await portable(r))
     return {format:'nova-wall',schemaVersion:1,order:layout,devices}
   }
-  const key='nova.wall.v1'
+  const key=NOVA.storeKey||'nova.wall.v1'
   const blank=()=>({rev:0,rows:[],order:[],mine:false})
   function verify(raw){
     if(raw==null)return blank()
@@ -284,50 +300,10 @@ const DevicePacks=(()=>{
   function catalog(rows){
     const added=rows.map(r=>({
       id:r.deviceId,deviceId:r.deviceId,name:r.name,short:r.name.slice(0,12),template:r.category,
-      category:category(r.category)[0],source:'local',state:r.model?r.driver?'both':'model':'driver',pack:r
+      category:category(r.category)[0],source:'local',state:r.model?r.driver?'both':'model':r.driver?'driver':r.cover?'photo':'card',pack:r
     }))
     return [...library,...added]
   }
-  // A driver can exchange data with an independently running adapter. Paths and
-  // commands never come from the manifest. Handles are limited to one lab visit.
-  async function adapterLink(r,folder){
-    async function read(name){
-      const f=await folder.getFileHandle(name)
-      return parseFile(await f.getFile(),limits.driver)
-    }
-    const d=r.driver
-    async function verifyAdapter(){
-      check(d.bridge==='folder-v1','驱动未声明本地接口')
-      const desc=await read('nova-adapter.json')
-      check(desc?.schemaVersion===1&&desc.deviceId===r.deviceId&&desc.version===d.version&&desc.driver===d.name&&
-        Array.isArray(desc.capabilities)&&d.capabilities.every(k=>desc.capabilities.includes(k)),'设备 ID、驱动版本或能力与适配器不符')
-    }
-    await verifyAdapter()
-    let locked=false
-    return async values=>{
-      check(!locked,'正在等待驱动回执')
-      locked=true
-      try{
-        await verifyAdapter()
-        const requestId=crypto.randomUUID(),deviceId=r.deviceId
-        const payload={schemaVersion:1,deviceId,requestId,driver:d.name,version:d.version,values:profile(d,values)}
-        const h=await folder.getFileHandle('nova-request-'+requestId+'.json',{create:true})
-        const file=await h.createWritable()
-        try{await file.write(JSON.stringify(payload));await file.close()}
-        catch(e){await file.abort().catch(()=>{});throw e}
-        for(let n=0;n<20;n++){
-          await new Promise(ok=>setTimeout(ok,400))
-          let reply
-          try{reply=await read('nova-reply-'+requestId+'.json')}
-          catch(e){if(e.name==='NotFoundError')continue;throw e}
-          check(reply?.schemaVersion===1&&reply.requestId===requestId&&reply.deviceId===deviceId&&typeof reply.ok==='boolean','驱动回执与请求不匹配，结果未知')
-          check(reply.ok,'适配器拒绝此次配置')
-          return '适配器已回执。硬件效果请在对应驱动中核对。'
-        }
-        throw Error('已发送，8 秒内未收到回执。结果未知，请先核查驱动，不会自动重试。')
-      }finally{locked=false}
-    }
-  }
   return {limits,check,builtins,library,showcases,category,templates:CATEGORY_TEMPLATES,compatible,controls,capabilities,
-    driver,profile,parseFile,validate,collection,decode,encode,DeviceStore,catalog,adapterLink}
+    driver,profile,parseFile,validate,collection,decode,encode,DeviceStore,catalog}
 })()

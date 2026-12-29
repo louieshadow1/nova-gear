@@ -14,7 +14,7 @@ using System.Windows.Forms;
 using Windows.Devices.Enumeration;
 
 namespace Nova {
-  class Hardware {
+  partial class Hardware {
     class Unit {
       internal Guid container;
       internal string btPath;
@@ -56,7 +56,8 @@ namespace Nova {
     public static volatile bool BasiliskBluetooth, BasiliskEnumerationReady, BasiliskOneRadio;
     public static volatile bool AjazzWriteReady;
     public static volatile int BasiliskLevel=-1;
-    public static object[] Snapshot() {
+    public static object[] Snapshot(bool more,out bool accessories) {
+      accessories=false;
       bool bluetooth=false,ajBt=false;int level=-1,ajLines=0;
       int bxRadios=0;var units=new Dictionary<Guid,Unit>();
       Interfaces(units,true);Interfaces(units,false);
@@ -103,6 +104,15 @@ namespace Nova {
         }
         rows.Add(new {key=LocalKey(u.container),name=name,type=type,transport=transport,model=model,keyboardMatch=keyboardMatch});
       }
+      if(more){
+        try {
+          rows.AddRange(Accessories(new HashSet<Guid>(units.Keys)));
+          accessories=true;
+        } catch(Exception) {
+          // A partial scan does not invalidate the keyboard and mouse sample.
+          // No partial extras are published. The UI keeps their last positions.
+        }
+      }
       AjazzWriteReady=ajLines==1&&!ajBt;
       BasiliskOneRadio=bxRadios==1;BasiliskBluetooth=bluetooth;BasiliskLevel=level;return rows.ToArray();
     }
@@ -116,9 +126,15 @@ namespace Nova {
     static volatile string snapshot="{\"ok\":false,\"waiting\":true}";
     static int serial;
     static bool check,ajReadOnly;
+    static long accessoriesUntil;
     static void Observe() {
       while(!exit) {
-        try {snapshot=js.Serialize(new {ok=true,seq=++serial,devices=Hardware.Snapshot(),basiliskLevel=Hardware.BasiliskLevel});Hardware.BasiliskEnumerationReady=true;}
+        try {
+          bool accessories;
+          var devices=Hardware.Snapshot(Interlocked.Read(ref accessoriesUntil)>DateTime.UtcNow.Ticks,out accessories);
+          snapshot=js.Serialize(new {ok=true,seq=++serial,devices=devices,accessories=accessories,basiliskLevel=Hardware.BasiliskLevel});
+          Hardware.BasiliskEnumerationReady=true;
+        }
         catch {Hardware.AjazzWriteReady=false;Hardware.BasiliskEnumerationReady=false;snapshot="{\"ok\":false,\"waiting\":false}";}
         AjazzHid.Expire(); BasiliskHid.Expire(); Thread.Sleep(1100);
       }
@@ -179,7 +195,7 @@ namespace Nova {
                 var line=Line(s).Split(' ');
                 if(line.Length!=3||line[2]!="HTTP/1.1"||!line[1].StartsWith(key,StringComparison.Ordinal)){Deny(s);return;}
                 string route=line[1].Substring(key.Length);
-                bool ours=false,origin=false,header=false,json=false,device=false,ajazz=false,done=false,refreshA3=false;
+                bool ours=false,origin=false,header=false,json=false,device=false,ajazz=false,done=false,refreshA3=false,more=false;
                 var seen=new HashSet<string>();
                 int length=-1;
                 for(int n=0;n<60;n++){
@@ -189,12 +205,13 @@ namespace Nova {
                     if(i<1){Deny(s);return;}
                     string name=raw.Substring(0,i).ToLowerInvariant(),v=raw.Substring(i+1).Trim();
                     if(name.Trim()!=name){Deny(s);return;}
-                    if(name=="x-nova-refresh"||name=="x-nova-a3r"||name=="x-nova-device"||name=="content-type"){
+                    if(name=="x-nova-accessories"||name=="x-nova-refresh"||name=="x-nova-a3r"||name=="x-nova-device"||name=="content-type"){
                         if(!seen.Add(name)){Deny(s);return;}
                     }
                     if(name=="x-nova-device"){device=v=="1532-0083";ajazz=v=="3151-AJ159";}
                     if(name=="host"){if(ours||v!=host){Deny(s);return;}ours=true;}
                     if(name=="origin"){if(origin||v!="http://"+host){Deny(s);return;}origin=true;}
+                    if(name=="x-nova-accessories")more=v=="display-v1";
                     if(name=="x-nova-refresh")refreshA3=v=="battery";
                     if(name=="x-nova-a3r")header=v=="panel-v1";
                     if(name=="content-type")json=v=="application/json";
@@ -205,7 +222,10 @@ namespace Nova {
                 string result;
                 if(line[0]=="GET" && length<=0){
                     if(route==""){Touch();Reply(s,page,true);return;}
-                    if(route=="devices")result=snapshot;
+                    if(route=="devices"){
+                        if(more)Interlocked.Exchange(ref accessoriesUntil,DateTime.UtcNow.AddSeconds(8).Ticks);
+                        result=snapshot;
+                    }
                     else if(route=="nk980/status"||route=="nk980/status?refresh=1"){
                         try {result=NautilusStatus(route.EndsWith("?refresh=1"));}
                         catch {result=Serialize(new {ok=false,message="暂时无法读取鹦鹉螺状态。"});}
@@ -247,7 +267,7 @@ namespace Nova {
       check=ajReadOnly || (args.Length==1 && args[0]=="--test");
       try{
         if(args.Length==1 && args[0]=="--probe"){
-          Console.WriteLine("NOVA external containers: "+Hardware.Snapshot().Length);return 0;
+          bool extra;Console.WriteLine("NOVA external containers: "+Hardware.Snapshot(false,out extra).Length);return 0;
         }
         using(var stream=typeof(Host).Assembly.GetManifestResourceStream("app.html"))
         using(var memory=new MemoryStream()){stream.CopyTo(memory);page=memory.ToArray();}

@@ -1,6 +1,6 @@
 # NOVA GEAR · 个人外设墙与配置实验室
 
-[返回快速开始](../README.md) · [生成七件示例墙](../tools/build-wall.mjs)
+[返回快速开始](../README.md) · [导入其他外设与自动上桌](../docs/import.md) · [生成七件示例墙](../tools/build-wall.mjs)
 
 以下 HTML、EXE 入口均为本地构建产物。页面中的 # 片段可用于直达相应视图。
 
@@ -59,9 +59,11 @@ python -B -X utf8 tools/build-showroom.py --public-url https://louieshadow1.gith
 
 ## 先挂上自己的设备
 
+可以从一张照片开始，或点「添加设备 → 试挂耳机」。点「文件规范与模板」可直接下载 UTF-8 设备卡、整墙示例和对应的 JSON Schema。手写一件设备只需要 `deviceId`、`name`、`category`。详见[导入说明](../docs/import.md)。
+
 1. 同时选中「外观」和「驱动」两个文件夹，直接拖到墙上。「外观」放一份 GLB 模型，「驱动」放一份独立的 NOVA 驱动 JSON。也可以把包含这两项的上级文件夹整个拖入，或点「添加设备」选择上级文件夹。试用 [Orbit 音量旋钮](../examples/Orbit%20音量旋钮) 即可看到拆解和调校。
-2. 分两次拖入时，看到「已收到」再拖另一半。也可只挂一项。原来的单独文件、[设备包](../examples/Orbit.nova.json)和整墙备份仍能直接拖入，或从「选择文件或设备包」打开。需要品类模板或内置控制台时可用「手动添加」。
-3. 「我的墙 → 内置设备」也可挂上已有的六款产品。「布置」可调整顺序、取下内置设备或删除本地设备。仅联动墙使用原有五款设备的桌面席位与 Windows 自动匹配。
+2. 分两次拖入时，看到「已收到」再拖另一半。也可只挂一项。原来的单独文件、[设备包](../examples/Orbit.nova.json)和整墙备份仍能直接拖入，或从「选择照片、模型或设备包」打开。需要品类模板或内置控制台时可用「手动添加」。
+3. 「我的墙 → 内置设备」也可挂上已有的六款产品。「布置」可调整顺序、取下内置设备或删除本地设备。导入的设备也会进入「设备连接」。在 Windows 版首次选择对应实物并保存，重连后自动上桌。导入设备只占用空位，内置五款仍使用原有专用图层。
 4. 分享一件设备用详情页「导出设备包」，换电脑用「我的墙 → 导出备份」。更换浏览器、切换 Windows 版与离线版或清理网站数据前先导出。浏览器保存的个人墙与 EXE 文件分开。
 
 完整格式、模型要求、控件与第三方适配器接法见 [设备包格式](设备包格式.md)。导入不会安装厂商软件。普通配置在本地保存。需要向支持的设备发送参数时，使用经核对的内置控制台或另行适配的驱动。
@@ -81,7 +83,7 @@ python -B -X utf8 tools/build-showroom.py --public-url https://louieshadow1.gith
 - 鹦鹉螺 980 黄白棚拍（`index.html#nautilus-980`） 可直达 3D 视图。也可打开同级发布目录中的 NOVA-鹦鹉螺980.html。拖动模型旋转，滚轮或双指缩放。在「部件目录」里展开「整体视图」，点击「灯孔特写」近看数字区上方的三个圆孔，按「返回整机」回到原取景。它们居中排列，相邻中心距 10 毫米。灯芯静态显示。点击「一键拆解」展开七层，再点「一键复原」。内部结构为通用示意，设备信息页可返回产品图。
 
 
-- Windows 联动版构建后会生成 `NOVA-设备联动.exe`。可按文末步骤自行构建。在 Windows 10/11 桌面双击运行，默认浏览器会打开本机页面。打开期间自动检测键鼠，关闭全部该程序的页面后，约 160 秒无请求时程序退出。初次若显示「待绑定」，点击它，为每组设备选择一件对应外观和实际连接方式并保存。下次识别到相同容器会复用绑定。选择「不展示」可忽略当前项。暂时无法区分的通用设备可通过一次只插入一个接收器来辨认。
+- Windows 联动版构建后会生成 `NOVA-设备联动.exe`。可按文末步骤自行构建。在 Windows 10/11 桌面双击运行，默认浏览器会打开本机页面。打开期间自动检测键鼠和已启用的配件类型，关闭全部该程序的页面后，约 160 秒无请求时程序退出。初次若显示「待绑定」，点击它，为每组设备选择一件对应外观和实际连接方式并保存。下次识别到相同容器会复用绑定。选择「不展示」可忽略当前项。暂时无法区分的通用设备可通过一次只插入一个接收器来辨认。
 - 离线体验版可用 Edge 或 Chrome 打开 `index.html` 或单文件 NOVA-连接与席位.html。空桌时点「鹦鹉螺与黑爵上桌」或在「设备连接」中选择连接方式后点「连接」。单文件版不会自动枚举设备。点巴蛇或黑爵的「读取鼠标」并授权 WebHID 后，才尝试访问对应的配置接口。两种入口的连接数据相互独立。
 
 ## 断开设备与自动回墙
@@ -143,7 +145,11 @@ python -B -X utf8 tools/build-showroom.py --public-url https://louieshadow1.gith
 
 ## 本机检测与限制
 
-[Windows 启动程序](../连接与席位/制作/NovaWindows.cs) 用系统公开的设备枚举接口读取已启用的键鼠接口，并按 [Windows 设备容器](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/devpkey-device-containerid) 合并同一组接口，再检查 [Connected 状态](https://learn.microsoft.com/en-us/windows/win32/properties/props-system-devices-connected)。过滤本机和部分虚拟接口。每次查询后间隔约 1.1 秒，页面约每秒更新一次。检测出新设备后进行自动匹配或等待手动绑定。连续两次有效列表缺少该设备后才确认离开。检测失败保留上次结果，面板显示暂停。
+[Windows 启动程序](../连接与席位/制作/NovaWindows.cs) 用系统公开的设备枚举接口读取已启用的键鼠接口，并按 [Windows 设备容器](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/devpkey-device-containerid) 合并同一组接口，再检查 [Connected 状态](https://learn.microsoft.com/en-us/windows/win32/properties/props-system-devices-connected)。过滤本机和部分虚拟接口。
+
+有键鼠以外的导入品类时，[扩展枚举](../连接与席位/制作/Accessories.cs)会查找部分 [USB 设备](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/guid-devinterface-usb-device)、[显示器](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/guid-devinterface-monitor)、[音频](https://learn.microsoft.com/en-us/uwp/api/windows.media.devices.mediadevice.getaudiorenderselector)、[摄像头](https://learn.microsoft.com/en-us/uwp/api/windows.media.devices.mediadevice.getvideocaptureselector)和 [HID 控制器](https://learn.microsoft.com/en-us/uwp/api/windows.devices.humaninterfacedevice.hiddevice.getdeviceselector)。程序在本机读取可枚举的接口和容器信息，排除已列出的键鼠容器，不打开音视频流。可用范围取决于 Windows 和厂商驱动。扩展读取失败时，保留上次的配件位置，键鼠可单独更新。
+
+每次查询后间隔约 1.1 秒，页面约每秒更新一次。检测出新设备后进行自动匹配或等待手动绑定。连续两次有效列表缺少该设备后才确认离开。检测失败保留上次结果，面板显示暂停。
 
 - USB、蓝牙取决于 Windows 提供的设备状态。2.4G 接收器插着时，电脑可能只知道接收器在位，无法确认配对外设开关、休眠、电量或实际无线链路。控制面板可更正 USB 与接收器等标注。部分通用或共享接收器会合并为一个容器，只支持绑定为一件。若同一设备以其他传输方式出现新容器，可把它绑定到同一外观。换端口、换接收器或清除浏览器数据后可能需要重新指定。
 - 程序在本机 127.0.0.1 的 48771 端口提供随机路径的页面和只读列表。自动检测需要保持该页面打开。本机接口传递容器标识的摘要、系统设备名、接口类别、传输方式与型号匹配结果。自动枚举不读取输入、不改配对、不安装驱动或开机服务。初代巴蛇 X 与 A3R 分开使用同源设备接口，配置写入需要用户确认。鹦鹉螺只提供状态查询。按键测试只处理页面内收到的事件。检测信息仅供本机使用。Windows 可执行文件为本地编译，未签名。

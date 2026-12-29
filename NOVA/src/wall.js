@@ -232,15 +232,16 @@ function installWall(root,products){
     lug(c,xx,bot-.134*u,.97*u)
     retain(f,xx,bot,u,side,isMouse)
   }
-  installPersonalWall(root.querySelector('#myWall'),{board,perforate,plaque,desk,bracket,spare})
+  const silhouette=installPersonalWall(root.querySelector('#myWall'),{board,perforate,plaque,desk,bracket,spare})
   // The two views share one timeline. A seat is a projected GLB bounding box.
   const peg=root.querySelector('.peg'),station=root.querySelector('.workstation')
   const interior=station.querySelector('.interior')
   const decor=installStation(root)
+  const gear=installLinkedGear(root,decor.stage,links,place,silhouette)
   const button=root.querySelector('#goDesk'),add=root.querySelector('#addGear')
   const live=root.querySelector('#narration')
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
-  let destination=0,cam=0,revision=0,animation=0
+  let destination=0,cam=0,revision=0,animation=0,deadline=0
   const lerp=(a,b,t)=>a+(b-a)*t
   const smooth=(a,b,t)=>{
     const f=Math.min(1,Math.max(0,(t-a)/(b-a)))
@@ -271,7 +272,10 @@ function installWall(root,products){
     const primary=kind=>slots.find(s=>s.seat===kind)
     const apex=slots.find(s=>s.id==='aj159-apex'&&s.connected)
     const edge=apex&&box(NOVA.plates[view][apex.seat==='right'?'pad-right':'dock'].bounds)
-    decor.prepare(view,primary('keyboard')?.end||box(set.bounds[kb.id]),primary('mouse')?.end||box(set.bounds[mouse.id]),edge,box)
+    const keyboard=primary('keyboard')?.end||box(set.bounds[kb.id])
+    const pointer=primary('mouse')?.end||box(set.bounds[mouse.id])
+    decor.prepare(view,keyboard,pointer,edge,box)
+    gear.prepare(view,box,keyboard,pointer)
   }
   function paint(){
     const occupied={}
@@ -316,7 +320,7 @@ function installWall(root,products){
     clearTimeout(timer);notice=null;landing=null;note.hidden=true
   }
   function showReturn(changes,desk){
-    const gone=changes.filter(e=>e.leave)
+    const gone=changes.filter(e=>e.leave&&e.reason!=='catalog')
     if(!gone.length)return
     dismiss()
     const first=gone[0],single=gone.length===1,manual=first.reason==='manual'
@@ -326,7 +330,7 @@ function installWall(root,products){
     const detail=moved.length===1?moved[0].slot.p.short+' 已移至主位':
       links.count?'桌上还剩 '+links.count+' 件':'桌面已清空'
     notice={slots:gone.map(e=>e.slot),manual}
-    note.querySelector('img').src=NOVA.files[first.slot.p.assets.front]
+    note.querySelector('img').src=first.slot.p.pack?first.slot.p.preview:NOVA.files[first.slot.p.assets.front]
     note.querySelector('strong').textContent=who+' 已回到装备墙'
     note.querySelector('small').textContent=reason+' · '+detail
     note.dataset.desk=String(!!desk)
@@ -344,11 +348,14 @@ function installWall(root,products){
     note.dataset.desk=String(!!cam);locate.hidden=!cam
     undo.disabled=!links.canUndo()
     if(!cam&&!motionPreference.matches){
-      for(const s of notice.slots)s.b.animate([
+      for(const s of notice.slots){
+        const b=s.b||root.querySelector('#myWall .pk-tile[data-id="'+s.id+'"] .pk-object')
+        b?.animate([
         {outline:'2px solid transparent',outlineOffset:'2px'},
         {outline:'2px solid #acdacaaf',outlineOffset:'6px',offset:.28},
         {outline:'2px solid transparent',outlineOffset:'12px'}
-      ],{duration:1100})
+        ],{duration:1100})
+      }
     }
     clearTimeout(timer)
     timer=setTimeout(dismiss,notice.manual?8000:5600)
@@ -360,6 +367,7 @@ function installWall(root,products){
     play(0)
   }
   function settle(){
+    clearTimeout(deadline)
     cam=destination
     camera(cam)
     for(const s of slots){
@@ -368,10 +376,11 @@ function installWall(root,products){
     }
     paint()
     root.dataset.scene=cam?'desk':'wall'
+    gear.draw()
     const name=cam?'电脑桌':'装备墙'
     root.setAttribute('aria-label','NOVA '+name+'，点击设备打开产品展示')
     if(!document.querySelector('dialog[open]'))document.title=name+' · NOVA GEAR'
-    live.textContent=name+'。桌上 '+links.count+' 件，装备墙 '+(slots.filter(s=>s.known&&!s.connected).length+Number(!!display))+' 件'
+    live.textContent=name+'。桌上 '+links.count+' 件，装备墙 '+(links.list.filter(s=>s.known&&!s.connected).length+Number(!!display))+' 件'
     const empty=!links.live&&!links.count
     button.querySelector('span').textContent=cam?'返回装备墙':empty?'鹦鹉螺与黑爵上桌':'查看电脑桌'
     button.title=cam?'查看装备墙，保持全部连接':empty?'模拟连接鹦鹉螺 980 和黑爵 AJ159 APEX':'仅切换场景'
@@ -427,20 +436,24 @@ function installWall(root,products){
   function play(to,changes=[]){
     const interrupted=root.hasAttribute('aria-busy')
     cancelAnimationFrame(animation)
+    clearTimeout(deadline)
     const rev=++revision,from=cam
     destination=to
+    gear.mark(changes)
     const moves=changes.filter(e=>e.enter||e.leave)
     const arrival=moves.some(e=>e.enter)
     if(moves.some(e=>e.leave))showReturn(changes,to)
     else if(changes.length)dismiss()
     const moving=slots.filter(s=>s.t!==Number(s.connected))
-    const shifted=changes.filter(e=>e.from&&e.to&&e.from!==e.to).map(e=>[e.slot,e.slot.end])
-    if(changes.some(e=>e.added))frame(true)
+    const shifted=changes.filter(e=>!e.slot.p.pack&&e.from&&e.to&&e.from!==e.to).map(e=>[e.slot,e.slot.end])
+    // An Electron view can be 0 by 0 at startup and gain its bounds just
+    // before the first Windows snapshot, ahead of the resize callback.
+    if(!lastSize||changes.some(e=>e.added))frame(true)
     prepare(root.clientWidth,root.clientHeight)
     const ready=decor.beforeMove()
-    if(motionPreference.matches||(!moving.length&&from===to)){
+    if(document.hidden||motionPreference.matches||(!moving.length&&from===to)){
       settle()
-      if(cam&&!motionPreference.matches)for(const [s,old] of shifted)decor.shift(s,old)
+      if(cam&&!document.hidden&&!motionPreference.matches)for(const [s,old] of shifted)decor.shift(s,old)
       return
     }
     // Show the newly connected unit on its own hooks first, even when already at the desk.
@@ -466,6 +479,12 @@ function installWall(root,products){
     const target=slots.map(s=>Number(s.connected))
     const length=Math.max(.18,Math.abs(to-(intro?0:from)),...slots.map((s,i)=>Math.abs(target[i]-s.t)))
     const duration=(!moving.length?790:swap||wallOnly?1020:1960)*length
+    // A minimized WebContentsView can still report "visible" while animation
+    // frames or atlas decoding are suspended. Never let a stale move win.
+    deadline=setTimeout(()=>{
+      if(rev!==revision)return
+      cancelAnimationFrame(animation);revision++;settle()
+    },intro+duration+1400)
     let then
     function render(now){
       if(rev!==revision)return
@@ -501,13 +520,24 @@ function installWall(root,products){
       }
     }).catch(()=>{if(rev===revision)settle()})
   }
+  // Hidden windows can stop issuing animation frames while USB polling
+  // continues. Commit the logical destination before waiting for focus.
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&root.hasAttribute('aria-busy')){
+      cancelAnimationFrame(animation);revision++;settle()
+    }
+  })
   function change(changes){
     if(notice&&notice.slots.some(s=>s.connected||notice.manual&&links.live&&!s.paused))dismiss()
     for(const e of changes)if(e.from)e.slot.previous=e.from
     const entering=changes.some(e=>e.enter)
     const leaving=changes.some(e=>e.leave)
     const promoted=changes.some(e=>e.from&&e.to&&e.from!==e.to)
-    if(entering||leaving||promoted||changes.some(e=>e.added)){
+    if(!root.clientWidth||!root.clientHeight){
+      if(entering)destination=1
+      else if(leaving&&!links.count)destination=0
+      lastSize=''
+    }else if(entering||leaving||promoted||changes.some(e=>e.added)){
       if(entering){
         panel.close()
         root.dispatchEvent(new CustomEvent('devicearrival'))
@@ -625,6 +655,18 @@ function installWall(root,products){
   return Object.freeze({
     live:links.live,setConnected:links.setConnected,isConnected:id=>links.byId.get(id)?.connected??false,
     disconnect:id=>typeof id==='string'&&links.withdraw(id),resume:links.resume,
+    sync(catalog,replace){
+      links.sync(catalog,replace)
+      if(notice&&notice.slots.some(s=>links.byId.get(s.id)!==s))dismiss()
+      if(root.clientWidth&&root.clientHeight&&!root.hasAttribute('aria-busy')){
+        if(!lastSize)frame()
+        else{
+          prepare(root.clientWidth,root.clientHeight)
+          gear.draw()
+        }
+      }
+      panel.refresh()
+    },
     snapshot:links.snapshot,primary:links.primary,manage:panel.open,
     showWall:()=>play(0),showDesk:()=>play(1),clear:links.clear
   })
