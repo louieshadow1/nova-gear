@@ -1,8 +1,10 @@
 """Build from local JSON + GLB + WebP. Usage: python build.py"""
 import base64, gzip, json, re, struct, sys
 from pathlib import Path
-from showroom.bundle import render as render_showroom
 D=Path(__file__).resolve().parent
+# The embeddable Python distribution can omit the script directory from sys.path.
+sys.path.insert(0, str(D))
+from showroom.bundle import render as render_showroom
 def load(name):return json.loads((D/name).read_bytes())
 def code(name):return (D/name).read_text(encoding='utf8')
 def b64(data):return base64.b64encode(data).decode()
