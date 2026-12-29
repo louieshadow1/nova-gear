@@ -140,7 +140,7 @@ function installPersonalWall(wall,{board,perforate,plaque,desk,bracket,spare}){
     const centerX=w/2,first=Math.max(0,(available-span)/2)+pitch*u/2
     const offsetY=header+first
     const mark=wall.querySelector('.pk-mark'),holes=wall.querySelector('.pk-perforation'),floor=wall.querySelector('.pk-desk')
-    const key=[w,h,u,res,offsetY,portrait,tiles.length===0,bar.getBoundingClientRect().left].join('/')
+    const key=[w,h,u,res,offsetY,portrait,root.dataset.finish,tiles.length===0,bar.getBoundingClientRect().left].join('/')
     if(holes.dataset.key!==key){
       const c=plane(surface,w,h,res,true)
       const ox=wrap.clientWidth/2%u,oy=(offsetY-4*u)%u

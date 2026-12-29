@@ -1,0 +1,44 @@
+name: Request a keyboard, mouse or other device
+description: Suggest a device and tell us what you would like to see or do.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: Search for the full model name first. If someone already requested it, add your revision or connection details there.
+  - type: input
+    id: model
+    attributes:
+      label: Brand, full model name and revision
+      placeholder: MCHOSE K99 V2, Sky Blue
+      description: Include the model suffix. Leave out serial numbers.
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: What would you like to try?
+      multiple: true
+      options:
+        - Wall display or 3D model
+        - Exploded view and individual parts
+        - Color preview
+        - Local profiles
+        - Connection or battery status
+        - Hardware settings
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you do with it?
+      description: A feature idea is enough. If relevant, include USB, Bluetooth or 2.4 GHz details, public specifications or how you could help test.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have left out account details, serial numbers, device addresses, local paths, credentials, private backups and raw logs.
+          required: true

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="NOVA GEAR 赛博外设墙 · Rotate, pull apart and photograph seven 3D keyboards and mice. 7 款键鼠，80 组可独立查看的部件。">
+  <meta property="og:title" content="NOVA GEAR — 3D Peripheral Wall · 赛博外设墙">
+  <meta property="og:description" content="Explore 80 assemblies across 7 keyboards and mice in your browser. 拆开一把键盘，看看里面有什么。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NOVA GEAR · A blue and gold Nautilus 980 keyboard in an exploded view">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>NOVA GEAR · 赛博外设墙</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="showroom.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="head shell">
+      <button class="brand" id="home" aria-label="NOVA GEAR">
+        <svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path fill="currentColor" d="M0 29 9 3h8l8 15 5-15h9l-9 26h-8l-8-15-5 15z"/><path fill="var(--blue)" d="M31 29 40 3h2l-9 26z"/></svg>
+        <b>NOVA<span>GEAR</span></b>
+      </button>
+      <nav>
+        <button id="desk" aria-pressed="true" data-copy="desk"></button>
+        <button id="wall" aria-pressed="false" data-copy="wall"></button>
+      </nav>
+      <div class="tools">
+        <button id="language" data-label="language">EN</button>
+        <button id="theme" data-label="night" data-icon="moon"></button>
+        <button id="share" data-label="share" data-icon="share"></button>
+        <a id="source" data-label="source" target="_blank" rel="noopener noreferrer" href="https://github.com/louieshadow1/nova-gear"><i data-icon="github"></i>Star on GitHub<i data-icon="arrow"></i></a>
+        <button id="exit" hidden data-label="exit" data-icon="close"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="bench" class="shell">
+      <div class="display">
+        <div class="title">
+          <div class="index"><span id="category"></span><i></i><span id="number"></span></div>
+          <h1 aria-live="polite"><span id="line1"></span> <span id="line2"></span></h1>
+          <div class="finish">
+            <div id="swatches" aria-hidden="true"></div><span id="paint"></span>
+            <button id="paintToggle" aria-controls="palette" aria-expanded="false" data-copy="tryPaint" disabled></button>
+          </div>
+          <div id="palette" hidden>
+            <div id="samples" role="group" data-label="looks"></div>
+            <div id="wells">
+              <label><input type="color" id="primaryColor"><span data-copy="base"></span></label>
+              <label><input type="color" id="secondaryColor"><span data-copy="second"></span></label>
+              <label><input type="color" id="accentColor"><span data-copy="accent"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="description">
+          <p id="story"></p>
+          <div class="actions">
+            <button class="primary" id="explode"><i data-icon="layer"></i><span data-copy="explode"></span></button>
+            <button class="secondary" id="parts" aria-haspopup="dialog"><span data-copy="parts"></span><b id="total"></b><i data-icon="chevron"></i></button>
+          </div>
+        </div>
+        <div class="viewer" id="viewer">
+          <div class="stage" id="stage">
+            <div class="floor"></div>
+            <div class="frame">
+              <img id="poster" alt="" fetchpriority="high">
+              <canvas id="model" tabindex="0" data-label="aim"></canvas>
+            </div>
+            <div id="notice" role="status"></div>
+            <button id="whole" hidden><i data-icon="cross"></i><span></span></button>
+            <button id="retry" hidden data-copy="retry"></button>
+          </div>
+          <div class="control">
+            <div class="adjust">
+              <button id="assemble" data-icon="cube" data-label="assemble"></button>
+              <input type="range" id="split" min="0" max="100" step="1" value="0" data-label="split">
+              <button id="unpack" data-icon="layer" data-label="explode"></button>
+              <output for="split" id="value"></output>
+            </div>
+            <div class="modes">
+              <button id="spin" data-icon="spin" data-label="spin" aria-pressed="false"></button>
+              <button id="reset" data-icon="reset" data-label="reset"></button>
+              <button id="focus" data-icon="expand" data-label="expand" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div id="guidance" data-copy="aim"></div>
+        </div>
+      </div>
+      <div class="rail">
+        <div class="rail-label"><h2 data-copy="collection"></h2><span>07</span><div></div>
+          <button id="prev" data-icon="left" data-label="prev"></button><button id="next" data-icon="right" data-label="next"></button>
+        </div>
+        <div id="devices" class="devices"></div>
+      </div>
+    </section>
+    <section id="collection" hidden class="shell">
+      <div class="wall-head">
+        <h2 data-copy="wall"></h2><span data-copy="counts"></span>
+        <div id="sets" role="group" data-label="sets">
+          <button data-set="original" data-copy="original"></button>
+          <button data-set="nightfall"><i></i><span data-copy="nightfall"></span></button>
+          <button data-set="bloom"><i></i><span data-copy="bloom"></span></button>
+          <button data-set="lava"><i></i><span data-copy="lava"></span></button>
+          <button data-set="mine" hidden data-copy="mine"></button>
+        </div>
+        <div class="lights" id="lights" role="group" data-label="lighting"></div>
+        <button class="secondary" id="photo"><i data-icon="camera"></i><span data-copy="photo"></span></button>
+      </div>
+      <div class="board" id="rack"></div>
+      <div class="wall-message"><span id="wallStatus" role="status"></span>
+        <button id="wallLoad" data-copy="retry" hidden></button>
+      </div>
+      <p data-copy="pick"></p>
+    </section>
+  </main>
+  <footer class="shell"><span data-copy="note"></span>
+    <a href="https://github.com/louieshadow1/nova-gear#快速上手" id="guide" target="_blank" rel="noopener noreferrer"><span data-copy="guide"></span> <i data-icon="arrow"></i></a>
+  </footer>
+  <dialog id="directory" aria-labelledby="partsHead">
+    <header><h2 id="partsHead" data-copy="parts"></h2><button data-icon="close" data-label="close" data-close></button></header>
+    <p id="partName"></p>
+    <div id="pieces"></div>
+  </dialog>
+  <dialog id="capture" aria-labelledby="shotHead">
+    <header><h2 id="shotHead" data-copy="share"></h2><button data-icon="close" data-label="close" data-close></button></header>
+    <div class="formats" role="group" data-label="format">
+      <button id="wide" aria-pressed="true"><i></i><span data-copy="wide"></span></button>
+      <button id="tall" aria-pressed="false"><i></i><span data-copy="tall"></span></button>
+    </div>
+    <canvas id="print" width="1920" height="1080" data-label="poster"></canvas>
+    <div class="actions">
+      <button class="primary" id="save"><i data-icon="download"></i><span data-copy="save"></span></button>
+      <button class="secondary" id="link"><i data-icon="link"></i><span data-copy="copy"></span></button>
+    </div>
+    <input id="url" hidden readonly data-label="copy">
+    <div role="status" id="report"></div>
+  </dialog>
+  <noscript><style>.mast,main,footer.shell{display:none}noscript{display:block;text-align:center;margin:8vh auto;width:min(90%,960px)}noscript img{width:100%;margin-bottom:1rem}</style><img src="preview.jpg" alt="NOVA GEAR">请启用 JavaScript 查看三维模型。 Enable JavaScript for the interactive collection.</noscript>
+  <script src="catalog.js"></script>
+  <script src="three.min.js"></script>
+  <script src="stage.js"></script>
+  <script src="showroom.js"></script>
+</body>
+</html>

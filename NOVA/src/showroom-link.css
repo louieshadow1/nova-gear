@@ -1,0 +1,53 @@
+#novaStudio{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:#f6f7fa;overflow:hidden}
+#novaStudio iframe{display:block;width:100%;height:100%;border:0}
+#wallBar #openStudio,#wallBar #wallStyle{border:1px solid #ffffff36;background:#0a1522d9;box-shadow:inset 0 1px #fff1,0 6px 20px #0004;color:#f5f8ff;border-radius:14px;height:45px}
+#wallBar #openStudio{gap:4px}
+#wallBar #openStudio svg{color:#a6d6ff;margin-right:3px}
+#wallBar #openStudio span{font:inherit;color:inherit}
+#wallBar #wallStyle{padding:0;width:45px}
+#wallBar #openStudio:hover,#wallBar #wallStyle:hover{background:#354762}
+#board:not(.mine)[data-scene=desk] #wallBar :is(#openStudio,#wallStyle){display:none}
+#wallLight{width:min(660px,94vw);padding:24px;background:#171e28;color:#f4f8ff;border:1px solid #fff2}
+#wallLight header,#ngLooks{display:flex;align-items:center;gap:10px}
+#wallLight header{justify-content:space-between;margin:0 0 20px}
+#ngLightTitle{font-size:19px}
+#ngLightExit{color:#a5dfed;font-size:14px;padding:6px}
+#ngLooks button{min-width:0;flex:1;background:#ffffff08;border-radius:12px;font-size:14px;font-weight:600;border:1px solid #ffffff24;color:#eef2f8;padding:12px 0}
+#ngLooks i{width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,#658eea,#0b2747)}
+#ngLooks [data-look=sunset] i{background:linear-gradient(140deg,#ffc38e,#a23649)}
+#ngLooks [data-look=aurora] i{background:linear-gradient(140deg,#58f2c4,#4d4094)}
+#ngLooks [data-look=classic] i{background:linear-gradient(140deg,#aaaeb4,#242627)}
+#ngLooks [aria-pressed=true]{background:#9dcafa1f;border-color:#a4e0ff}
+#ngLooks button:hover{background:#ffffff20}
+#ngPhoto{width:100%;max-height:48dvh;margin:18px auto 0;object-fit:contain;border-radius:14px;background:#0c1119}
+#ngPhotoNote{font-size:13px;line-height:1.7;color:#c4d1e4;margin:14px 0}
+#ngSave{color:#102331;background:#a4f1d7;border-radius:12px;padding:12px 20px;font-weight:650;font-size:14px}
+#ngSave:hover{background:#c9f6eb}
+@media(max-width:900px){
+ #wallBar #openStudio,#wallBar #wallStyle{height:40px;font-size:12px}
+ #wallBar #wallStyle{width:40px}
+ #wallBar #openStudio{padding-inline:12px}
+}
+@media(max-width:650px),(max-height:540px){
+ #wallBar #openStudio,#wallBar #wallStyle{height:34px;border-radius:11px}
+ #wallBar #wallStyle{width:34px}
+ #wallBar #openStudio{padding:0 9px}
+ #wallBar #openStudio svg{display:none}
+ #wallBar #newDevice{height:34px}
+ #wallBar{gap:5px}
+}
+@media(max-width:490px){
+ #board:not(.mine)[data-scene=wall] #wallBar{left:50%;right:auto;transform:translateX(-50%)}
+ #wallLight{padding:17px}
+ #ngLooks{gap:6px}
+ #ngLooks button{font-size:12px;flex-direction:column;padding:9px 0}
+}
+@media(max-width:390px){
+ #wallBar #openStudio span{display:none}
+ #wallBar #openStudio{padding-inline:7px}
+ #wallBar{gap:3px}
+}
+@media(max-width:350px){
+ #wallBar #newDevice,#wallBar #webDrivers{padding-inline:5px}
+ #wallBar #wallStyle{width:28px}
+}

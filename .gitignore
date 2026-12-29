@@ -3,6 +3,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/README.en.md
 !/CONTRIBUTING.md
 !/SUPPORT.md
 !/.github/
@@ -19,6 +20,12 @@
 !/media/nova-gear.mp4
 !/media/nova-gear.zh-CN.srt
 !/media/nova-gear.png
+!/media/nova-gear-dark.jpg
+!/media/gear-wall.jpg
+!/media/wall-nightfall.jpg
+!/media/wall-bloom.jpg
+!/media/wall-lava.jpg
+!/media/explode.webp
 !/LICENSE
 !/NOVA/
 !/examples/

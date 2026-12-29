@@ -1,0 +1,87 @@
+# NOVA GEAR · 3D Peripheral Wall
+
+**[Get started](#get-started)** · [简体中文](README.md) · [Devices](#devices) · [Request a device](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request-en.yml) · [Contribute](#add-your-gear)
+
+<a href="#get-started">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/nova-gear-dark.jpg">
+    <img src="NOVA/showroom/preview.jpg" width="100%" alt="NOVA GEAR. A Nautilus 980 keyboard with blue keycaps floating above a yellow case, switches and circuit board.">
+  </picture>
+</a>
+
+**Collect keyboards and mice on a virtual pegboard.** Pull apart a 3D keyboard, try a new color scheme and turn your collection into a poster. The showroom includes 3 keyboards, 4 mice and 80 assemblies. You can explore them without connecting any hardware.
+
+### Try it with two devices
+
+1. **Look inside.** Move the slider to lift the keycaps off the A3 Rosy. Switch to the M800 PRO, open **Parts** and inspect the left and right switches individually.
+2. **Style the whole collection.** Go to **Gear Wall** and choose **Nightfall**. Pick a keyboard, change its keycap colors in **3D Studio**, then return to the wall to save a portrait poster.
+
+![An A3 Rosy mechanical keyboard and M800 PRO mouse open up layer by layer and come back together.](media/explode.webp)
+
+[Watch the 30-second trailer](media/nova-gear.mp4?raw=true) · [Original collection photo](media/nova-gear.png) · [Custom color mix](media/gear-wall.jpg)
+
+## Get started
+
+[Download the source ZIP](https://github.com/louieshadow1/nova-gear/archive/refs/heads/main.zip) and extract it. Run the commands from the directory containing `NOVA/` and `tools/`. Both builds use only the Python 3.10+ standard library.
+
+**Offline showroom** · Build a single HTML file and open `dist/NOVA-GEAR.html` in a recent desktop browser. Choose **EN** in the header if needed.
+
+```sh
+python -B -X utf8 tools/build-showroom.py --offline
+```
+
+**Personal wall** · Build the full app and open `NOVA/index.html` in desktop Edge or Chrome. The personal workspace uses Chinese labels. Select **我的墙** (My Wall), then drag in a complete model folder from [设备包](设备包/). Use the light button to change the wall lighting and save a local PNG.
+
+```sh
+python -B -X utf8 NOVA/build.py
+```
+
+### Nightfall, Bloom or Lava?
+
+<p align="center">
+  <a href="media/wall-nightfall.jpg"><img src="media/wall-nightfall.jpg" width="32%" alt="Nightfall in blue and mint"></a>
+  <a href="media/wall-bloom.jpg"><img src="media/wall-bloom.jpg" width="32%" alt="Bloom in pink and cream"></a>
+  <a href="media/wall-lava.jpg"><img src="media/wall-lava.jpg" width="32%" alt="Lava in graphite and orange"></a>
+</p>
+
+All three previews come from **Wall poster**. Use **Mine** to return to your most recent custom mix of colors and lighting during a session.
+
+**Browser demo with shareable views** · To serve the showroom locally, run both commands below and visit `http://127.0.0.1:8000/?lang=en` for the studio or append `#wall` for the collection. A link works for anyone who can reach the same host. A loopback address only works on your machine.
+
+```sh
+python -B -X utf8 tools/build-showroom.py
+python -m http.server 8000 --bind 127.0.0.1 --directory dist/showroom
+```
+
+- Drag to rotate. Click a part to isolate it. Double-click to reset the camera. Focus the model and use the arrow keys to turn it, Space to separate the layers and Home to reset.
+- The sample finishes are concepts. They last for the current page session. Save a PNG or use **Share** on a served page to keep a view. Interactive 3D and custom finishes require WebGL. Static views, all three wall presets and wall posters also work without it.
+- The showroom contains only the seven example models. It has no hardware controls. Its links encode sample choices, colors and camera settings. Only the `dist/showroom/` directory is intended for static hosting.
+- To import the full collection into the personal workspace, run `node tools/build-wall.mjs` with Node.js 20+. Drag `dist/NOVA-七款外设整墙.json` onto your wall and choose **恢复备份** (Restore). Export your existing wall first, since matching IDs can replace settings.
+
+## Devices
+
+All seven models support offline viewing and local profiles. The last column covers separate hardware features of the full app, including any required Windows integration or third-party sites.
+
+| Device | Assemblies | Hardware support and limits |
+| --- | ---: | --- |
+| JamesDonkey A3 Rosy | 8 | Wired A3R 1.27 on Windows supports lighting and confirmed key remapping. Wireless settings are previews. |
+| Custom Nautilus 980 | 7 | Windows can report connection status and Bluetooth battery. Keymaps are previews. |
+| MCHOSE K99 V2 | 13 | Let Me Drive web interface for mapping, lighting and sleep settings. |
+| Razer Basilisk X HyperSpeed | 16 | Original RZ01-03150 over 2.4 GHz supports reading and confirmed button changes after identifying the active slot. Bluetooth editing stays local. |
+| AJAZZ AJ159 APEX | 7 | Read onboard profiles over USB or 2.4 GHz. Windows integration supports bindings. Bluetooth editing stays local. |
+| DELUX M800 PRO | 18 | Local profile editing and export only. |
+| MCHOSE A7 V2 Pro | 11 | OpenMouse web interface for DPI, polling rate and lift-off distance. |
+
+Saving a local profile does not write to hardware. Check the exact device revision, firmware and connection, and back up your onboard settings before explicitly authorizing a write. The internal layouts are illustrative. See [Windows integration](README.md#windows-联动版与桌面版) and [desktop packaging](NOVA/desktop/README.md) in Chinese.
+
+## Add your gear
+
+If you like this project, give it a **Star** to find it again. A [device request](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request-en.yml), a tested profile or a model you can share will help expand the collection.
+
+- Start with a [sample mouse profile](examples/旅行鼠标.driver.json) or the [Orbit volume knob](examples/Orbit%20音量旋钮/). Check your work with `node tools/check-device.mjs "path/to/device"`.
+- Include the model revision, connection type, sources and test results. Specify which parts are illustrative and what you tested on physical hardware. See the [contribution guide](CONTRIBUTING.md) and [kit format](NOVA/设备包格式.md) in Chinese.
+- Keep personal wall exports, serial numbers, local paths, hardware backups and raw logs private. Review any photos in your posters before sharing them.
+
+## License
+
+Original work uses [MIT + NO CLAUDE 1.0](LICENSE) (`LicenseRef-MITNC-1.0`). The license includes an exclusion for Anthropic and other parties described in Section 2. Third-party materials and trademarks retain their respective terms. See the notices for [Three.js](NOVA/lib/three-LICENSE.txt), [Basilisk](NOVA/lib/Basilisk-NOTICE.txt) and [AJ159](NOVA/lib/AJ159-NOTICE.txt).

@@ -61,11 +61,29 @@ function installWall(root,products){
     return tile
   }
   const grain=noise(257)
+  const looks={
+    ocean:['#23324b','#142032','#58b6ff72','#9c8dff63','#50cfff9a'],
+    sunset:['#452e2c','#281e2b','#ffae5ea6','#eb6b6078','#ffa53d8e'],
+    aurora:['#18323b','#13212c','#61f8c277','#6c70fb89','#58efccab']
+  }
+  try{root.dataset.finish=localStorage.getItem('nova.wall.finish')||'ocean'}
+  catch{root.dataset.finish='ocean'}
+  if(!Object.hasOwn(looks,root.dataset.finish)&&root.dataset.finish!=='classic')root.dataset.finish='ocean'
   function board(c,w,h,u,ox,oy,plain=false){
     c.fillStyle=grad(c,0,0,w*.1,h,[[0,'#42464a'],[.52,'#35393c'],[.76,'#24282b'],[1,'#101215']])
     c.fillRect(0,0,w,h)
-    wash(c,w*.32,-h*.02,w*.56,h*1.02,'#cbd3cf60')
-    wash(c,w*.82,h*.36,w*.36,h*.62,'#8d9fb841')
+    const look=looks[root.dataset.finish]
+    if(look){
+      c.fillStyle=grad(c,0,0,0,h,[[0,look[0]],[.64,look[1]],[1,'#090d13']])
+      c.fillRect(0,0,w,h)
+      wash(c,w*.32,h*.15,w*.6,h*.74,look[2])
+      wash(c,w*.94,h*.41,w*.51,h*.73,look[3])
+      wash(c,w*.48,h*.88,w*.54,h*.23,look[4])
+      wash(c,w*.52,-h*.025,w*.55,h*.23,'#fffef788')
+    }else{
+      wash(c,w*.32,-h*.02,w*.56,h*1.02,'#cbd3cf60')
+      wash(c,w*.82,h*.36,w*.36,h*.62,'#8d9fb841')
+    }
     if(!plain)wash(c,w*.53,h*1.13,w*.84,h*.52,'#000000ce')
     const shade=grad(c,0,0,w,0,[[0,'#05060985'],[.14,'#05060917'],[.42,'#06070900'],[.78,'#05060908'],[1,'#0306097e']])
     c.fillStyle=shade;c.fillRect(0,0,w,h)
@@ -79,7 +97,7 @@ function installWall(root,products){
   function perforate(c,w,h,u,ox,oy){
     for(let y=oy-u;y<h+u*.4;y+=u){
       for(let x=ox;x<w+u*.4;x+=u){
-        const r=u*.116
+        const r=u*(root.dataset.finish==='classic'?.116:.091)
         circle(c,x+.05*r,y+.24*r,r*1.06,'#ffffff1c')
         circle(c,x,y,r*1.13,grad(c,x-.3*r,y-r,x+.3*r,y+r,[[0,'#000000a1'],[.42,'#00000063'],[.69,'#ffffff10'],[1,'#ffffff50']]))
         circle(c,x,y,r,grad(c,x-.42*r,y-r,x+.42*r,y+r,[[0,'#080a0bf8'],[.63,'#101214f5'],[.83,'#1e2124ed'],[1,'#383d42a8']]))
@@ -544,8 +562,8 @@ function installWall(root,products){
     let top=oy+Math.round((Math.min(2.1*u,.089*h)-oy)/u)*u
     if(top+u*1.31>=ky-3.9*u&&top>1.65*u)top-=u
     const left=ox+Math.round((Math.max(1.5*u,w*.058)-ox)/u)*u
-    plaque(c,left,top,u)
-    for(let p=0;p<2;p++){
+    if(w>=850)plaque(c,left,top,u)
+    if(w>=850&&root.dataset.finish==='classic')for(let p=0;p<2;p++){
       const x=ox+(Math.round((w-Math.max(w*.078,2.4*u)-ox)/u)-2*p-.5)*u
       spare(c,x,top,u)
     }
@@ -582,6 +600,12 @@ function installWall(root,products){
     if(!layoutOnly)settle()
   }
   frame()
+  installShowroom(root,board,()=>{
+    lastSize=''
+    frame(true)
+    const personal=root.querySelector('#myWall')
+    personal.dispatchEvent(new Event('nova-hang'))
+  })
   root.addEventListener('nova-m800-finish',()=>{
     const s=links.byId.get('m800-pro')
     s.b.querySelector('img').src=NOVA.files[s.p.assets.front]

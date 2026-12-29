@@ -1,0 +1,72 @@
+[
+  {
+    "id":"nautilus-980", "type":"keyboard", "kit":"客制化鹦鹉螺 980",
+    "name":["Nautilus","980"], "short":"Nautilus 980", "angle":[-24,33,3], "spread":0.29,
+    "brand":["客制化键盘","Custom keyboard"], "color":["鹦鹉螺 · 深海蓝","Aegean blue"],
+    "swatches":["#0865ac","#2d2b48","#ffc237"],
+    "paint":{"parts":["caps","case","tray"],"groups":[[0],[1],[2,9]],"ink":[3,4]},
+    "sets":{"nightfall":["#b4baff","#51529a","#62ffe0"],"bloom":["#fff0e7","#ffa5ad","#be355b"],"lava":["#343b49","#19212c","#fe712c"]},
+    "story":["提起深蓝色键帽，分开金黄色上盖，看看 98 颗水蜜桃轴如何嵌进定位板。","Lift the deep blue keycaps and marigold frame to reveal the switches beneath all 98 keys."],
+    "en":["Keycaps","Top case","OUTEMU Silent Peach V1 switches","Plate","PCB","Damping pad","Bottom case"]
+  },
+  {
+    "id":"a3-rosy", "type":"keyboard", "kit":"贱驴 A3 瑰奇",
+    "name":["A3","Rosy"], "short":"A3 Rosy", "angle":[-27,39,3],
+    "brand":["贱驴","JamesDonkey"], "color":["瑰奇 · 奶油红","Cream & rose"],
+    "swatches":["#fffaf0","#ede5d8","#cc1437"],
+    "paint":{"parts":["keycaps","case","base"],"groups":[[1],[0,2],[3,4,5,6,20]]},
+    "sets":{"nightfall":["#cff7fe","#719cc0","#166079"],"bloom":["#fff3c9","#ffd4ac","#e16575"],"lava":["#e8e4dc","#525864","#ff681e"]},
+    "story":["从右上角的红色旋钮开始，一层层看清键帽、卫星轴和壳底的硅胶垫。","Start with the red dial. Travel through the stabilizers, foam and PCB to the silicone base pad."],
+    "en":["Keycaps & dial","Top case","Switches & stabilizers","PC plate","EVA foam","PCB & battery","Silicone pad","Bottom case"]
+  },
+  {
+    "id":"k99-v2", "type":"keyboard", "kit":"迈从 K99 V2 晴空蓝",
+    "name":["K99","V2"], "short":"K99 V2", "angle":[-28,40,4],
+    "brand":["迈从","MCHOSE"], "color":["晴空蓝","Sky blue"],
+    "swatches":["#fffdf7","#a8cce9","#658cc7"],
+    "paint":{"parts":["keycaps","case","base"],"groups":[[0,1,2,3],[4],[5]],"ink":[6,7]},
+    "sets":{"nightfall":["#353861","#5683c8","#61ffdd"],"bloom":["#fff5ea","#efc3d0","#e07a9f"],"lava":["#353b4f","#1f2434","#fdc14d"]},
+    "story":["浅蓝键帽和配重之间有多少层？单独取出开槽定位板，看看它与电路板的区别。","Trace the stack from pale blue keycaps to the aluminum weight. Compare the flex cuts in the plate and PCB."],
+    "en":["PBT keycaps","Top case & indicators","Switches & stabilizers","Slotted PC plate","Plate foam","IXPE switch pad","PET film","Slotted PCB","Socket foam","PET base pad","Silicone pad","Base & feet","Aluminum weight"]
+  },
+  {
+    "id":"basilisk-x", "type":"mouse", "kit":"雷蛇 巴塞利斯蛇 X 极速版",
+    "name":["Basilisk","X"], "short":"Basilisk X", "angle":[-127,35,-2],
+    "brand":["雷蛇 · 极速版","Razer HyperSpeed"], "color":["石墨黑","Graphite"],
+    "swatches":["#1f1f21","#1c1d20","#303338"],
+    "paint":{"parts":["left","right","cover","dpi","wheel","side"],"groups":[[4],[3],[7,8,12]]},
+    "sets":{"nightfall":["#9397ee","#252455","#89f9f4"],"bloom":["#f5a0bf","#ffe1c7","#ca3f65"],"lava":["#ff823e","#242b39","#fac55b"]},
+    "story":["磁吸后盖下面藏着一节 AA 电池和 USB 接收器。转到左侧，看看拇指托的弧线。","Under the magnetic cover sit an AA cell and a USB receiver. Turn the shell to follow the sculpted thumb rest."],
+    "en":["Left button","Right button","Magnetic cover","DPI button","Wheel & axle","AA battery","USB receiver","Frame & battery bay","Thumb rest & left grip","Right grip","Side buttons","PCB & switches","Lens","Base & mode switch","Screws","Mouse feet"]
+  },
+  {
+    "id":"aj159-apex", "type":"mouse", "kit":"黑爵 AJ159 APEX",
+    "name":["AJ159","APEX"], "short":"AJ159 APEX", "angle":[-27,34,-2],
+    "brand":["黑爵","AJAZZ"], "color":["冰川蓝","Glacier blue"],
+    "swatches":["#a8dde9","#94d6e3","#396775"],
+    "paint":{"parts":["buttons","palm","frame","dock","wheel","side"],"groups":[[1,17],[3],[5,7,18]]},
+    "sets":{"nightfall":["#65e6d2","#89acff","#f6effe"],"bloom":["#fbe7ce","#ffd0d6","#c44a69"],"lava":["#e3e8ec","#383f48","#fc8125"]},
+    "story":["鼠标与磁吸底座成对展出。旋转到底面，找到与底座对应的充电触点。","Explore the mouse alongside its magnetic dock. Turn it over to locate the matching charging contacts."],
+    "en":["Main buttons","Scroll wheel","Palm shell","Side buttons","Frame & port","Base & feet","Magnetic dock"]
+  },
+  {
+    "id":"m800-pro", "type":"mouse", "kit":"多彩 M800PRO",
+    "name":["M800","PRO"], "short":"M800 PRO", "angle":[-130,33,-3],
+    "brand":["多彩","DELUX"], "color":["珍珠白","Pearl white"],
+    "swatches":["#e4e6f0","#dfe0ea","#777884"],
+    "paint":{"parts":["left","right","palm","dpi","side","frame","trim","wheel"],"groups":[[0,2],[1,14],[15,16]]},
+    "sets":{"nightfall":["#46527d","#9993f8","#70ffeb"],"bloom":["#ec6888","#ffe4db","#ffbe9e"],"lava":["#353945","#ff692d","#e4deda"]},
+    "story":["18 组部件里，滚轮和左右微动都能单独查看。把鼠标翻过来，再找找光学组件。","Inspect the wheel and each switch separately across 18 assemblies. Flip the mouse to find the optical module."],
+    "en":["Left button","Right button","Palm shell","DPI button","Wheel bracket","Side buttons","Side frame","Wheel","Left switch","Right switch","Battery","Battery tray","PCB","Optics","Trim","Bottom case","Mouse feet","Bottom buttons"]
+  },
+  {
+    "id":"mchose-a7-v2-pro", "type":"mouse", "kit":"迈从 A7 V2 Pro",
+    "name":["A7","V2 Pro"], "short":"A7 V2 Pro", "angle":[47,33,3],
+    "brand":["迈从","MCHOSE"], "color":["碳黑","Carbon black"],
+    "swatches":["#1a1b1e","#1d1e21","#efeee9"],
+    "paint":{"parts":["shell","left","right","side","wheel"],"groups":[[0],[6],[8,10,2]]},
+    "sets":{"nightfall":["#c3f8ff","#6758c5","#55f3ce"],"bloom":["#ffdcba","#f9a5bf","#fd5a7f"],"lava":["#ffa126","#403e44","#ffdd56"]},
+    "story":["拉开左右主键，沿着滚轮向下看。电池、编码器和电路板依次显露。","Separate the two buttons and look beneath the wheel to find the battery, encoder and circuit board."],
+    "en":["Left button","Right button","Wheel assembly","Side buttons","Top shell","Battery","Switches & encoder","PCB","Optics","Base","PTFE feet"]
+  }
+]

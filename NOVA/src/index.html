@@ -45,6 +45,12 @@
   <div id="narration" role="status" aria-live="polite"></div>
   <section id="myWall" aria-label="我的外设墙" hidden></section>
   <div id="wallBar" hidden>
+    <button id="openStudio" type="button" aria-haspopup="dialog" aria-label="进入 3D 展厅" title="7 款样机 · 3D 展厅">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 12 2 22 7 12 12zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>3D<span>展厅</span>
+    </button>
+    <button id="wallStyle" type="button" aria-haspopup="dialog" aria-label="墙面灯光与海报" title="墙面灯光与海报">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+    </button>
     <div role="group" aria-label="切换外设墙">
       <button id="showOriginal" type="button" aria-pressed="true">联动墙</button>
       <button id="showMine" type="button" aria-pressed="false">我的墙 <span>0</span></button>
@@ -53,6 +59,17 @@
     <button id="newDevice" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>添加设备</button>
   </div>
 </main>
+<dialog id="novaStudio" aria-label="NOVA GEAR · 3D 展厅"></dialog>
+<dialog id="wallLight" aria-labelledby="ngLightTitle">
+  <header><h2 id="ngLightTitle">墙面灯光与海报</h2><button type="button" id="ngLightExit" aria-label="完成">完成</button></header>
+  <div id="ngLooks" role="group" aria-label="墙面灯光">
+    <button data-look="ocean"><i></i>深海</button><button data-look="sunset"><i></i>落日</button>
+    <button data-look="aurora"><i></i>极光</button><button data-look="classic"><i></i>原色</button>
+  </div>
+  <canvas id="ngPhoto" aria-label="当前墙面海报预览"></canvas>
+  <p id="ngPhotoNote" role="status"></p>
+  <button type="button" id="ngSave">保存整墙海报</button>
+</dialog>
 <dialog id="driverHub" aria-labelledby="driverTitle"></dialog>
 <dialog id="packDialog" aria-labelledby="packTitle"></dialog>
 <dialog id="connections" aria-labelledby="connectionTitle">
