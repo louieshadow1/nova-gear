@@ -8,7 +8,9 @@ sys.path.insert(0, str(root / 'NOVA'))
 from showroom.bundle import render
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--offline', action='store_true')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--offline', action='store_true')
+mode.add_argument('--public-url', help='HTTPS site root for canonical and social preview links')
 args = parser.parse_args()
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
@@ -17,5 +19,5 @@ if args.offline:
     dest.write_bytes(render().encode('utf-8'))
 else:
     dest = dist / 'showroom'
-    render(site=dest)
+    render(site=dest, public_url=args.public_url)
 print('Built', dest)

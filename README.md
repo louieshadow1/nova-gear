@@ -1,8 +1,8 @@
 # NOVA GEAR · 赛博外设墙
 
-**[快速上手](#快速上手)** · [English](README.en.md) · [七款设备](#七款设备) · [申请新型号](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request.yml) · [参与适配](CONTRIBUTING.md)
+**[立即试玩 3D 展厅 ↗](https://louieshadow1.github.io/nova-gear/?lang=zh)** · [一键换整墙配色](https://louieshadow1.github.io/nova-gear/?lang=zh&theme=dark#wall~nightfall) · [快速上手](#快速上手) · [English](README.en.md) · [七款设备](#七款设备) · [申请新型号](https://github.com/louieshadow1/nova-gear/issues/new?template=device-request.yml) · [参与适配](CONTRIBUTING.md)
 
-<a href="#快速上手">
+<a href="https://louieshadow1.github.io/nova-gear/?lang=zh">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/nova-gear-dark.jpg">
     <img src="NOVA/showroom/preview.jpg" width="100%" alt="NOVA GEAR 赛博外设墙。深蓝键帽、金黄上盖和鹦鹉螺 980 的内部结构分层悬浮。">
@@ -13,7 +13,7 @@
 
 ### 先试试这两件事
 
-- **找一个零件**　拖动拆解滑杆，取出 A3 的旋钮和键帽，或在 M800 PRO 的部件目录里找到左右微动。点部件名回到整机。
+- **找一个零件**　拖动滑杆，取出 [A3 的旋钮和键帽](https://louieshadow1.github.io/nova-gear/?lang=zh#a3-rosy~-27,39,3,100,0,100)，或在 [M800 PRO](https://louieshadow1.github.io/nova-gear/?lang=zh#m800-pro~-130,33,-3,100,-1,100) 的部件目录里找到左右微动。点部件名回到整机。
 - **搭一面墙**　进入「外设墙」，点一下「极夜」给七件外设一起换色。再选一把键盘，到「3D 展台」改掉键帽颜色，回来拍一张竖版海报。
 
 ![A3 Rosy 键盘与 M800 PRO 鼠标从整机展开，再重新组装的 3D 动图](media/explode.webp)
@@ -22,9 +22,11 @@
 
 ## 快速上手
 
-[下载源码 ZIP](https://github.com/louieshadow1/nova-gear/archive/refs/heads/main.zip) 并解压，在含有 `NOVA/` 和 `tools/` 的目录里运行。两种入口都只需要 Python 3.10 或更新版本的标准库。
+**直接试玩**　打开[在线展厅](https://louieshadow1.github.io/nova-gear/?lang=zh)，拖动鼠标或用手指旋转设备。无需安装，也不需要连接或授权任何硬件。想拍海报，可以从[极夜外设墙](https://louieshadow1.github.io/nova-gear/?lang=zh&theme=dark#wall~nightfall)开始。
 
-**只想逛展厅**　运行下面的命令，双击 `dist/NOVA-GEAR.html`。不用联网或授权设备。中英文可以随时切换。
+**离线使用**　[下载源码 ZIP](https://github.com/louieshadow1/nova-gear/archive/refs/heads/main.zip) 并解压，在含有 `NOVA/` 和 `tools/` 的目录里运行。两种入口都只需要 Python 3.10 或更新版本的标准库。
+
+**单文件展厅**　运行下面的命令，双击 `dist/NOVA-GEAR.html`。不用联网或授权设备。中英文可以随时切换。
 
 ```sh
 python -B -X utf8 tools/build-showroom.py --offline
@@ -39,14 +41,14 @@ python -B -X utf8 NOVA/build.py
 ### 极夜、花期、熔岩，你选哪一套？
 
 <p align="center">
-  <a href="media/wall-nightfall.jpg"><img src="media/wall-nightfall.jpg" width="32%" alt="极夜 · 青紫键鼠与极光灯"></a>
-  <a href="media/wall-bloom.jpg"><img src="media/wall-bloom.jpg" width="32%" alt="花期 · 奶油粉键鼠与落日灯"></a>
-  <a href="media/wall-lava.jpg"><img src="media/wall-lava.jpg" width="32%" alt="熔岩 · 炭灰和橙黄色键鼠"></a>
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=zh&amp;theme=dark#wall~nightfall"><img src="media/wall-nightfall.jpg" width="32%" alt="极夜 · 青紫键鼠与极光灯"></a>
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=zh#wall~bloom"><img src="media/wall-bloom.jpg" width="32%" alt="花期 · 奶油粉键鼠与落日灯"></a>
+  <a href="https://louieshadow1.github.io/nova-gear/?lang=zh&amp;theme=dark#wall~lava"><img src="media/wall-lava.jpg" width="32%" alt="熔岩 · 炭灰和橙黄色键鼠"></a>
 </p>
 
-这三张图都来自展厅的「整墙海报」。切换搭配后，可以点「我的」找回本页最近一次自己调的颜色和灯光。
+点上面的海报就能打开对应的搭配。选一件外设去「3D 展台」改色，再回到墙面保存「整墙海报」。切换搭配后，可以点「我的」找回本页最近一次自己调的颜色和灯光。
 
-展厅里的试色是虚拟效果，只保留在当前页面。保存 PNG 可以留下自己的设计。[静态网站版](NOVA/README.md#3d-展厅)还可以复制当前视图的链接。实时旋转、自定义试色和部件选择需要 WebGL。无法加载 3D 时，仍可切换整机和拆解预览图，试用三套整墙搭配并保存海报。
+展厅里的试色是虚拟效果，只保留在当前页面。点击分享按钮，保存 PNG 或复制在线视图链接。[查看操作说明](NOVA/README.md#3d-展厅)。实时旋转、自定义试色和部件选择需要 WebGL。无法加载 3D 时，仍可切换整机和拆解预览图，试用三套整墙搭配并保存海报。
 
 ### 把设备挂到「我的墙」
 
@@ -64,17 +66,17 @@ node tools/build-wall.mjs
 
 ## 七款设备
 
-**3 把键盘、4 只鼠标，共 80 个可拆解部件。** 点击型号打开设备包。七款都能导入「我的墙」，离线展示、拆解并保存本地调校。表中最后一列说明各型号连接实物时能做什么。
+**3 把键盘、4 只鼠标，共 80 个可拆解部件。** 点击型号打开设备包，点「3D」直接试玩。七款都能导入「我的墙」，离线展示、拆解并保存本地调校。表中最后一列说明各型号连接实物时能做什么。
 
 | 型号 | 部件 | 本地调校示例 | 实物联动与限制 |
 | --- | ---: | --- | --- |
-| [贱驴 A3 瑰奇](设备包/贱驴%20A3%20瑰奇/) | 8 | 连接方案、灯色、亮度 | Windows 下有线 A3R 1.27 可读灯、控灯和确认改键。无线模式预览调校 |
-| [客制化鹦鹉螺 980](设备包/客制化鹦鹉螺%20980/) | 7 | USB 或蓝牙方案 | Windows 可查连接状态和蓝牙电量。按键映射仅本地预览 |
-| [迈从 K99 V2 晴空蓝](设备包/迈从%20K99%20V2%20晴空蓝/) | 13 | 连接方案、灯色、亮度 | 通过第三方网页驱动 Let Me Drive 调整映射、背光、休眠 |
-| [雷蛇 巴塞利斯蛇 X 极速版](设备包/雷蛇%20巴塞利斯蛇%20X%20极速版/) | 16 | DPI、回报率 | 初代 RZ01-03150 用 2.4G 接收器读取，识别有效板载槽后可确认写入按键。蓝牙只编辑和测试 |
-| [黑爵 AJ159 APEX](设备包/黑爵%20AJ159%20APEX/) | 7 | DPI、回报率 | 有线或 2.4G 可读取板载方案，Windows 联动版可配置板载绑定。蓝牙只编辑 |
-| [多彩 M800PRO](设备包/多彩%20M800PRO/) | 18 | DPI、回报率、工作模式 | 仅支持本地编辑与导出，尚未接入硬件读写 |
-| [迈从 A7 V2 Pro](设备包/迈从%20A7%20V2%20Pro/) | 11 | 目标 DPI | 通过第三方网页驱动 OpenMouse 调整 DPI 档位、回报率和抬升高度 |
+| [贱驴 A3 瑰奇](设备包/贱驴%20A3%20瑰奇/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#a3-rosy) | 8 | 连接方案、灯色、亮度 | Windows 下有线 A3R 1.27 可读灯、控灯和确认改键。无线模式预览调校 |
+| [客制化鹦鹉螺 980](设备包/客制化鹦鹉螺%20980/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#nautilus-980) | 7 | USB 或蓝牙方案 | Windows 可查连接状态和蓝牙电量。按键映射仅本地预览 |
+| [迈从 K99 V2 晴空蓝](设备包/迈从%20K99%20V2%20晴空蓝/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#k99-v2) | 13 | 连接方案、灯色、亮度 | 通过第三方网页驱动 Let Me Drive 调整映射、背光、休眠 |
+| [雷蛇 巴塞利斯蛇 X 极速版](设备包/雷蛇%20巴塞利斯蛇%20X%20极速版/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#basilisk-x) | 16 | DPI、回报率 | 初代 RZ01-03150 用 2.4G 接收器读取，识别有效板载槽后可确认写入按键。蓝牙只编辑和测试 |
+| [黑爵 AJ159 APEX](设备包/黑爵%20AJ159%20APEX/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#aj159-apex) | 7 | DPI、回报率 | 有线或 2.4G 可读取板载方案，Windows 联动版可配置板载绑定。蓝牙只编辑 |
+| [多彩 M800PRO](设备包/多彩%20M800PRO/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#m800-pro) | 18 | DPI、回报率、工作模式 | 仅支持本地编辑与导出，尚未接入硬件读写 |
+| [迈从 A7 V2 Pro](设备包/迈从%20A7%20V2%20Pro/) · [3D ↗](https://louieshadow1.github.io/nova-gear/?lang=zh#mchose-a7-v2-pro) | 11 | 目标 DPI | 通过第三方网页驱动 OpenMouse 调整 DPI 档位、回报率和抬升高度 |
 
 **保存调校只更新本机方案。** 实物读写需要在对应控制台或网页驱动中另行连接、核对型号并授权。可用功能因硬件版本、固件和连接方式而异。3D 内部结构与拆解方向仅供展示。
 

@@ -53,6 +53,21 @@ class ShowroomTests(unittest.TestCase):
         self.assertIn('LicenseRef-MITNC-1.0', (self.site / 'LICENSE.txt').read_text(encoding='utf-8'))
         self.assertIn('Copyright', (self.site / 'three-LICENSE.txt').read_text(encoding='utf-8'))
 
+    def test_public_preview_links(self):
+        source = bundle.source('index.html')
+        root = 'https://show.example.org/nova-gear/'
+        html = bundle.published_html(source, root.rstrip('/'))
+        self.assertIn(f'<link rel="canonical" href="{root}">', html)
+        self.assertIn(f'property="og:image" content="{root}preview.jpg"', html)
+        self.assertIn(f'property="og:url" content="{root}"', html)
+        self.assertIn('src="showroom.js"', html)
+        for bad in ('http://example.org', 'file:///tmp', '//example.org', root + '?secret',
+                    root + '#test', 'https://name@example.org/', 'https://ex ample.org'):
+            with self.subTest(url=bad), self.assertRaises(ValueError):
+                bundle.published_html(source, bad)
+        with self.assertRaises(ValueError):
+            bundle.render(public_url=root)
+
     def test_wall_presets(self):
         # Every studio has a matching standalone wall image for each set.
         for dev in self.items:

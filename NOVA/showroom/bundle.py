@@ -4,7 +4,9 @@ import gzip
 import json
 import re
 import struct
+from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 NOVA = HERE.parent
@@ -64,7 +66,21 @@ def validate_paint(item, gl, nodes):
     assert len(slots) == len(set(slots)) and set(slots) <= eligible, item['id']
 
 
-def render(*, site=None, files=None):
+def published_html(html, url):
+    """Only the deployed copy needs absolute URLs for social previews."""
+    parts = urlsplit(url)
+    if (parts.scheme != 'https' or not parts.hostname or parts.username is not None
+            or parts.query or parts.fragment or any(c.isspace() or c in '\\?#' for c in url)):
+        raise ValueError('Use an HTTPS site root without credentials, query or fragment')
+    root = escape(url.rstrip('/') + '/')
+    return html.replace(
+        '<meta property="og:image" content="preview.jpg">',
+        f'<link rel="canonical" href="{root}">\n'
+        f'  <meta property="og:url" content="{root}">\n'
+        f'  <meta property="og:image" content="{root}preview.jpg">')
+
+
+def render(*, site=None, files=None, public_url=None):
     """Return a standalone page, or emit the allowlisted public assets in site.
 
     If files is provided, only add the K99 to the offline app's model dictionary.
@@ -72,6 +88,11 @@ def render(*, site=None, files=None):
     """
     if site is not None and files is not None:
         raise ValueError('Choose a web or embedded build')
+    html = source('index.html')
+    if public_url is not None:
+        if site is None:
+            raise ValueError('A public URL requires a static site build')
+        html = published_html(html, public_url)
     catalog = json.loads(source('catalog.json'))
     if not catalog or len({item['id'] for item in catalog}) != len(catalog):
         raise ValueError('Check the showroom model IDs')
@@ -130,7 +151,6 @@ def render(*, site=None, files=None):
                 (site / 'art' / (name + '.webp')).write_bytes(image)
             else:
                 art[name] = 'data:image/webp;base64,' + encoded(image)
-    html = source('index.html')
     data = 'window.NOVA_CATALOG=' + compact(catalog) + ';'
     license_text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
     three = (NOVA / 'lib/three.min.js').read_text(encoding='utf-8')

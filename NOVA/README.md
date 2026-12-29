@@ -6,6 +6,8 @@
 
 ## 3D 展厅
 
+[在线试玩](https://louieshadow1.github.io/nova-gear/?lang=zh) · [极夜外设墙](https://louieshadow1.github.io/nova-gear/?lang=zh&theme=dark#wall~nightfall) · [English](https://louieshadow1.github.io/nova-gear/?lang=en)
+
 在联动墙或「我的墙」点「3D 展厅」，也可直接打开 `NOVA/index.html#showroom`。展厅里的三把键盘、四只鼠标都是公开样机。内嵌展厅关闭后回到原墙，试色会随展厅页面关闭而清空。个人墙和实物调校不会跟着改变。
 
 - **看结构**　拖动模型旋转，拖动滑杆或点「一键拆解」。点部件可以单独查看，再点部件名回到整机。双击复位。在专注模式下可滚轮缩放。
@@ -27,6 +29,12 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist/showroom
 ```
 
 打开 `http://127.0.0.1:8000/?lang=zh` 或 `http://127.0.0.1:8000/?lang=en&theme=dark#wall`。回环地址只在本机可用。部署时只使用 `dist/showroom/`，保留该目录中的许可文件。不要把项目根目录、`dist/`、个人墙数据或设备备份一起发布。
+
+将站点发布到自己的域名时，用下面的命令生成带正式分享封面的静态文件。把示例地址替换为你的 HTTPS 站点根地址，包含子目录。离线与内嵌模式不会使用该地址。
+
+```sh
+python -B -X utf8 tools/build-showroom.py --public-url https://louieshadow1.github.io/nova-gear/
+```
 
 - 网站版默认只获取选中的模型。直接访问原色外设墙或三套搭配不下载 3D 模型。可在页面地址末尾加 `#wall~nightfall`、`#wall~bloom`、`#wall~lava` 试用。自定义整墙链接仅为缺少现成预览图的设备逐件读取模型。
 - 「复制链接」保留语言、影棚明暗、样机视角或整墙灯光、试色等参数。分享前应检查地址是否为对方能访问的站点。展厅不收集设备信息，不包含硬件控制模块。
